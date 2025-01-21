@@ -42,9 +42,24 @@ body {
   width: 100%;
 }
 
+.header_grid {
+  background-color: #eb6e12;
+  color: white;
+}
+
 .spinhidden {
   display: none !important;
 }
 .column-container .zc-pb-tile-container {
   padding: 0px !important;
+}
+.btn-primary {
+  background-color: #eb6e12;
+  border-color: #eb6e12;
+  color: white;
+}
+.btn-primary:hover {
+  background-color: #fefdfd;
+  border-color: #eb6e12;
+  color: rgb(0, 0, 0);
 }

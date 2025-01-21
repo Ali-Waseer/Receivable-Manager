@@ -52,163 +52,6 @@ function SearchpartnerData(partnerName, partnerType, callback) {
     });
 }
 
-function ValidateCrmFormShareholder(Name, Nationality, Gender, callback) {
-  const apiConfig = {
-    api_name: "createComplianceRecord", // The function name from your URL
-    workspace_name: "flyingcolourbusinesssetups",
-    http_method: "POST",
-    content_type: "application/json",
-    query_params: "publickey=wtwPD5nzjraP2hbeFGJXWnKYQ",
-
-    payload: {
-      apitype: "ValidatePartners",
-      Partner_Type: "Shareholder",
-      Name: `${Name}`,
-      Nationality: `${Nationality}`,
-      Gender: `${Gender}`,
-    },
-  };
-
-  ZOHO.CREATOR.API.invokecustomapi(apiConfig)
-    .then((response) => {
-      console.log(response);
-      if (response != "") {
-        const parsedResponse = JSON.parse(response.result);
-        if (parsedResponse.data == "") {
-          const duplicaterecord = false;
-          callback(parsedResponse, duplicaterecord);
-        } else {
-          const duplicaterecord = true;
-          callback(parsedResponse, duplicaterecord);
-        }
-      }
-    })
-    .catch((error) => {
-      console.error(error);
-    });
-}
-function ValidateCrmFormCorporate(Name, Company_Type, callback) {
-  const apiConfig = {
-    api_name: "createComplianceRecord", // The function name from your URL
-    workspace_name: "flyingcolourbusinesssetups",
-    http_method: "POST",
-    content_type: "application/json",
-    query_params: "publickey=wtwPD5nzjraP2hbeFGJXWnKYQ",
-
-    payload: {
-      apitype: "ValidatePartners",
-      Partner_Type: "Corporate",
-      Name: `${Name}`,
-      Company_Type: `${Company_Type}`,
-    },
-  };
-
-  ZOHO.CREATOR.API.invokecustomapi(apiConfig)
-    .then((response) => {
-      if (response != "") {
-        const parsedResponse = JSON.parse(response.result);
-        if (parsedResponse.data == "") {
-          const duplicaterecord = false;
-          callback(parsedResponse, duplicaterecord);
-        } else {
-          const duplicaterecord = true;
-          callback(parsedResponse, duplicaterecord);
-        }
-      }
-    })
-    .catch((error) => {
-      console.error(error);
-    });
-}
-function SaveComplianceRecord(formParams, callback) {
-  const payload = {
-    apitype: "createComplianceRecord",
-    ...formParams,
-  };
-  const apiConfig = {
-    api_name: "createComplianceRecord", // The function name from your URL
-    workspace_name: "flyingcolourbusinesssetups",
-    http_method: "POST",
-    content_type: "application/json",
-    query_params: "publickey=wtwPD5nzjraP2hbeFGJXWnKYQ",
-
-    payload: payload,
-  };
-  console.log(apiConfig);
-  ZOHO.CREATOR.API.invokecustomapi(apiConfig)
-    .then((response) => {
-      console.log(response);
-      const parsedResponse = JSON.parse(response.result);
-      const responseData = parsedResponse.data;
-      if (responseData != null) {
-        callback(responseData);
-      }
-    })
-    .catch((error) => {
-      console.error(error);
-    });
-}
-
-function EditComplianceRecord(formParams, callback) {
-  let shareholderid = { shareholderid: window.editing_partnerId };
-  const payload = {
-    apitype: "Editcompliants",
-    ...formParams,
-    ...shareholderid,
-  };
-  const apiConfig = {
-    api_name: "createComplianceRecord", // The function name from your URL
-    workspace_name: "flyingcolourbusinesssetups",
-    http_method: "POST",
-    content_type: "application/json",
-    query_params: "publickey=wtwPD5nzjraP2hbeFGJXWnKYQ",
-
-    payload: payload,
-  };
-
-  ZOHO.CREATOR.API.invokecustomapi(apiConfig)
-    .then((response) => {
-      console.log(response);
-      const parsedResponse = JSON.parse(response.result);
-      const responseData = parsedResponse.data;
-      if (responseData != null || responseData != "") {
-        callback(responseData);
-      }
-    })
-    .catch((error) => {
-      console.error(error);
-    });
-}
-
-function GetActiveInbquiryBasedCompliantlist(deal, callbacks) {
-  const payload = {
-    deal: `${deal}`,
-
-    apitype: "GetActiveInbquiryBasedCompliantlist",
-  };
-  const apiConfig = {
-    api_name: "createComplianceRecord", // The function name from your URL
-    workspace_name: "flyingcolourbusinesssetups",
-    http_method: "POST",
-    content_type: "application/json",
-    payload: payload,
-    query_params: "publickey=wtwPD5nzjraP2hbeFGJXWnKYQ",
-  };
-
-  ZOHO.CREATOR.API.invokecustomapi(apiConfig)
-    .then((response) => {
-      console.log(response);
-      const parsedResponse = JSON.parse(response.result);
-
-      // Extract the data array
-      const responseData = parsedResponse.data;
-      callbacks(responseData);
-    })
-    .catch((error) => {
-      console.error(error);
-    });
-}
-
 function getEditingShareholderDetail(editing_partnerId, callback) {
   const payload = {
     id: `${editing_partnerId}`,
@@ -312,6 +155,38 @@ function downlodFileCrmFormShareholder(
         const base64 = response.result;
         const base64Image = base64;
         callback(base64Image);
+      }
+    })
+    .catch((error) => {
+      console.error(error);
+    });
+}
+
+function getMyInquiry(editing_partnerId, callback) {
+  const payload = {
+    id: `${editing_partnerId}`,
+
+    apitype: "getInquirylist",
+    subtype: "MY-INQUIRY",
+  };
+  const apiConfig = {
+    api_name: "createComplianceRecord", // The function name from your URL
+    workspace_name: "flyingcolourbusinesssetups",
+    http_method: "POST",
+    content_type: "application/json",
+    payload: payload,
+    query_params: "publickey=wtwPD5nzjraP2hbeFGJXWnKYQ",
+  };
+
+  ZOHO.CREATOR.API.invokecustomapi(apiConfig)
+    .then((response) => {
+      console.log(response);
+      const parsedResponse = JSON.parse(response.result);
+
+      // Extract the data array
+      const responseData = parsedResponse.data;
+      if (responseData.length > 0) {
+        callback(responseData);
       }
     })
     .catch((error) => {

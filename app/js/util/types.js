@@ -1,3 +1,4 @@
+
 //manage shares
 window.IsEditable = false;
 window.totalshare = 0;
