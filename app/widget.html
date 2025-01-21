@@ -12,22 +12,29 @@
 
 
   <!-- AG Grid CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/styles/ag-grid.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/styles/ag-theme-alpine.min.css">
+  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/styles/ag-grid.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/styles/ag-theme-alpine.min.css"> -->
 
   <!-- AG Grid JavaScript -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/ag-grid-community.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
 
 </head>
 
 <body>
   <div class="container ">
     <div class="compliancedivform" id="compliancedivform">
-      <div id="modalContent">
+      <div id="gridwrapper">
 
-        <div class="mb-3">
-          <label for="search" class="form-label">Search</label>
-          <input type="text" class="form-control" id="search" placeholder="Search...">
+        <div class="row mb-3">
+          <div class="col-9">
+            <label for="search" class="form-label">Filters</label>
+          </div>
+
+
+          <div class=" col-3">
+            <label for="search" class="form-label">Search</label>
+            <input type="text" class="form-control" id="search" placeholder="Search...">
+          </div>
         </div>
         <div id="myGrid" class="ag-theme-alpine"></div>
       </div>
@@ -95,7 +102,7 @@
   <!-- this for view the report -->
 
 
-  <script src="./js/department/sa/maggrid.js"></script>
+  <script src="./js/department/common/maggrid.js"></script>
   <script src="./js/ZohoApp.js"></script>
 
 
