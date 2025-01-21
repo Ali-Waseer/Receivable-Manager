@@ -155,22 +155,7 @@ function showvalidationMessage(fieldmessageobject) {
   });
 }
 
-function setZfsid(id) {
-  return `###fieldid###${id}###fieldid###`;
-}
-function getZfsFilefromRemarkscoloumn(remarks) {
-  const text = remarks;
 
-  // Regular expression to match the value between the fieldid markers
-  const regex = /###fieldid###(.*?)###fieldid###/;
-  var myValue = "";
-  if (remarks) {
-    const match = text.match(regex);
-    myValue = match ? match[1] : null; // Check if a match is found
-  }
-  console.log(myValue);
-  return myValue;
-}
 
 function downloadBase64File(base64, filename) {
   const link = document.createElement("a");

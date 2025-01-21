@@ -20,8 +20,8 @@ const columnDefs = [
         // alert(`Action on ${params.data.Partner_Name_Corporate_Name}`);
         const selectedRowData = params.node.data;
         console.log(selectedRowData);
-        compliance.LoadShareHolderCorporateData(selectedRowData);
-        compliance.ExistingDisableField();
+        // compliance.LoadShareHolderCorporateData(selectedRowData);
+        // compliance.ExistingDisableField();
         const modal = bootstrap.Modal.getInstance(
           document.getElementById("complianceModal")
         );
@@ -79,39 +79,37 @@ const gridOptions = {
     window.gridApi = params.api;
     // Add search functionality once grid is ready
     const searchInput = document.querySelector("#search");
-    SearchpartnerData(
-      "A",
-      window.dom_complianceTypeShareorCorporate.value,
-      function (updatedRowData) {
-        const rowdatas = convertPartnerApiToAggridFormat(updatedRowData);
-        // Update the grid with the new data
-        params.api.setRowData(rowdatas);
-      }
-    );
-    searchInput.addEventListener("input", function () {
-      const searchText = this.value.toLowerCase();
-      params.api.setQuickFilter(searchText);
-      SearchpartnerData(
-        searchText,
-        window.dom_complianceTypeShareorCorporate.value,
-        function (updatedRowData) {
-          const rowdatas = convertPartnerApiToAggridFormat(updatedRowData);
-          // Update the grid with the new data
-          params.api.setRowData(rowdatas);
-        }
-      );
-    });
+    // SearchpartnerData(
+    //   "A",
+    //   window.dom_complianceTypeShareorCorporate.value,
+    //   function (updatedRowData) {
+    //     const rowdatas = convertPartnerApiToAggridFormat(updatedRowData);
+    //     // Update the grid with the new data
+    //     params.api.setRowData(rowdatas);
+    //   }
+    // );
+    // searchInput.addEventListener("input", function () {
+    //   const searchText = this.value.toLowerCase();
+    //   params.api.setQuickFilter(searchText);
+    //   SearchpartnerData(
+    //     searchText,
+    //     window.dom_complianceTypeShareorCorporate.value,
+    //     function (updatedRowData) {
+    //       const rowdatas = convertPartnerApiToAggridFormat(updatedRowData);
+    //       // Update the grid with the new data
+    //       params.api.setRowData(rowdatas);
+    //     }
+    //   );
+    // });
   },
 };
 
-function showExsitingShareholder() {
+function showAggrid() {
   const gridDiv = document.querySelector("#myGrid");
   if (!document.querySelector("#myGrid .ag-root-wrapper")) {
     agGrid.createGrid(gridDiv, gridOptions);
   } else {
     window.gridApi?.setRowData([]);
   }
-
-  const modal = new bootstrap.Modal(document.getElementById("complianceModal"));
-  modal.show();
 }
+showAggrid();
