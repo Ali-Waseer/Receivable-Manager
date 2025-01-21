@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compliance Request Information</title>
+  <link rel="stylesheet" href="./css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="https://js.zohostatic.com/creator/widgets/version/1.0/widgetsdk-min.js"></script>
+  <!-- <script src="https://js.zohostatic.com/creator/widgets/version/2.0/widgetsdk-min.js"></script> -->
+
+
+  <!-- AG Grid CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/styles/ag-grid.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/styles/ag-theme-alpine.min.css">
+
+  <!-- AG Grid JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/ag-grid-community.min.js"></script>
+
+</head>
+
+<body>
+  <div class="container ">
+    <div class="compliancedivform" id="compliancedivform">
+      <div id="modalContent">
+
+        <div class="mb-3">
+          <label for="search" class="form-label">Search</label>
+          <input type="text" class="form-control" id="search" placeholder="Search...">
+        </div>
+        <div id="myGrid" class="ag-theme-alpine"></div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="complianceModal" tabindex="-1" aria-labelledby="complianceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="complianceModalLabel">Existing Share Holder</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalContent">
+
+            <div class="mb-3">
+              <label for="search" class="form-label">Search</label>
+              <input type="text" class="form-control" id="search" placeholder="Search...">
+            </div>
+            <div id="myGrid" class="ag-theme-alpine"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <!-- <button type="button" class="btn btn-primary" id="saveChanges">Save changes</button> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none !important" id="spinnerbox"
+    class="d-flex justify-content-center align-items-center spinhidden ">
+    <div class="spinner-border text-warning " role="status" style="width: 3rem; height: 3rem;"></div>
+    <span class="visually-hidden">Loading...</span>
+
+  </div>
+  </div>
+  <span id="downloadmessage" style="display: none;text-align: center;font-weight: 900;"></span>
+
+  </div>
+
+  <script src="./js/util/customPhoneNumberValidate.js"></script>
+  <script src="./js/util/utils.js"></script>
+  <script src="./js/util/utils.js"></script>
+  <script src="./js/dao/dao.js"></script>
+  <script src="./js//department/cm/formvalidation.js"></script>
+  <script src="./js//department/sa/formvalidation.js"></script>
+
+
+  <script src="./js//department/sa/salesPersonAggrid.js"></script>
+  <script src="./js//department/sa/eventListners.js"></script>
+
+  <script src="./js//department/cm/clientMangerPersonAggrid.js"></script>
+  <script src="./js//department/cm/eventListners.js"></script>
+
+
+
+
+  <!-- this for view the report -->
+  <script src="./js/viewReport/viewReporthtml.js"></script>
+  <script src="./js/viewReport/viewReport.js"></script>
+  <!-- this for view the report -->
+
+
+  <script src="./js/department/sa/maggrid.js"></script>
+  <script src="./js/ZohoApp.js"></script>
+
+
+  <script src="./js/repository/creatorapi.js"></script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
