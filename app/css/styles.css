@@ -8,8 +8,9 @@ body {
   background-color: #fff;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 20px;
+  padding: 0px !important;
   max-width: 100% !important;
+  height:100vh !important;
   margin: 4px;
 }
 
@@ -36,7 +37,7 @@ body {
 }
 
 #myGrid {
-  height: 400px;
+  height: 100%;
   width: 100%;
 }
 
