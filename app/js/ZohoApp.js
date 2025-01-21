@@ -1,4 +1,3 @@
-
 ZOHO.CREATOR.init().then(function (data) {
   console.log(data);
   // {IsEditable: 'false', Enquiry_ID: '146'}
@@ -6,8 +5,10 @@ ZOHO.CREATOR.init().then(function (data) {
 
   console.log(queryParams);
 
-  // window.editing_partnerId = queryParams.PartnerId;
-  // window.viewcompliance = queryParams.Viewcompliance;
+  showAggrid((isloaded) => {
+    let inquirytype = "MY-INQUIRY";
+    salesaggrid.intializeAggrid(inquirytype);
+  });
 });
 
 async function initializeTest() {

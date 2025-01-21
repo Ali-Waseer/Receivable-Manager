@@ -1,12 +1,14 @@
 class salesApi {
   constructor() {}
 
-  getMyInquiry(editing_partnerId, callback) {
+  async getMyInquiry(pageno, perpagecount, searchText) {
     const payload = {
-      id: `${editing_partnerId}`,
-
       apitype: "getInquirylist",
       subtype: "MY-INQUIRY",
+
+      pageNo: "1",
+      perpagecount: "200",
+      serachtext: "",
     };
     const apiConfig = {
       api_name: "createComplianceRecord", // The function name from your URL
@@ -16,20 +18,23 @@ class salesApi {
       payload: payload,
       query_params: "publickey=wtwPD5nzjraP2hbeFGJXWnKYQ",
     };
+    try {
+      let responxe = await ZOHO.CREATOR.API.invokecustomapi(apiConfig);
 
-    ZOHO.CREATOR.API.invokecustomapi(apiConfig)
-      .then((response) => {
-        console.log(response);
-        const parsedResponse = JSON.parse(response.result);
+      const parsedResponse = JSON.parse(responxe.result);
 
-        // Extract the data array
-        const responseData = parsedResponse.data;
-        if (responseData.length > 0) {
-          callback(responseData);
-        }
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+      // Extract the data array
+      const responseData = parsedResponse.data;
+
+      let data = {
+        count: responseData[0]["count"],
+        data: responseData[1],
+      };
+
+      return data;
+    } catch (error) {
+      console.error(error);
+    }
+    return [];
   }
 }

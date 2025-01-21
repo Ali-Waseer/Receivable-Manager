@@ -1,6 +1,16 @@
 class SalesPersonAggrid {
-  constructor() {}
+  constructor() {
+    this.rowdata = [];
+    this.salesApi = new salesApi();
 
+    this.saleDao = new msaDao();
+  }
+  async intializeAggrid(inquirytype) {
+    let data = await this.salesApi.getMyInquiry();
+    this.rowdata = this.saleDao.converttoGrdiData(data.data);
+
+    window.gridApi?.setGridOption("rowData", this.rowdata);
+  }
   columnDefs = [
     {
       headerName: "S #",
@@ -9,19 +19,29 @@ class SalesPersonAggrid {
       filter: true,
       width: 100,
     },
+
     {
       headerName: "Actions",
       field: "actions",
       sortable: true,
       filter: true,
-      width: 150,
+      width: 350,
+      cellRenderer: function (params) {
+        const sharedata = {};
+        sharedata.inquiryno = params.data.enquiryId;
+        sharedata.isitAccepted = true;
+        sharedata.canShowCallButton = true;
+        sharedata.stage = "UnderProcess Hot";
+        sharedata.pageno = 1;
+        return `<div>${generateActionButtons({ ...sharedata })}</div>`;
+      },
     },
     {
       headerName: "ENQ#",
       field: "enquiryId",
       sortable: true,
       filter: true,
-      width: 100,
+      width: 125,
     },
     {
       headerName: "Lead Caption",

@@ -53,6 +53,26 @@ function RefreshMypageGotoParentCreator() {
   };
   ZOHO.CREATOR.UTIL.navigateParentURL(config);
 }
+
+function NavigateMypage({
+  pagename,
+  maintab,
+  secondnavbar,
+  subtab,
+  Enquiry_ID,
+}) {
+  console.log(window.location);
+
+  // action:"close"  for close but not refresh or reload the page
+  const custom_url = `#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&Enquiry_id=${Enquiry_ID}`;
+  var config = {
+    action: "open",
+    url: custom_url,
+    window: "same",
+  };
+  ZOHO.CREATOR.UTIL.navigateParentURL(config);
+}
+
 function validFilesizeislessthan5mb(file) {
   if (file && file.size > 5 * 1024 * 1024) {
     // 5MB in bytes
@@ -154,8 +174,6 @@ function showvalidationMessage(fieldmessageobject) {
     }
   });
 }
-
-
 
 function downloadBase64File(base64, filename) {
   const link = document.createElement("a");

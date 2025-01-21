@@ -63,3 +63,11 @@ body {
   border-color: #eb6e12;
   color: rgb(0, 0, 0);
 }
+
+.button-container {
+  line-height: 0px;
+}
+a.btn.btn-primary {
+  max-width: 35px;
+  width: 35px;
+}
