@@ -26,7 +26,15 @@ const gridOptions = {
     filter: true,
     resizable: true,
   },
+  onPaginationChanged: function (event) {
+    console.log("onPaginationChanged", event);
 
+    window.currentpage = event.api.paginationGetCurrentPage();
+    window.perPagecount = event.api.paginationGetPageSize();
+    window.totalrow = event.api.paginationGetRowCount();
+    window.dom_paginationPageSize.value = window.perPagecount;
+    salesaggrid.upatetoppaginationstatussDetails();
+  },
   onGridReady: function (params) {
     window.gridApi = params.api;
 
@@ -83,4 +91,31 @@ document
       window.gridApi.setGridOption("paginationPageSize", window.perPagecount);
       salesaggrid.upatetoppaginationstatussDetails();
     }
+  });
+
+document.getElementById("savefilter").addEventListener("click", function () {
+  // Get the modal element
+  var modalElement = document.getElementById("complianceModal");
+  // Create a new modal instance
+  window.complianceModal = new bootstrap.Modal(modalElement);
+
+  // Show the modal
+  complianceModal.show();
+});
+document
+  .getElementById("savesearch")
+  .addEventListener("click", async function () {
+    // Get the modal element
+    var searchname = document.getElementById("searchname");
+
+    let jsons = window.gridApi.getFilterModel();
+
+    await salesaggrid.salesApi.createaggrid(jsons, searchname.value);
+    var modalElement = document.getElementById("complianceModal");
+
+    // Hide the modal if it is already shown
+    if (modalElement.classList.contains("show")) {
+      window.complianceModal.hide();
+    }
+    RefreshMypageGotoParent();
   });

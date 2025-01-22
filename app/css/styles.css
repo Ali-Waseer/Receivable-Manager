@@ -124,3 +124,15 @@ div#btn_filter_group {
   flex-direction: row;
   justify-content: flex-start;
 }
+
+.btn .badge {
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  top: -25px;
+  right: -26px;
+  color: #ffffff;
+  background-color: #eb6e12;
+  border: 1px solid #ffffff;
+  border-radius: 36px;
+}

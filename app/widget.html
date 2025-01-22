@@ -35,7 +35,16 @@ https://cdn.jsdelivr.net/npm/ag-grid-enterprise@33.0.4/dist/ag-grid-enterprise.m
           <div class="col-10 ">
             <div class="row">
               <label for="filters" class="form-label btn_filter col-1" style="">Filters</label>
-              <div class="  col-11" role="group" aria-label="Filter options" id="btn_filter_group">
+
+              <button type="button" title="Save Filter"
+                style="width: auto; height: 35px;padding: 4px;font-weight: 700;font-size: 14px;"
+                class="btn btn-primary col-1" id="savefilter">+Add Filter</button>
+
+
+              <div class="  col-10 " role="group" aria-label="Filter options" id="btn_filter_group_main">
+                <div id="btn_filter_group" class=""></div>
+                <div id="btn_filter_group_savedfilters" class=" "></div>
+
               </div>
             </div>
 
@@ -73,51 +82,41 @@ https://cdn.jsdelivr.net/npm/ag-grid-enterprise@33.0.4/dist/ag-grid-enterprise.m
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="complianceModalLabel">Existing Share Holder</h5>
+          <h5 class="modal-title" id="complianceModalLabel">Save your Filters</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <div id="modalContent">
 
-            <div class="row mb-3"></div>
-            <div class="col-9">
-              <label for="filters" class="form-label">Filters</label>
-              <select class="form-select" id="filters">
-                <option selected>Choose...</option>
-                <option value="1">Filter 1</option>
-                <option value="2">Filter 2</option>
-                <option value="3">Filter 3</option>
-              </select>
-            </div>
-            <div class="col-3">
-              <label for="search" class="form-label">Search</label>
-              <input type="text" class="form-control" id="search" placeholder="Search...">
-            </div>
+
+            <label for="newInputField" class="form-label">Filter Name</label>
+            <input type="text" class="form-control mb-3" id="searchname" placeholder="Enter filter name  here...">
+            <button type="button" class="btn btn-primary" id="savesearch">Submit</button>
+
+
           </div>
-          <div id="myGrid" class="ag-theme-alpine"></div>
+
         </div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <!-- <button type="button" class="btn btn-primary" id="saveChanges">Save changes</button> -->
-      </div>
+
     </div>
   </div>
-  </div>
+
   <div style="display: none !important" id="spinnerbox"
     class="d-flex justify-content-center align-items-center spinhidden ">
     <div class="spinner-border text-warning " role="status" style="width: 3rem; height: 3rem;"></div>
     <span class="visually-hidden">Loading...</span>
 
   </div>
-  </div>
+
   <span id="downloadmessage" style="display: none;text-align: center;font-weight: 900;"></span>
 
-  </div>
+
 
   <script src="./js/util/customPhoneNumberValidate.js"></script>
   <script src="./js/util/types.js"></script>
   <script src="./js/util/utils.js"></script>
+  <script src="./js/util/customFilterAggridCount.js"></script>
 
   <script src="./js/dao/sadao.js"></script>
   <script src="./js/dao/cmDao.js"></script>

@@ -3,6 +3,8 @@ class SalesPersonAggrid {
     this.rowdata = [];
     this.salesApi = new salesApi();
 
+    this.customFilterAggridCount = new customFilterAggridCount();
+
     this.saleDao = new msaDao();
   }
   async intializeAggrid(inquirytype) {
@@ -11,23 +13,69 @@ class SalesPersonAggrid {
     this.rowdata = this.saleDao.converttoGrdiData(data.data);
 
     window.gridApi?.setGridOption("rowData", this.rowdata);
+
     this.initialzeGridFilter();
 
     this.intializepaginationstatussDetails();
+    this.initializesavedFilters();
   }
 
   initialzeGridFilter() {
     let defualtFilter = {
-      Default: {},
+      Default: null,
       SignatureHabitat: {
         groupCompanyName: {
-          values: ["Signature Habitat Properties LLC"],
-          filterType: "set",
+          filter: "Signature Habitat Properties LLC",
+          filterType: "text",
+          type: "contains",
         },
       },
       BizSetup: {
         groupCompanyName: {
-          values: ["Flyingcolour Business Setup Services LLC"],
+          filter: "Flyingcolour Business Setup Services LLC",
+          filterType: "text",
+          type: "contains",
+        },
+      },
+
+      Multifilter: {
+        conversationStatus: {
+          filterType: "text",
+          type: "contains",
+          filter: "hot",
+        },
+        complianceStatus: {
+          filterType: "text",
+          type: "contains",
+          filter: "app",
+        },
+      },
+
+      setFilter: {
+        assignmentWithinOneHour: {
+          values: ["Yes"],
+          filterType: "set",
+        },
+      },
+      mulitsetFilter: {
+        enquiryType: {
+          values: ["Normal Enquiry"],
+          filterType: "set",
+        },
+        assignmentWithinOneHour: {
+          values: ["Yes"],
+          filterType: "set",
+        },
+      },
+
+      mixedset: {
+        conversationStatus: {
+          filterType: "text",
+          type: "contains",
+          filter: "hot",
+        },
+        enquiryType: {
+          values: ["Normal Enquiry"],
           filterType: "set",
         },
       },
@@ -44,6 +92,11 @@ class SalesPersonAggrid {
         "btn_filter"
       );
       filterButton.innerText = key;
+
+      const badge = document.createElement("span");
+      badge.classList.add("badge", "badge-warning");
+      badge.innerText = this.getgridFiltercout(value);
+      filterButton.appendChild(badge);
       filterButton.id = "filterButton" + index;
       filterButton.addEventListener("click", () => {
         const model = window.gridApi.getFilterModel();
@@ -87,6 +140,46 @@ class SalesPersonAggrid {
       (window.currentpage + 1) * window.perPagecount,
       window.totalrow
     )} of ${window.totalrow} entries  `;
+  }
+
+  getgridFiltercout(value) {
+    try {
+      return this.customFilterAggridCount.getCount(this.rowdata, value);
+    } catch (error) {
+      return 0;
+    }
+  }
+  initializesavedFilters() {
+    this.salesApi.getaggridfilterlist().then((data) => {
+      var index = 0;
+      data.data.forEach((element) => {
+        let value = JSON.parse(element.jsons);
+        let key = element.filtername;
+        let id = element.id;
+        index++;
+        const filterButton = document.createElement("button");
+        filterButton.setAttribute("data-filter-id", id);
+        filterButton.classList.add(
+          "btn",
+          "btn-primary",
+          "p-2",
+          "m-2",
+          "btn_filter"
+        );
+        filterButton.innerText = key;
+
+        const badge = document.createElement("span");
+        badge.classList.add("badge", "badge-warning");
+        badge.innerText = this.getgridFiltercout(value);
+        filterButton.appendChild(badge);
+        filterButton.id = "filterButtonsaved" + index;
+        filterButton.addEventListener("click", () => {
+          window.gridApi.setFilterModel(value);
+        });
+
+        window.dom_btn_filter_group.appendChild(filterButton);
+      });
+    });
   }
 
   columnDefs = [
@@ -312,7 +405,6 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
-      filter: "agTextColumnFilter",
     },
     {
       headerName: "Call Not Connected Count",
