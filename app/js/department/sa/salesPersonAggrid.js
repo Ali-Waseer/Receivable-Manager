@@ -6,11 +6,89 @@ class SalesPersonAggrid {
     this.saleDao = new msaDao();
   }
   async intializeAggrid(inquirytype) {
+    this.initialzeGridtopPagination();
     let data = await this.salesApi.getMyInquiry();
     this.rowdata = this.saleDao.converttoGrdiData(data.data);
 
     window.gridApi?.setGridOption("rowData", this.rowdata);
+    this.initialzeGridFilter();
+
+    this.intializepaginationstatussDetails();
   }
+
+  initialzeGridFilter() {
+    let defualtFilter = {
+      Default: {},
+      SignatureHabitat: {
+        groupCompanyName: {
+          values: ["Signature Habitat Properties LLC"],
+          filterType: "set",
+        },
+      },
+      BizSetup: {
+        groupCompanyName: {
+          values: ["Flyingcolour Business Setup Services LLC"],
+          filterType: "set",
+        },
+      },
+    };
+    var index = 0;
+    for (const [key, value] of Object.entries(defualtFilter)) {
+      index++;
+      const filterButton = document.createElement("button");
+      filterButton.classList.add(
+        "btn",
+        "btn-primary",
+        "p-2",
+        "m-2",
+        "btn_filter"
+      );
+      filterButton.innerText = key;
+      filterButton.id = "filterButton" + index;
+      filterButton.addEventListener("click", () => {
+        const model = window.gridApi.getFilterModel();
+        console.log(model);
+        window.gridApi.setFilterModel(value);
+      });
+
+      window.dom_btn_filter_group.appendChild(filterButton);
+    }
+  }
+
+  initialzeGridtopPagination() {
+    window.paginationPageSizeSelector.forEach((element) => {
+      const paginationPageSizeSelector = document.createElement("option");
+      paginationPageSizeSelector.value = element;
+      paginationPageSizeSelector.innerText = element;
+
+      if (element === window.perPagecount) {
+        paginationPageSizeSelector.selected = true;
+      }
+      window.dom_paginationPageSize.appendChild(paginationPageSizeSelector);
+    });
+  }
+  upatetoppaginationstatussDetails() {
+    window.totalrow = this.rowdata.length;
+    //  1 to 50 of 44 entries
+    window.dom_pagination_status_details.innerText = `Showing ${
+      window.currentpage * window.perPagecount || 1
+    } to ${Math.min(
+      (window.currentpage + 1) * window.perPagecount,
+      window.totalrow
+    )} of ${window.totalrow} entries  `;
+  }
+
+  intializepaginationstatussDetails() {
+    window.totalrow = this.rowdata.length;
+    //  1 to 50 of 44 entries
+    window.dom_pagination_status_details.innerText = `Showing ${
+      window.currentpage * window.perPagecount || 1
+    } to ${Math.min(
+      (window.currentpage + 1) * window.perPagecount,
+      window.totalrow
+    )} of ${window.totalrow} entries  `;
+  }
+
   columnDefs = [
     {
       headerName: "S #",
@@ -18,13 +96,13 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 100,
+      filter: "agNumberColumnFilter",
     },
 
     {
       headerName: "Actions",
       field: "actions",
-      sortable: true,
-      filter: true,
+
       width: 350,
       cellRenderer: function (params) {
         const sharedata = {};
@@ -42,6 +120,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 125,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Lead Caption",
@@ -49,6 +128,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 200,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Conversation Status",
@@ -56,6 +136,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 200,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Compliance Status",
@@ -63,6 +144,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 200,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Compliance Officer Remarks",
@@ -70,6 +152,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 250,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Client Name",
@@ -77,6 +160,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Client Email",
@@ -84,6 +168,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 200,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Client Mobile No",
@@ -91,6 +176,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Under Followup",
@@ -98,6 +184,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Last Followup",
@@ -105,6 +192,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Lead Date",
@@ -112,6 +200,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agdateColumnFilter",
     },
     {
       headerName: "Assigned Date",
@@ -119,6 +208,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agdateColumnFilter",
     },
     {
       headerName: "ReAssigned Date",
@@ -126,6 +216,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agdateColumnFilter",
     },
     {
       headerName: "Call Not Connected Status",
@@ -133,6 +224,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 200,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Assignment with in one Hour",
@@ -140,6 +232,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 200,
+      filter: "agtTextColumnFilter",
     },
     {
       headerName: "Lead Accepted Date",
@@ -147,6 +240,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agdateColumnFilter",
     },
     {
       headerName: "Enquiry Source",
@@ -154,6 +248,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Reception Status",
@@ -161,6 +256,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Consultation Name",
@@ -168,6 +264,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Created By",
@@ -175,6 +272,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Lead Regeneration Count",
@@ -182,6 +280,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 200,
+      filter: "agNumberColumnFilter",
     },
     {
       headerName: "Is Company Created",
@@ -189,6 +288,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Group Company Name",
@@ -196,6 +296,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 200,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Referral Type",
@@ -203,6 +304,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Enquiry Type",
@@ -210,6 +312,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 150,
+      filter: "agTextColumnFilter",
     },
     {
       headerName: "Call Not Connected Count",
@@ -217,6 +320,7 @@ class SalesPersonAggrid {
       sortable: true,
       filter: true,
       width: 200,
+      filter: "agNumberColumnFilter",
     },
   ];
 }

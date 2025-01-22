@@ -1,152 +1,3 @@
-function generateButtonsSa(inquiry) {
-  inquiry.crmId = inquiry.enquiryId || "";
-  inquiry.enquiryId = inquiry.enquiryId || "";
-  let buttonHtml = "";
-
-  // Generate All buttons
-  buttonHtml += createButton(
-    "View Lead Description",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=ViewLeadDetails&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "ui-1-eye-19"
-  );
-  buttonHtml += createButton(
-    "Pre Qualification Questions",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=pql&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "files-question"
-  );
-  buttonHtml += createButton(
-    "Add Follow-up",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Followup&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "ui-2-window-add",
-    !inquiry.hasFollowUp
-  );
-  buttonHtml += createButton(
-    "Add Quotation / Proposal",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Quotation&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "design-todo",
-    !inquiry.hasQuotation
-  );
-  buttonHtml += createButton(
-    "Add Upload Proposal",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=uploadProposal&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "files-user"
-  );
-  buttonHtml += createButton(
-    "Add Viewing",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=ShLeadViewing&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "business-calculator"
-  );
-  buttonHtml += createButton(
-    "Add Lead Requirements",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=ShLeadRequirment&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "holidays-message"
-  );
-
-  // Compliance Request for New Shareholder - Only visible for 'New' client status
-  if (inquiry.clientStatus === "New") {
-    buttonHtml += createButton(
-      "Compliance Request for New Shareholder",
-      "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Compliance-Request&CrmId=" +
-        inquiry.crmId +
-        "&Enquiry_id=" +
-        inquiry.enquiryId,
-      "arrows-4-undo-29"
-    );
-  }
-
-  buttonHtml += createButton(
-    "Convert Lead",
-    "#Form:ShApprovalDialog?Enquiry_ID=" +
-      inquiry.enquiryId +
-      "&Form_Name=convertlead&zc_LoadIn=dialog",
-    "tech-sync"
-  );
-  buttonHtml += createButton(
-    "Add Order Form",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Add-Order-Form&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "education-notepad"
-  );
-  buttonHtml += createButton(
-    "Add Client Review",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Add-Client-Review&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "ui-3-chat-46"
-  );
-  buttonHtml += createButton(
-    "Inquiry Assign/Reassign Log",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Inquiry-Assign-Reassign-Log&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "ui-1-settings-tool-67"
-  );
-  buttonHtml += createButton(
-    "Add Business Card",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Add-Business-Card&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "shopping-credit-card"
-  );
-  buttonHtml += createButton(
-    "Add Payment Reminder",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Add-Payment-Reminder&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "shopping-receipt"
-  );
-
-  // Call Log Button (Disabled if no data available)
-  buttonHtml += createButton(
-    "Call Log",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Call-Log&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "ui-1-database",
-    true
-  );
-
-  // Button for "Add All"
-  buttonHtml += createButton(
-    "Add All",
-    "#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Add-All&CrmId=" +
-      inquiry.crmId +
-      "&Enquiry_id=" +
-      inquiry.enquiryId,
-    "ui-1-add-circle",
-    false
-  );
-  return buttonHtml;
-}
-
 // Helper function to create button HTML
 function createButton(title, link, iconClass) {
   return `
@@ -186,7 +37,7 @@ function generateActionButtons({
   const AddmessageIcon_Requi = '<i class="fas fa-comment-dots"></i>';
   const AddtickIcon_Compliance = '<i class="fas fa-check-circle"></i>';
   const AddsynceIcon_Convert = '<i class="fas fa-sync-alt"></i>';
-  const AddNoteIcon_Nof = '<i class="fa-solid fa-note"></i>';
+  const AddNoteIcon_Nof = '<i class="fa fa-file-signature"></i>';
   const AddchatIcon_review = '<i class="fas fa-comment-alt"></i>';
   const AddsettingsIcon_assignlog = '<i class="fas fa-cogs"></i>';
   const AddCardIcon_biscard = '<i class="fas fa-credit-card"></i>';
@@ -203,7 +54,7 @@ function generateActionButtons({
     ["Add Lead Requirements", AddmessageIcon_Requi],
     ["Compliance Request for New Shareholder", AddtickIcon_Compliance],
     ["Convert Lead", AddsynceIcon_Convert],
-    ["Add Order Form", AddsynceIcon_Convert],
+    ["Add Order Form", AddNoteIcon_Nof],
     ["Add Client Review", AddchatIcon_review],
     ["Inquiry Assign/Reassign Log", AddsettingsIcon_assignlog],
     ["Add Business Card", AddCardIcon_biscard],
@@ -224,7 +75,7 @@ function generateActionButtons({
   let half_index = Math.ceil(total_buttons / 2);
 
   action_btn +=
-    '<div style="display: flex; flex-direction: column; margin:10px">';
+    '<div style="display: flex; flex-direction: column; margin: 10px 10px 0 10px;">';
 
   // First Row
   action_btn += '<div class="button-container action_btn_container">';
@@ -306,15 +157,19 @@ function handleButtonClick(tab, inquiryno, action) {
   );
 
   const pagename = "Salesperson_SH2";
-  const maintab = "MY-INQUIRY";
-  const secondnavbar = "LISTING-DETAILS";
+  const maintab = "AGGRID";
+  const secondnavbar_toptab = "LISTING-DETAILS";
   const subtab = tab;
   const Enquiry_ID = inquiryno;
-  let tabparams = { pagename, maintab, secondnavbar, subtab, Enquiry_ID };
+  let tabparams = {
+    pagename,
+    maintab,
+    secondnavbar: secondnavbar_toptab,
+    subtab,
+    Enquiry_ID,
+  };
 
   NavigateMypage({ ...tabparams });
-
-  // You can add additional logic here to perform actions when the button is clicked
 }
 
 function generatecallLogbtn(
@@ -326,12 +181,11 @@ function generatecallLogbtn(
   try {
     // Initialize the HTML container for the buttons
     let btn_div =
-      "<div class='button-container action_btn_container calllog_div'>";
+      "<div class='button-container action_btn_container calllog_div' style='margin: 0px 10px 10px 10px;'>";
     let btn_list = "";
 
     const buttons = [1, 2, 3, 4, 5];
 
-    // Loop over the button numbers (1 to 5)
     buttons.forEach((btn) => {
       let active;
 
@@ -356,16 +210,16 @@ function generatecallLogbtn(
         btn_list += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; pointer-events: none; color: #aaa; background-color: #f0f0f0;" class="footer-button btn_calllog btn_disable_calllog" title="${btn}" href="javascript:void(0);" target="_self">${btn}</a>`;
       }
     });
-
+    const toptab = "Call-Log";
+    const key = "Call-Log";
     // Add a "Call Log" button linking to a call log page
-    const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="#Page:Salesperson_SH2?tab=MY-INQUIRY&SecondNavbar=LISTING-DETAILS&PType=Call-Log&CrmId=${inquiryno}" target="_self">
-              <i value="ui-1-database" html="ui-1-database" class="ui-1-database zc-li-solid"></i>
+    const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')"     target="_self">
+<i class="fa fa-database"></i>
           </a>`;
 
     // Combine all buttons and the call log button into the final HTML container
     btn_div += btn_list + calllog_html + "</div>";
 
-    // Return the generated HTML
     return btn_div;
   } catch (e) {
     // Catch any errors and log them

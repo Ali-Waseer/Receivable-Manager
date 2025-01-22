@@ -3,22 +3,25 @@ window.gridApi = null;
 
 const gridOptions = {
   rowHeight: 150,
-  statusBar: {
-    statusPanels: [
-      { statusPanel: "agTotalAndFilteredRowCountComponent" },
-      { statusPanel: "agTotalRowCountComponent" },
-      { statusPanel: "agFilteredRowCountComponent" },
-      { statusPanel: "agSelectedRowCountComponent" },
-      { statusPanel: "agAggregationComponent" },
-    ],
-  },
+  // statusBar: {
+  //   statusPanels: [
+  //     { statusPanel: "agTotalAndFilteredRowCountComponent" },
+  //     { statusPanel: "agTotalRowCountComponent" },
+  //     { statusPanel: "agFilteredRowCountComponent" },
+  //     { statusPanel: "agSelectedRowCountComponent" },
+  //     { statusPanel: "agAggregationComponent" },
+  //   ],
+  // },
   columnDefs: salesaggrid.columnDefs,
   rowData: rowData,
+  pagination: true,
+  paginationPageSize: window.perPagecount,
+  paginationPageSizeSelector: window.paginationPageSizeSelector,
   defaultColDef: {
     headerClass: function (params) {
       return "header_grid";
     },
-
+    floatingFilter: true,
     sortable: true,
     filter: true,
     resizable: true,
@@ -55,3 +58,29 @@ function showAggrid(callback) {
   }
   callback(true);
 }
+
+document.getElementById("go-to-page").addEventListener("input", function () {
+  if (!isNaN(this.value) && this.value > 0) {
+    let pageno = parseInt(this.value) - 1;
+    window.gridApi.paginationGoToPage(pageno);
+    console.log("Go to page: ", pageno);
+    if (pageno < window.gridApi.paginationGetTotalPages()) {
+      window.currentpage = pageno;
+      salesaggrid.upatetoppaginationstatussDetails();
+    } else {
+      document.getElementById("go-to-page").value = "";
+    }
+  }
+});
+
+document
+  .getElementById("page-size-top")
+  .addEventListener("change", function () {
+    if (!isNaN(this.value) && this.value > 0) {
+      let pageno = parseInt(this.value) - 1;
+      window.gridApi.currentpage = 1;
+      window.perPagecount = parseInt(this.value);
+      window.gridApi.setGridOption("paginationPageSize", window.perPagecount);
+      salesaggrid.upatetoppaginationstatussDetails();
+    }
+  });

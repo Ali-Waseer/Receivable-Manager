@@ -27,25 +27,38 @@ https://cdn.jsdelivr.net/npm/ag-grid-enterprise@33.0.4/dist/ag-grid-enterprise.m
 </head>
 
 <body>
-  <div class="container ">
+  <div class="container pt-5 ">
     <div class="compliancedivform" id="compliancedivform">
       <div id="gridwrapper">
 
         <div class="row mb-3">
-          <div class="col-9">
-            <label for="filters" class="form-label" style="display: block;">Filters</label>
-            <div class="btn mx-5" role="group" aria-label="Filter options"> <button type="button"
-                class="btn btn-primary p-2">Filter 1</button>
-              <button type="button" class="btn btn-primary p-2">Filter 2</button>
-              <button type="button" class="btn btn-primary p-2">Filter 3</button>
+          <div class="col-10 ">
+            <div class="row">
+              <label for="filters" class="form-label btn_filter col-1" style="">Filters</label>
+              <div class="  col-11" role="group" aria-label="Filter options" id="btn_filter_group">
+              </div>
             </div>
 
           </div>
 
 
-          <div class="col-3">
-            <label for="search" class="form-label">Search</label>
+          <div class="col-2">
+            <!-- <label for="search" class="form-label">Search</label> -->
             <input type="text" class="form-control" id="search" placeholder="Search...">
+          </div>
+        </div>
+        <div class="tot-count"
+          style="display: flex; justify-content: space-between; align-items: baseline; margin: 0px 10px 10px; font-size: 14px;">
+          <div id="paginationi_top_wrapper"><select id="page-size-top" class="form-select "
+              style="padding:4px; border-radius: 12%;font-size: 14px;text-align: start;max-width: 55px; background: no-repeat;">
+
+            </select>
+            <p style="margin: 0px;"> &nbsp; records per page</p>
+          </div>
+          <div style="display: flex; align-items: center;">
+            <p style="margin: 0px;" id="status_details"></p>
+            <p style="margin: 0px; display: flex; align-items: center;"> &nbsp; Go to: &nbsp;</p>
+            <input id="go-to-page" class="form-control" type="number" style="width: 75px; margin-right: -9px;">
           </div>
         </div>
         <div id="myGrid" class="ag-theme-alpine"></div>
@@ -105,13 +118,13 @@ https://cdn.jsdelivr.net/npm/ag-grid-enterprise@33.0.4/dist/ag-grid-enterprise.m
   <script src="./js/util/customPhoneNumberValidate.js"></script>
   <script src="./js/util/types.js"></script>
   <script src="./js/util/utils.js"></script>
-  <script src="./js/util/buttongenerator.js"></script>
+
   <script src="./js/dao/sadao.js"></script>
   <script src="./js/dao/cmDao.js"></script>
   <script src="./js//department/cm/formvalidation.js"></script>
   <script src="./js//department/sa/formvalidation.js"></script>
 
-
+  <script src="./js/department/sa/buttongenerator.js"></script>
   <script src="./js//department/sa/salesPersonAggrid.js"></script>
   <script src="./js//department/sa/eventListners.js"></script>
 
