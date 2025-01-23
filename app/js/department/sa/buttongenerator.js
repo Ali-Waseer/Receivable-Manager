@@ -1,7 +1,7 @@
 // Helper function to create button HTML
 function createButton(title, link, iconClass) {
   return `
-      <a target="_self" href="${link}" title="${title}" class="footer-button footer-button-active" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;">
+      <a  target="_parent" href="${link}" title="${title}" class="footer-button footer-button-active" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;">
         <i class="${iconClass} zc-li-solid"></i>
       </a>
     `;
@@ -121,7 +121,7 @@ function generateActionButtons({
           if (!isitnotConvertedanddecline) {
             action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')">${value}</a>`;
           } else {
-            action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; opacity:.7; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="#" target="_self" disabled>${value}</a>`;
+            action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; opacity:.7; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="#"  target="_parent" disabled>${value}</a>`;
           }
         } else {
           action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')">${value}</a>`;
@@ -203,19 +203,24 @@ function generatecallLogbtn(
         stage !== "Converted" &&
         stage !== "Decline"
       ) {
-        btn_list += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button btn_calllog_active footer-button-active" title="${btn}" href="#Form:ShApprovalDialog?Enquiry_ID=${inquiryno}&Form_Name=call_log_add&Call_No=1&zc_LoadIn=dialog" target="_self">${btn}</a>`;
+        btn_list += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button btn_calllog_active footer-button-active" title="${btn}" href="#Form:ShApprovalDialog?Enquiry_ID=${inquiryno}&Form_Name=call_log_add&Call_No=1&zc_LoadIn=dialog"  target="_parent">${btn}</a>`;
       }
       // Disable the button if conditions are not met
       else {
-        btn_list += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; pointer-events: none; color: #aaa; background-color: #f0f0f0;" class="footer-button btn_calllog btn_disable_calllog" title="${btn}" href="javascript:void(0);" target="_self">${btn}</a>`;
+        btn_list += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; pointer-events: none; color: #aaa; background-color: #f0f0f0;" class="footer-button btn_calllog btn_disable_calllog" title="${btn}" href="javascript:void(0);"  target="_parent">${btn}</a>`;
       }
     });
     const toptab = "Call-Log";
     const key = "Call-Log";
     // Add a "Call Log" button linking to a call log page
-    const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')"     target="_self">
-<i class="fa fa-database"></i>
-          </a>`;
+    // const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')"     target="_parent">
+    // <i class="fa fa-database"></i>
+    //           </a>`;
+
+    // ("_top"); //we need to change this to "_top" to open in the same tab navigation not working from iframe
+    const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Page:Salesperson_SH2?tab=AGGRID&SecondNavbar=LISTING-DETAILS&PType=ViewLeadDetails&CrmId=144&Enquiry_id=144"    target="_top">
+    <i class="fa fa-database"></i>
+              </a>`;
 
     // Combine all buttons and the call log button into the final HTML container
     btn_div += btn_list + calllog_html + "</div>";
