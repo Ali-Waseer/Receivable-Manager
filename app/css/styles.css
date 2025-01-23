@@ -37,8 +37,8 @@ body {
 }
 
 #myGrid {
-  height: 76vh;
-  min-height: 70vh;
+  height: 67.5vh;
+  min-height: 67vh;
   max-height: 100%;
   width: 100%;
 }
@@ -158,4 +158,30 @@ div#btn_filter_group {
   position: relative;
   padding-right: 2px;
   margin: 1px;
+}
+
+#btn_filter_group_main {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+#btn_filter_group_main::-webkit-scrollbar {
+  width: 5px;
+  max-height: 6px;
+}
+
+#btn_filter_group_main::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 5px;
+}
+
+#btn_filter_group_main::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+#btn_filter_group_main::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }
