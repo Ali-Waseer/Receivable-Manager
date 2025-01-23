@@ -36,8 +36,20 @@ body {
   margin: 0px;
 }
 
+#savefilter:hover {
+  background-color: #eb6e12;
+  color: white;
+  font-weight: bold;
+}
+
+#savefilter {
+  color: #eb6e12;
+  background-color: white;
+  margin-top: 10px;
+}
+
 #myGrid {
-  height: 67.5vh;
+  height: 71.5vh;
   min-height: 67vh;
   max-height: 100%;
   width: 100%;
@@ -100,6 +112,8 @@ html {
   border-radius: 16px;
   font-weight: 600;
   box-shadow: #333;
+
+  min-width: 55px;
 }
 div#btn_filter_group {
   display: flex;
@@ -160,6 +174,7 @@ div#btn_filter_group {
   margin: 1px;
 }
 
+/* manage scrollbar if it exceed  */
 #btn_filter_group_main {
   max-height: 200px;
   overflow-y: auto;

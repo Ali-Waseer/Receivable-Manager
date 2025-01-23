@@ -105,12 +105,12 @@ document.getElementById("savefilter").addEventListener("click", function () {
 document
   .getElementById("savesearch")
   .addEventListener("click", async function () {
-    enablebutton(false);
+    disablebutton(true);
     // Get the modal element
     var searchname = document.getElementById("searchname");
     let jsons = window.gridApi.getFilterModel();
     if (Object.keys(jsons).length === 0) {
-      enablebutton(true);
+      disablebutton(false);
       alert("Filter model is empty add some filter and try again");
 
       return;
@@ -120,10 +120,11 @@ document
       searchname.value == "" ||
       searchname.value == null ||
       searchname.value == undefined ||
-      searchname.value.length > 10
+      searchname.value.length > 10 ||
+      searchname.value.length < 5
     ) {
-      enablebutton(true);
-      alert("Please enter valid search name character length should be 1-10");
+      disablebutton(false);
+      alert("Please enter valid search name character length should be 5-10");
 
       return;
     }
@@ -136,10 +137,11 @@ document
       window.complianceModal.hide();
     }
     RefreshMypageGotoParent();
-    function enablebutton(enablebutton) {
-      document.getElementById("savesearch").style.pointerEvents = enablebutton
-        ? "auto"
-        : "none";
-      document.getElementById("savesearch").disabled = enablebutton;
+    disablebutton(false);
+    function disablebutton(disablebutton) {
+      document.getElementById("savesearch").style.pointerEvents = disablebutton
+        ? "none"
+        : "auto";
+      document.getElementById("savesearch").disabled = disablebutton;
     }
   });
