@@ -64,7 +64,7 @@ function NavigateMypage({
   console.log(window.location);
 
   // action:"close"  for close but not refresh or reload the page
-  const custom_url = `#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&Enquiry_id=${Enquiry_ID}`;
+  const custom_url = `https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&Enquiry_id=${Enquiry_ID}`;
   var config = {
     action: "open",
     url: custom_url,
