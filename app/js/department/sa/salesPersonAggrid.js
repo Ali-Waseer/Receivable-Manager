@@ -14,13 +14,13 @@ class SalesPersonAggrid {
 
     window.gridApi?.setGridOption("rowData", this.rowdata);
 
-    this.initialzeGridFilter();
+    this.initialzeSystemDefaultGridFilter();
 
     this.intializepaginationstatussDetails();
     this.initializesavedFilters();
   }
 
-  initialzeGridFilter() {
+  initialzeSystemDefaultGridFilter() {
     let defualtFilter = {
       Default: null,
       SignatureHabitat: {
@@ -83,12 +83,14 @@ class SalesPersonAggrid {
     var index = 0;
     for (const [key, value] of Object.entries(defualtFilter)) {
       index++;
+      const filterdiv = document.createElement("div");
+      filterdiv.classList.add("filterdiv");
       const filterButton = document.createElement("button");
       filterButton.classList.add(
         "btn",
         "btn-primary",
         "p-2",
-        "m-2",
+
         "btn_filter"
       );
       filterButton.innerText = key;
@@ -96,7 +98,7 @@ class SalesPersonAggrid {
       const badge = document.createElement("span");
       badge.classList.add("badge", "badge-warning");
       badge.innerText = this.getgridFiltercout(value);
-      filterButton.appendChild(badge);
+      // filterButton.appendChild(badge);
       filterButton.id = "filterButton" + index;
       filterButton.addEventListener("click", () => {
         const model = window.gridApi.getFilterModel();
@@ -104,7 +106,9 @@ class SalesPersonAggrid {
         window.gridApi.setFilterModel(value);
       });
 
-      window.dom_btn_filter_group.appendChild(filterButton);
+      filterdiv.appendChild(badge);
+      filterdiv.appendChild(filterButton);
+      window.dom_btn_filter_group.appendChild(filterdiv);
     }
   }
 
@@ -155,15 +159,17 @@ class SalesPersonAggrid {
       data.data.forEach((element) => {
         let value = JSON.parse(element.jsons);
         let key = element.filtername;
-        let id = element.id;
+        var id = element.mids;
         index++;
+        const filterdiv = document.createElement("div");
+        filterdiv.classList.add("filterdiv");
         const filterButton = document.createElement("button");
         filterButton.setAttribute("data-filter-id", id);
         filterButton.classList.add(
           "btn",
           "btn-primary",
           "p-2",
-          "m-2",
+
           "btn_filter"
         );
         filterButton.innerText = key;
@@ -171,13 +177,27 @@ class SalesPersonAggrid {
         const badge = document.createElement("span");
         badge.classList.add("badge", "badge-warning");
         badge.innerText = this.getgridFiltercout(value);
-        filterButton.appendChild(badge);
+
+        const badge_delete = document.createElement("span");
+        badge_delete.classList.add("badge", "btn", "badge-delete");
+        badge_delete.innerHTML = '<i class="fas fa-trash"></i>';
+        badge_delete.title = "Delete";
+
+        badge_delete.addEventListener("click", async () => {
+          if (confirm("Are you sure you want to delete this filter?")) {
+            await this.salesApi.deleteaggridfilter(id);
+            filterdiv.remove();
+          }
+        });
+
         filterButton.id = "filterButtonsaved" + index;
         filterButton.addEventListener("click", () => {
           window.gridApi.setFilterModel(value);
         });
-
-        window.dom_btn_filter_group.appendChild(filterButton);
+        filterdiv.appendChild(badge);
+        filterdiv.appendChild(badge_delete);
+        filterdiv.appendChild(filterButton);
+        window.dom_btn_filter_group.appendChild(filterdiv);
       });
     });
   }
