@@ -6,26 +6,27 @@ ZOHO.CREATOR.init().then(function (data) {
   console.log(queryParams);
 
   let isitsalesorcm = queryParams.usertype;
-  if (isitsalesorcm == "cm") {
-    console.log("Client Manager (cm)");
+  decideGridDepartment(isitsalesorcm);
 
-    showAggrid((isloaded) => {
-      let inquirytype = "MY-INQUIRY";
-      cmaggrid.intializeAggrid(inquirytype);
-    });
-  } else {
-    console.log("salesperson (sp)");
-
-    showAggrid((isloaded) => {
-      let inquirytype = "MY-INQUIRY";
-      cmaggrid.intializeAggrid(inquirytype);
-    });
+  function decideGridDepartment(isitsalesorcm) {
+    if (isitsalesorcm == "cm") {
+      window.rowHeight = 100;
+      console.log("Client Manager (cm)");
+      window.columnDefs = cmaggrid.columnDefs;
+      showAggrid((isloaded) => {
+        let inquirytype = "MY-INQUIRY";
+        cmaggrid.intializeAggrid(inquirytype);
+      });
+    } else {
+      window.rowHeight = 150;
+      console.log("salesperson (sp)");
+      window.columnDefs = salesaggrid.columnDefs;
+      showAggrid((isloaded) => {
+        let inquirytype = "MY-INQUIRY";
+        salesaggrid.intializeAggrid(inquirytype);
+      });
+    }
   }
-
-  showAggrid((isloaded) => {
-    let inquirytype = "MY-INQUIRY";
-    salesaggrid.intializeAggrid(inquirytype);
-  });
 });
 
 async function initializeTest() {

@@ -1,10 +1,16 @@
 class CMApi {
   constructor() {}
 
-  async getMyInquiry(pageno, perpagecount, searchText) {
+  async getMyCompanies(pageno, perpagecount, searchText) {
     const payload = {
-      apitype: "getInquirylist",
-      subtype: "MY-INQUIRY",
+      apitype: "aggridfncm",
+      subtype: "getCompnies",
+
+      pageNo: "1",
+      perpagecount: "200",
+      serachtext: "",
+      ownerEmail: "",
+      companytype: "",
 
       pageNo: "1",
       perpagecount: "200",

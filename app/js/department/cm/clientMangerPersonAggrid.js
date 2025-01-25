@@ -8,12 +8,18 @@ class CMAggrid {
     this.mcmDao = new mcmDao();
   }
   async intializeAggrid(inquirytype) {
+    await sleep(1500);
+    // Show the loading overlay
+    window.gridApi.showLoadingOverlay();
+
     this.initialzeGridtopPagination();
-    let data = await this.CMApi.getMyInquiry();
+    let data = await this.CMApi.getMyCompanies();
     this.rowdata = this.mcmDao.converttoGrdiData(data.data);
 
     window.gridApi?.setGridOption("rowData", this.rowdata);
 
+    // Hide the loading overlay (when data is loaded)
+    window.gridApi?.hideOverlay();
     this.initialzeSystemDefaultGridFilter();
 
     this.intializepaginationstatussDetails();
@@ -207,11 +213,9 @@ class CMAggrid {
       headerName: "S #",
       field: "serialNumber",
       sortable: true,
-      filter: true,
-      width: 100,
       filter: "agNumberColumnFilter",
+      width: 100,
     },
-
     {
       headerName: "Actions",
       field: "actions",
@@ -219,220 +223,160 @@ class CMAggrid {
       width: 350,
       cellRenderer: function (params) {
         const sharedata = {};
-        sharedata.inquiryno = params.data.enquiryId;
+        sharedata.inquiryno = params.data.Company_ID;
         sharedata.isitAccepted = true;
         sharedata.canShowCallButton = true;
         sharedata.stage = "UnderProcess Hot";
         sharedata.pageno = 1;
-        return `<div>${generateActionButtons({ ...sharedata })}</div>`;
+        return `<div>${generateActionButtonscm({ ...sharedata })}</div>`;
       },
     },
-    // {
-    //   headerName: "ENQ#",
-    //   field: "enquiryId",
-    //   sortable: true,
-    //   filter: true,
-    //   width: 125,
-    //   filter: "agTextColumnFilter",
-    // },
     {
-      headerName: "Lead Caption",
-      field: "leadCaption",
+      headerName: "Company Id",
+      field: "Company_ID",
       sortable: true,
-      filter: true,
-      width: 200,
       filter: "agTextColumnFilter",
+      width: 150,
     },
     {
-      headerName: "Conversation Status",
-      field: "conversationStatus",
+      headerName: "Parent Company",
+      field: "Parent_Company",
       sortable: true,
-      filter: true,
-      width: 200,
-      filter: "agTextColumnFilter",
+      filter: "agSetColumnFilter",
+      width: 170,
     },
     {
-      headerName: "Compliance Status",
-      field: "complianceStatus",
+      headerName: "Company Name",
+      field: "Company_Name",
       sortable: true,
-      filter: true,
-      width: 200,
       filter: "agTextColumnFilter",
+      width: 200,
     },
     {
-      headerName: "Compliance Officer Remarks",
-      field: "complianceOfficerRemarks",
+      headerName: "Company Category",
+      field: "Company_Category",
+      sortable: true,
+      filter: true,
+      width: 180,
+    },
+    {
+      headerName: "Company Type/Transaction",
+      field: "Company_Type_Transaction",
       sortable: true,
       filter: true,
       width: 250,
-      filter: "agTextColumnFilter",
     },
     {
-      headerName: "Client Name",
-      field: "clientName",
+      headerName: "Overlap",
+      field: "OverlapCompany",
+      sortable: true,
+      filter: true,
+      width: 140,
+    },
+    {
+      headerName: "Projection Status",
+      field: "Projection_Status",
       sortable: true,
       filter: true,
       width: 150,
-      filter: "agTextColumnFilter",
     },
     {
-      headerName: "Client Email",
-      field: "clientEmail",
+      headerName: "State",
+      field: "State_Name",
+      sortable: true,
+      filter: true,
+      width: 150,
+    },
+    {
+      headerName: "Formation Type",
+      field: "Formation_Type",
+      sortable: true,
+      filter: true,
+      width: 150,
+    },
+    {
+      headerName: "Inquiry No.",
+      field: "Inquiry_No",
+      sortable: true,
+      filter: true,
+      width: 150,
+    },
+    {
+      headerName: "Client Manager/Sales Person",
+      field: "Client_Manager_Name",
+      sortable: true,
+      filter: true,
+      width: 150,
+    },
+    {
+      headerName: "Last Follow Up",
+      field: "Last_Followup",
       sortable: true,
       filter: true,
       width: 200,
-      filter: "agTextColumnFilter",
     },
     {
-      headerName: "Client Mobile No",
-      field: "clientMobileNo",
+      headerName: "License Issue/Expiry Date",
+      field: "License_Expiry_Date",
       sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agTextColumnFilter",
-    },
-    {
-      headerName: "Under Followup",
-      field: "underFollowup",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agTextColumnFilter",
-    },
-    {
-      headerName: "Last Followup",
-      field: "lastFollowUp",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agTextColumnFilter",
-    },
-    {
-      headerName: "Lead Date",
-      field: "leadDate",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agdateColumnFilter",
-    },
-    {
-      headerName: "Assigned Date",
-      field: "assignedDate",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agdateColumnFilter",
-    },
-    {
-      headerName: "ReAssigned Date",
-      field: "reassignedDate",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agdateColumnFilter",
-    },
-    {
-      headerName: "Call Not Connected Status",
-      field: "callNotConnectedStatus",
-      sortable: true,
-      filter: true,
+      filter: "agDateColumnFilter",
       width: 200,
-      filter: "agTextColumnFilter",
     },
     {
-      headerName: "Assignment with in one Hour",
-      field: "assignmentWithinOneHour",
-      sortable: true,
-      filter: true,
-      width: 200,
-      filter: "agtTextColumnFilter",
-    },
-    {
-      headerName: "Lead Accepted Date",
-      field: "leadAcceptedDate",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agdateColumnFilter",
-    },
-    {
-      headerName: "Enquiry Source",
-      field: "enquirySource",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agTextColumnFilter",
-    },
-    {
-      headerName: "Reception Status",
-      field: "receptionStatus",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agTextColumnFilter",
-    },
-    {
-      headerName: "Consultation Name",
-      field: "consultationName",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agTextColumnFilter",
-    },
-    {
-      headerName: "Created By",
-      field: "createdBy",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agTextColumnFilter",
-    },
-    {
-      headerName: "Lead Regeneration Count",
-      field: "leadRegenerationCount",
-      sortable: true,
-      filter: true,
-      width: 200,
-      filter: "agNumberColumnFilter",
-    },
-    {
-      headerName: "Is Company Created",
-      field: "isCompanyCreated",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agTextColumnFilter",
-    },
-    {
-      headerName: "Group Company Name",
-      field: "groupCompanyName",
-      sortable: true,
-      filter: true,
-      width: 200,
-      filter: "agTextColumnFilter",
-    },
-    {
-      headerName: "Referral Type",
-      field: "referralType",
-      sortable: true,
-      filter: true,
-      width: 150,
-      filter: "agTextColumnFilter",
-    },
-    {
-      headerName: "Enquiry Type",
-      field: "enquiryType",
+      headerName: "Cmp Status",
+      field: "Company_Status",
       sortable: true,
       filter: true,
       width: 150,
     },
     {
-      headerName: "Call Not Connected Count",
-      field: "callNotConnectedCount",
+      headerName: "Contacted By",
+      field: "Contacted_By",
       sortable: true,
       filter: true,
-      width: 200,
-      filter: "agNumberColumnFilter",
+      width: 150,
+    },
+    {
+      headerName: "Company Age",
+      field: "Company_Age",
+      sortable: true,
+      filter: true,
+      width: 180,
+    },
+    {
+      headerName: "Sponsor Name",
+      field: "Sponsor_Name",
+      sortable: true,
+      filter: true,
+      width: 150,
+    },
+    {
+      headerName: "Created Date",
+      field: "Created_Date",
+      sortable: true,
+      filter: "agDateColumnFilter",
+      width: 150,
+    },
+    {
+      headerName: "Joined Date",
+      field: "Joining_Date",
+      sortable: true,
+      filter: "agDateColumnFilter",
+      width: 150,
+    },
+    {
+      headerName: "Last Modified By/Date",
+      field: "Last_Modified_Date_By",
+      sortable: true,
+      filter: "agDateColumnFilter",
+      width: 150,
+    },
+    {
+      headerName: "Referral Source",
+      field: "Referral_Source_Name",
+      sortable: true,
+      filter: true,
+      width: 150,
     },
   ];
 }

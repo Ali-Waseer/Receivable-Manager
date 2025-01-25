@@ -8,12 +8,14 @@ class SalesPersonAggrid {
     this.saleDao = new msaDao();
   }
   async intializeAggrid(inquirytype) {
+    await sleep(1500);
     this.initialzeGridtopPagination();
+    window.gridApi.showLoadingOverlay();
     let data = await this.salesApi.getMyInquiry();
     this.rowdata = this.saleDao.converttoGrdiData(data.data);
 
     window.gridApi?.setGridOption("rowData", this.rowdata);
-
+    window.gridApi?.hideOverlay();
     this.initialzeSystemDefaultGridFilter();
 
     this.intializepaginationstatussDetails();

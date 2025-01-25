@@ -1,63 +1,65 @@
 var rowData = [];
-window.gridApi = null;
 
-const gridOptions = {
-  rowHeight: 150,
-  // statusBar: {
-  //   statusPanels: [
-  //     { statusPanel: "agTotalAndFilteredRowCountComponent" },
-  //     { statusPanel: "agTotalRowCountComponent" },
-  //     { statusPanel: "agFilteredRowCountComponent" },
-  //     { statusPanel: "agSelectedRowCountComponent" },
-  //     { statusPanel: "agAggregationComponent" },
-  //   ],
-  // },
-  columnDefs: salesaggrid.columnDefs,
-  rowData: rowData,
-  pagination: true,
-  paginationPageSize: window.perPagecount,
-  paginationPageSizeSelector: window.paginationPageSizeSelector,
-  defaultColDef: {
-    headerClass: function (params) {
-      return "header_grid";
+function initgridoptions() {
+  return (gridOptions = {
+    rowHeight: window.rowHeight,
+    // statusBar: {
+    //   statusPanels: [
+    //     { statusPanel: "agTotalAndFilteredRowCountComponent" },
+    //     { statusPanel: "agTotalRowCountComponent" },
+    //     { statusPanel: "agFilteredRowCountComponent" },
+    //     { statusPanel: "agSelectedRowCountComponent" },
+    //     { statusPanel: "agAggregationComponent" },
+    //   ],
+    // },
+    columnDefs: window.columnDefs,
+    rowData: rowData,
+    pagination: true,
+    paginationPageSize: window.perPagecount,
+    paginationPageSizeSelector: window.paginationPageSizeSelector,
+    defaultColDef: {
+      headerClass: function (params) {
+        return "header_grid";
+      },
+      floatingFilter: true,
+      sortable: true,
+      filter: true,
+      resizable: true,
     },
-    floatingFilter: true,
-    sortable: true,
-    filter: true,
-    resizable: true,
-  },
-  onPaginationChanged: function (event) {
-    console.log("onPaginationChanged", event);
+    onPaginationChanged: function (event) {
+      console.log("onPaginationChanged", event);
 
-    window.currentpage = event.api.paginationGetCurrentPage();
-    window.perPagecount = event.api.paginationGetPageSize();
-    window.totalrow = event.api.paginationGetRowCount();
-    window.dom_paginationPageSize.value = window.perPagecount;
-    salesaggrid.upatetoppaginationstatussDetails();
-  },
-  onGridReady: function (params) {
-    window.gridApi = params.api;
+      window.currentpage = event.api.paginationGetCurrentPage();
+      window.perPagecount = event.api.paginationGetPageSize();
+      window.totalrow = event.api.paginationGetRowCount();
+      window.dom_paginationPageSize.value = window.perPagecount;
+      salesaggrid.upatetoppaginationstatussDetails();
+    },
+    onGridReady: function (params) {
+      window.gridApi = params.api;
 
-    const searchInput = document.querySelector("#search");
+      const searchInput = document.querySelector("#search");
 
-    searchInput.addEventListener("input", function () {
-      const searchText = this.value.toLowerCase();
-      params.api.setGridOption("quickFilterText", searchText);
+      searchInput.addEventListener("input", function () {
+        const searchText = this.value.toLowerCase();
+        params.api.setGridOption("quickFilterText", searchText);
 
-      // SearchpartnerData(
-      //   searchText,
-      //   window.dom_complianceTypeShareorCorporate.value,
-      //   function (updatedRowData) {
-      //     const rowdatas = convertPartnerApiToAggridFormat(updatedRowData);
-      //     // Update the grid with the new data
-      //     params.api.setRowData(rowdatas);
-      //   }
-      // );
-    });
-  },
-};
+        // SearchpartnerData(
+        //   searchText,
+        //   window.dom_complianceTypeShareorCorporate.value,
+        //   function (updatedRowData) {
+        //     const rowdatas = convertPartnerApiToAggridFormat(updatedRowData);
+        //     // Update the grid with the new data
+        //     params.api.setRowData(rowdatas);
+        //   }
+        // );
+      });
+    },
+  });
+}
 
 function showAggrid(callback) {
+  let gridOptions = initgridoptions();
   const gridDiv = document.querySelector("#myGrid");
   if (!document.querySelector("#myGrid .ag-root-wrapper")) {
     agGrid.createGrid(gridDiv, gridOptions);

@@ -21,3 +21,6 @@ window.dom_pagination_status_details =
 
 window.dom_btn_filter_group = document.getElementById("btn_filter_group");
 window.dom_spinnerbox = document.getElementById("spinnerbox");
+window.coloumndef = [];
+window.gridApi = null;
+window.rowHeight=150;
