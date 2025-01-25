@@ -3,3 +3,10 @@ https://help.zoho.com/portal/en/community/topic/how-to-attache-a-file-i-download
 https://help.zoho.com/portal/en-gb/community/topic/deluge-upload-to-upload-file-field
 https://help.zoho.com/portal/de/community/topic/cant-get-zfs-file-id-of-a-field-via-specific-module-record
 https://www.zoho.com/crm/developer/docs/api/v5/get-files.html
+
+24/01/2025 From iframe zoho sdk naviage url not reloading the entire page it only refresh the iframe
+so solution was target="_top" refresh on the window itself create a new hidden a tag  bypass the issue
+
+
+
+# we cant call dive embed componenet in  nested page in creator it will show a empty page so bypass this issue we can only use iframe embed

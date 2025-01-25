@@ -169,7 +169,8 @@ function handleButtonClick(tab, inquiryno, action) {
     Enquiry_ID,
   };
 
-  NavigateMypage({ ...tabparams });
+  // NavigateMypage({ ...tabparams }); //this not compatible with iframe
+  createAndNavigateLinkFromIframe({ ...tabparams });
 }
 
 function generatecallLogbtn(
@@ -213,14 +214,14 @@ function generatecallLogbtn(
     const toptab = "Call-Log";
     const key = "Call-Log";
     // Add a "Call Log" button linking to a call log page
-    // const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')"     target="_parent">
-    // <i class="fa fa-database"></i>
-    //           </a>`;
-
-    // ("_top"); //we need to change this to "_top" to open in the same tab navigation not working from iframe
-    const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Page:Salesperson_SH2?tab=AGGRID&SecondNavbar=LISTING-DETAILS&PType=ViewLeadDetails&CrmId=144&Enquiry_id=144"    target="_top">
+    const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')"     target="_parent">
     <i class="fa fa-database"></i>
               </a>`;
+
+    // ("_top"); //we need to change this to "_top" to open in the same tab navigation not working from iframe
+    // const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Page:Salesperson_SH2?tab=AGGRID&SecondNavbar=LISTING-DETAILS&PType=ViewLeadDetails&CrmId=144&Enquiry_id=144"    target="_top">
+    // <i class="fa fa-database"></i>
+    //           </a>`;
 
     // Combine all buttons and the call log button into the final HTML container
     btn_div += btn_list + calllog_html + "</div>";

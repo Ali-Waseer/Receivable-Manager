@@ -1,4 +1,6 @@
 //manage shares
+window.mainurl =
+  "https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/";
 window.IsEditable = false;
 window.totalshare = 0;
 window.edit_noofshare = 0;

@@ -72,6 +72,23 @@ function NavigateMypage({
   };
   ZOHO.CREATOR.UTIL.navigateParentURL(config);
 }
+function createAndNavigateLinkFromIframe({
+  pagename,
+  maintab,
+  secondnavbar,
+  subtab,
+  Enquiry_ID,
+}) {
+  const custom_url = `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&Enquiry_id=${Enquiry_ID}`;
+
+  const a = document.createElement("a");
+  a.href = custom_url;
+  a.target = "_top";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
 
 function validFilesizeislessthan5mb(file) {
   if (file && file.size > 5 * 1024 * 1024) {
