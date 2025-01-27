@@ -131,7 +131,7 @@ document
       return;
     }
 
-    await salesaggrid.salesApi.createaggrid(jsons, searchname.value);
+    await reusablefactory.saveFilter(jsons, searchname.value);
     var modalElement = document.getElementById("complianceModal");
 
     // Hide the modal if it is already shown
@@ -146,4 +146,11 @@ document
         : "auto";
       document.getElementById("savesearch").disabled = disablebutton;
     }
+  });
+
+document
+  .getElementById("searchname")
+  .addEventListener("input", async function () {
+    var dom_length = document.getElementById("dom_length");
+    dom_length.value = this.value.length;
   });

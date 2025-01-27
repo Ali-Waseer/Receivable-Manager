@@ -222,8 +222,12 @@ class SalesPersonAggrid {
       cellRenderer: function (params) {
         const sharedata = {};
         sharedata.inquiryno = params.data.enquiryId;
+        sharedata.hasFollowup =
+          params.data.underFollowup.length > 0 ? true : false;
         sharedata.isitAccepted = true;
-        sharedata.canShowCallButton = true;
+        sharedata.isitMarkettinglead =
+          params.data.enquirySource == "Marketing" ? true : false;
+        sharedata.callNotConnectedStatus = params.data.callNotConnectedStatus;
         sharedata.stage = "UnderProcess Hot";
         sharedata.pageno = 1;
         return `<div>${generateActionButtons({ ...sharedata })}</div>`;

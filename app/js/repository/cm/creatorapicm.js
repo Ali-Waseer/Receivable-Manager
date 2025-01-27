@@ -48,7 +48,7 @@ class CMApi {
     const payload = {
       apitype: "aggridfn",
       subtype: "getfilterlist",
-
+      usertype: "Client Manager",
       pageNo: "1",
       perpagecount: "200",
       serachtext: "",
@@ -86,7 +86,7 @@ class CMApi {
       jsons: jsons,
       filtername: filtername,
       username: "hasif",
-      usertype: "salesperson",
+      usertype: "Client Manager",
       pageNo: "1",
       perpagecount: "200",
       serachtext: "",

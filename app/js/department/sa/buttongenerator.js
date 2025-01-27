@@ -9,10 +9,13 @@ function createButton(title, link, iconClass) {
 
 function generateActionButtons({
   inquiryno,
-  isitAccepted,
-  canShowCallButton,
-  stage,
-  pageno,
+  hasFollowUp,
+  enquirySource,
+  callNotConnectedStatus,
+  stage = "UnderProcess Hot", // Default value
+  pageno = 1, // Default value
+  isitAccepted = true, // Default value
+  isitMarkettinglead = false, // Default value
 }) {
   const isitnotConvertedanddecline_con = stage
     .toLowerCase()
@@ -136,14 +139,18 @@ function generateActionButtons({
 
   action_btn += "</div>"; // Close main container
 
-  if (isitAccepted && canShowCallButton) {
-    let hasFollowUp = false;
+  if (isitAccepted && isitMarkettinglead) {
+    // let hasFollowUp = false;
     let Call_Not_Connected_No = 1;
     action_btn += generatecallLogbtn(
       inquiryno,
-      stage,
       hasFollowUp,
-      Call_Not_Connected_No
+      enquirySource,
+      callNotConnectedStatus,
+      stage,
+      pageno,
+      isitAccepted,
+      isitMarkettinglead
     );
   }
 
@@ -175,8 +182,13 @@ function handleButtonClick(tab, inquiryno, action) {
 
 function generatecallLogbtn(
   inquiryno,
-  stage,
-  hasFollowUp = false,
+  hasFollowUp,
+  enquirySource,
+  callNotConnectedStatus,
+  stage = "UnderProcess Hot",
+  pageno = 1,
+  isitAccepted = true,
+  isitMarkettinglead = false,
   Call_Not_Connected_No = 0
 ) {
   try {
@@ -191,24 +203,27 @@ function generatecallLogbtn(
       let active;
 
       // Set the active class for the button based on the conditions
-      if (hasFollowUp === true) {
+      if (inquiryno == "124") {
         active = "btn_disable_calllog";
       } else {
         active = "footer-button-active";
       }
-
+      let callcount = parseInt(callNotConnectedStatus);
       // If there are no call logs and it's button 1, and the inquiry is not "Converted" or "Decline" stage
       if (
-        Call_Not_Connected_No > 0 &&
+        callcount + 1 >= 0 &&
+        callcount + 1 <= 5 &&
+        callcount + 1 === btn &&
         hasFollowUp === false &&
         stage !== "Converted" &&
-        stage !== "Decline"
+        stage !== "Decline" &&
+        !hasFollowUp
       ) {
         btn_list += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button btn_calllog_active footer-button-active" title="${btn}" href="#Form:ShApprovalDialog?Enquiry_ID=${inquiryno}&Form_Name=call_log_add&Call_No=1&zc_LoadIn=dialog"  target="_parent">${btn}</a>`;
       }
       // Disable the button if conditions are not met
       else {
-        btn_list += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; pointer-events: none; color: #aaa; background-color: #f0f0f0;" class="footer-button btn_calllog btn_disable_calllog" title="${btn}" href="javascript:void(0);"  target="_parent">${btn}</a>`;
+        btn_list += `<a class="btn btn-primary" disabled style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; pointer-events: none; color: #aaa; background-color: #f0f0f0;" class="footer-button btn_calllog btn_disable_calllog" title="${btn}" href="javascript:void(0);"  target="_parent">${btn}</a>`;
       }
     });
     const toptab = "Call-Log";

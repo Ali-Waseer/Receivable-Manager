@@ -17,7 +17,7 @@ function generateActionButtonscm({
   }
 
   // Predefined icon variables
-  const ViewCompanyDetailsIcon = '<i class="fas fa-building"></i>'; // View Company Details
+  const ViewCompanyDetailsIcon = '<i class="fas fa-eye"></i>'; // View Company Details
   const AddCompanyProspectIcon = '<i class="fas fa-user-plus"></i>'; // Add Company Prospect
   const AddQuotationIcon = '<i class="fas fa-file-invoice"></i>'; // Add Quotation
   const AddMyFollowUpIcon = '<i class="fas fa-calendar-check"></i>'; // Add My Follow Up

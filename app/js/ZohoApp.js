@@ -7,7 +7,8 @@ ZOHO.CREATOR.init().then(function (data) {
 
   let isitsalesorcm = queryParams.usertype;
   decideGridDepartment(isitsalesorcm);
-
+  window.usertype = isitsalesorcm;
+  reusablefactory.department = isitsalesorcm;
   function decideGridDepartment(isitsalesorcm) {
     if (isitsalesorcm == "cm") {
       window.rowHeight = 100;

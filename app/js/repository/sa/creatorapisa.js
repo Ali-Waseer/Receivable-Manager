@@ -37,12 +37,12 @@ class salesApi {
     }
     return [];
   }
-
+  // https://creator.zoho.com/appbuilder/flyingcolourbusinesssetups/fc-order-management/customFunction/Shsalesperson.CrudSalesAggridGridFunction/edit
   async getaggridfilterlist(pageno, perpagecount, searchText) {
     const payload = {
       apitype: "aggridfn",
       subtype: "getfilterlist",
-
+      usertype: "salesperson",
       pageNo: "1",
       perpagecount: "200",
       serachtext: "",

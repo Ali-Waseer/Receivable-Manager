@@ -10,6 +10,8 @@ window.viewcompliance = null;
 window.isFileUploaded = false;
 window.uploadedFileid = "";
 
+window.usertype = "";
+
 window.paginationPageSizeSelector = [20, 50, 100, 200, 500, 1000, 2000];
 window.currentpage = 0;
 window.perPagecount = 20;
@@ -23,4 +25,4 @@ window.dom_btn_filter_group = document.getElementById("btn_filter_group");
 window.dom_spinnerbox = document.getElementById("spinnerbox");
 window.coloumndef = [];
 window.gridApi = null;
-window.rowHeight=150;
+window.rowHeight = 150;
