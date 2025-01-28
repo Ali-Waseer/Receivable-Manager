@@ -60,11 +60,15 @@ function NavigateMypage({
   secondnavbar,
   subtab,
   Enquiry_ID,
+  url = "",
 }) {
   console.log(window.location);
 
   // action:"close"  for close but not refresh or reload the page
-  const custom_url = `https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&Enquiry_id=${Enquiry_ID}`;
+  const custom_url =
+    url != null && url != ""
+      ? url
+      : `https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&Enquiry_id=${Enquiry_ID}`;
   var config = {
     action: "open",
     url: custom_url,
@@ -72,14 +76,40 @@ function NavigateMypage({
   };
   ZOHO.CREATOR.UTIL.navigateParentURL(config);
 }
+
 function createAndNavigateLinkFromIframe({
   pagename,
   maintab,
   secondnavbar,
   subtab,
   Enquiry_ID,
+  url = "",
 }) {
-  const custom_url = `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&Enquiry_id=${Enquiry_ID}`;
+  const custom_url =
+    url != null && url != ""
+      ? url
+      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&Enquiry_id=${Enquiry_ID}`;
+
+  const a = document.createElement("a");
+  a.href = custom_url;
+  a.target = "_top";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+function createAndNavigateLinkFromIframecm({
+  pagename,
+  maintab,
+  secondnavbar,
+  subtab,
+  Enquiry_ID,
+  url = "",
+}) {
+  const custom_url =
+    url != null && url != ""
+      ? url
+      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&cmp_id=${Enquiry_ID}`;
 
   const a = document.createElement("a");
   a.href = custom_url;

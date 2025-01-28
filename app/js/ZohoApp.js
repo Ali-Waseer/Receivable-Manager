@@ -6,19 +6,24 @@ ZOHO.CREATOR.init().then(function (data) {
   console.log(queryParams);
 
   let isitsalesorcm = queryParams.usertype;
+  let form = queryParams.form;
   decideGridDepartment(isitsalesorcm);
   window.usertype = isitsalesorcm;
   reusablefactory.department = isitsalesorcm;
   function decideGridDepartment(isitsalesorcm) {
-    if (isitsalesorcm == "cm") {
+    if (isitsalesorcm == "cm" && form == FormType.COMPANYDETAILS) {
+      new ViewCompanyReport().loadPage();
+    } else if (isitsalesorcm == "cm") {
       window.rowHeight = 100;
       console.log("Client Manager (cm)");
       window.columnDefs = cmaggrid.columnDefs;
       showAggrid((isloaded) => {
         let inquirytype = "MY-INQUIRY";
         cmaggrid.intializeAggrid(inquirytype);
+
+      
       });
-    } else {
+    } else if (isitsalesorcm == "sp") {
       window.rowHeight = 150;
       console.log("salesperson (sp)");
       window.columnDefs = salesaggrid.columnDefs;

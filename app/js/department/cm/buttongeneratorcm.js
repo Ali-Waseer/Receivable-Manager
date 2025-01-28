@@ -117,8 +117,8 @@ function handleCmButtonClick(tab, inquiryno, action) {
     `Button clicked! Tab: ${tab}, Enquiry ID: ${inquiryno}, Action: ${action}`
   );
 
-  const pagename = "Salesperson_SH2";
-  const maintab = "AGGRID";
+  const pagename = "Client_Manager_SH";
+  const maintab = "MY-COMPANIES";
   const secondnavbar_toptab = "LISTING-DETAILS";
   const subtab = tab;
   const Enquiry_ID = inquiryno;
@@ -131,5 +131,5 @@ function handleCmButtonClick(tab, inquiryno, action) {
   };
 
   // NavigateMypage({ ...tabparams }); //this not compatible with iframe
-  createAndNavigateLinkFromIframe({ ...tabparams });
+  createAndNavigateLinkFromIframecm({ ...tabparams });
 }

@@ -9,6 +9,8 @@ class SalesPersonAggrid {
   }
   async intializeAggrid(inquirytype) {
     await sleep(1500);
+    const el = document.querySelector("loading-spinner");
+    el.hide();
     this.initialzeGridtopPagination();
     window.gridApi.showLoadingOverlay();
     let data = await this.salesApi.getMyInquiry();

@@ -201,3 +201,18 @@ div#btn_filter_group {
 #btn_filter_group_main::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+.btn-light {
+  background-color: white;
+  color: #eb6e12;
+  border: 1px solid #eb6e12;
+}
+.btn-light:hover {
+  background-color: #eb6e12;
+  color: white;
+}
+
+.container_viewcm {
+  margin: 0px !important;
+  padding-bottom: 8px;
+}

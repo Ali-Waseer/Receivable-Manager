@@ -26,3 +26,10 @@ window.dom_spinnerbox = document.getElementById("spinnerbox");
 window.coloumndef = [];
 window.gridApi = null;
 window.rowHeight = 150;
+
+const FormType = Object.freeze({
+  COMPANYDETAILS: "companydetails",
+  EDIT: "edit",
+  VIEW: "view",
+  DELETE: "delete",
+});

@@ -59,6 +59,7 @@ function initgridoptions() {
 }
 
 function showAggrid(callback) {
+
   let gridOptions = initgridoptions();
   const gridDiv = document.querySelector("#myGrid");
   if (!document.querySelector("#myGrid .ag-root-wrapper")) {
@@ -66,6 +67,8 @@ function showAggrid(callback) {
   } else {
     window.gridApi?.setRowData([]);
   }
+
+
   callback(true);
 }
 

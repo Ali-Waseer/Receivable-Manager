@@ -9,6 +9,8 @@ class CMAggrid {
   }
   async intializeAggrid(inquirytype) {
     await sleep(1500);
+    const el = document.querySelector("loading-spinner");
+    el.hide();
     // Show the loading overlay
     window.gridApi.showLoadingOverlay();
 
