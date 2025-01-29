@@ -198,20 +198,92 @@ class ViewCompanyDetails extends HTMLElement {
 customElements.define("view-company-details", ViewCompanyDetails);
 
 class ViewCompanyReport {
-  constructor() {
+  constructor(cmaggrid) {
+    this.cmaggrid = cmaggrid;
     this.el = document.querySelector("loading-spinner");
     this.el.show();
     document.getElementById("gridwrapper").style.display = "none";
     document.querySelector("body > div.container").classList.remove("pt-4");
   }
-  loadPage() {
+  async loadPage(companyid) {
     const container = document.createElement("div");
     const viewCompanyDetails = document.createElement("view-company-details");
+    let params = {
+      pageno: 1,
+      perpagecount: 1,
+      searchText: "",
+      companyid: companyid,
+    };
+    let data = await this.cmaggrid.CMApi.getMyCompanies(params);
+    let rowdata = this.cmaggrid.mcmDao.converttoGrdiData(data.data);
+    if (rowdata.length > 0) {
+      let lastRecord = rowdata[rowdata.length - 1];
+
+      viewCompanyDetails.setAttribute(
+        "company-id",
+        lastRecord.Company_ID || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "company-name",
+        lastRecord.Company_Name || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "inquiry-no",
+        lastRecord.Inquiry_No || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "parent-company",
+        lastRecord.Parent_Company || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "state",
+        lastRecord.State_Name || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "formation-type",
+        lastRecord.Formation_Type || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "license-expiry-date",
+        lastRecord.License_Expiry_Date || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "company-status",
+        lastRecord.Company_Status || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "contacted-by",
+        lastRecord.Contacted_By || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "joining-date",
+        lastRecord.Joining_Date || "Not Available"
+      );
+
+      // Fields that are missing in lastRecord but still need to be set
+      viewCompanyDetails.setAttribute("freezone-name", "Not Available");
+      viewCompanyDetails.setAttribute("legal-type", "Not Available");
+      viewCompanyDetails.setAttribute("client-type", "Not Available");
+      viewCompanyDetails.setAttribute("service-agent-name", "Not Available");
+      viewCompanyDetails.setAttribute("license-no", "Not Available");
+      viewCompanyDetails.setAttribute("license-type", "Not Available");
+      viewCompanyDetails.setAttribute("license-issue-date", "Not Available");
+      viewCompanyDetails.setAttribute("active-status", "Not Available");
+      viewCompanyDetails.setAttribute("entity-classification", "Not Available");
+      viewCompanyDetails.setAttribute("lead-source", "Not Available");
+      viewCompanyDetails.setAttribute("cm-tax-name", "Not Available");
+      viewCompanyDetails.setAttribute("activity-name", "Not Available");
+      viewCompanyDetails.setAttribute("consultant-name", "Not Available");
+      viewCompanyDetails.setAttribute("company-email", "Not Available");
+      viewCompanyDetails.setAttribute("contact-number", "Not Available");
+      viewCompanyDetails.setAttribute("company-address", "Not Available");
+      viewCompanyDetails.setAttribute("remarks", "Not Available");
+      viewCompanyDetails.setAttribute("scope-of-work", "Not Available");
+      viewCompanyDetails.setAttribute("company-activities", "Not Available");
+    }
+
     // Set attributes dynamically
-    viewCompanyDetails.setAttribute("company-id", "106577");
-    viewCompanyDetails.setAttribute("company-name", "Nordic Ceylonians FZE");
-    viewCompanyDetails.setAttribute("inquiry-no", "122972");
-    viewCompanyDetails.setAttribute("parent-company", "FC TAX");
+
     viewCompanyDetails.setAttribute("urltab", "MY-COMPANIES");
     container.appendChild(viewCompanyDetails);
 

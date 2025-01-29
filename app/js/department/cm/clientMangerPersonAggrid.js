@@ -10,18 +10,25 @@ class CMAggrid {
   async intializeAggrid(inquirytype) {
     await sleep(1500);
     const el = document.querySelector("loading-spinner");
-    el.hide();
+
     // Show the loading overlay
     window.gridApi.showLoadingOverlay();
 
     this.initialzeGridtopPagination();
-    let data = await this.CMApi.getMyCompanies();
+    let params = {
+      pageno: 1,
+      perpagecount: 200,
+      searchText: "",
+      companyid: companyid,
+    };
+    let data = await this.CMApi.getMyCompanies(params);
     this.rowdata = this.mcmDao.converttoGrdiData(data.data);
 
     window.gridApi?.setGridOption("rowData", this.rowdata);
 
     // Hide the loading overlay (when data is loaded)
     window.gridApi?.hideOverlay();
+    el.hide();
     this.initialzeSystemDefaultGridFilter();
 
     this.intializepaginationstatussDetails();

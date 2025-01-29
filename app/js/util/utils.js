@@ -109,7 +109,7 @@ function createAndNavigateLinkFromIframecm({
   const custom_url =
     url != null && url != ""
       ? url
-      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&cmp_id=${Enquiry_ID}`;
+      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&cmpid=${Enquiry_ID}`;
 
   const a = document.createElement("a");
   a.href = custom_url;

@@ -6,13 +6,16 @@ ZOHO.CREATOR.init().then(function (data) {
   console.log(queryParams);
 
   let isitsalesorcm = queryParams.usertype;
+  let companyid = queryParams.cmpid;
   let form = queryParams.form;
   decideGridDepartment(isitsalesorcm);
   window.usertype = isitsalesorcm;
   reusablefactory.department = isitsalesorcm;
+  const el = document.querySelector("loading-spinner");
+  el.show();
   function decideGridDepartment(isitsalesorcm) {
     if (isitsalesorcm == "cm" && form == FormType.COMPANYDETAILS) {
-      new ViewCompanyReport().loadPage();
+      new ViewCompanyReport(cmaggrid).loadPage(companyid);
     } else if (isitsalesorcm == "cm") {
       window.rowHeight = 100;
       console.log("Client Manager (cm)");
@@ -20,8 +23,6 @@ ZOHO.CREATOR.init().then(function (data) {
       showAggrid((isloaded) => {
         let inquirytype = "MY-INQUIRY";
         cmaggrid.intializeAggrid(inquirytype);
-
-      
       });
     } else if (isitsalesorcm == "sp") {
       window.rowHeight = 150;

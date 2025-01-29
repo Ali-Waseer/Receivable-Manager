@@ -1,20 +1,24 @@
 class CMApi {
   constructor() {}
 
-  async getMyCompanies(pageno, perpagecount, searchText) {
+  async getMyCompanies({
+    pageno,
+    perpagecount,
+    searchText = "",
+    companyid = "",
+  }) {
     const payload = {
       apitype: "aggridfncm",
       subtype: "getCompnies",
+      companyid: companyid,
 
-      pageNo: "1",
-      perpagecount: "200",
       serachtext: "",
       ownerEmail: "",
       companytype: "",
 
       pageNo: "1",
       perpagecount: "200",
-      serachtext: "",
+      serachtext: searchText,
     };
     const apiConfig = {
       api_name: "createComplianceRecord", // The function name from your URL
