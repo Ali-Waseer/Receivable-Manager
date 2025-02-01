@@ -9,9 +9,15 @@ class LoadingSpinner extends HTMLElement {
                     display: none;
                     z-index: 9999;
                     position: fixed;
+                    width: 2.5rem;
+                    height: 2.5rem;
+                    color: #f65828 !important;
                     top: 50%;
                     left: 50%;
                 }
+
+
+                
             </style>
             <div class="spinner-border text-warning" role="status">
                 <span class="visually-hidden">Loading...</span>

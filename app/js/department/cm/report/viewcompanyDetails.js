@@ -1,7 +1,7 @@
 // Define the HTML structure with placeholders
 let companydetails = `
   <div style="width: 100%;height:100px;  max-height:700px; overflow: auto;margin:0px" class="container my-5 container_viewcm">
-  <button id="actionButton" class="btn btn-primary  my-3 px-4" onclick="addRow()">close</button>
+  <button id="actionButton" class="btn btn-primary  my-3 px-4" style="float:right" onclick="addRow()">X</button>
   
   <table class="table table-bordered table-striped" style="width: 100%;overflow-y: auto;">
       <tbody>
@@ -215,7 +215,7 @@ class ViewCompanyReport {
       companyid: companyid,
     };
     let data = await this.cmaggrid.CMApi.getMyCompanies(params);
-    let rowdata = this.cmaggrid.mcmDao.converttoGrdiData(data.data);
+    let rowdata = this.cmaggrid.mcmDao.converttoViewcompany(data.data);
     if (rowdata.length > 0) {
       let lastRecord = rowdata[rowdata.length - 1];
 
@@ -233,7 +233,7 @@ class ViewCompanyReport {
       );
       viewCompanyDetails.setAttribute(
         "parent-company",
-        lastRecord.Parent_Company || "Not Available"
+        lastRecord.FC_Group_Company || "Not Available"
       );
       viewCompanyDetails.setAttribute(
         "state",
@@ -261,25 +261,77 @@ class ViewCompanyReport {
       );
 
       // Fields that are missing in lastRecord but still need to be set
-      viewCompanyDetails.setAttribute("freezone-name", "Not Available");
-      viewCompanyDetails.setAttribute("legal-type", "Not Available");
-      viewCompanyDetails.setAttribute("client-type", "Not Available");
-      viewCompanyDetails.setAttribute("service-agent-name", "Not Available");
-      viewCompanyDetails.setAttribute("license-no", "Not Available");
-      viewCompanyDetails.setAttribute("license-type", "Not Available");
-      viewCompanyDetails.setAttribute("license-issue-date", "Not Available");
-      viewCompanyDetails.setAttribute("active-status", "Not Available");
-      viewCompanyDetails.setAttribute("entity-classification", "Not Available");
-      viewCompanyDetails.setAttribute("lead-source", "Not Available");
-      viewCompanyDetails.setAttribute("cm-tax-name", "Not Available");
-      viewCompanyDetails.setAttribute("activity-name", "Not Available");
-      viewCompanyDetails.setAttribute("consultant-name", "Not Available");
-      viewCompanyDetails.setAttribute("company-email", "Not Available");
-      viewCompanyDetails.setAttribute("contact-number", "Not Available");
-      viewCompanyDetails.setAttribute("company-address", "Not Available");
-      viewCompanyDetails.setAttribute("remarks", "Not Available");
-      viewCompanyDetails.setAttribute("scope-of-work", "Not Available");
-      viewCompanyDetails.setAttribute("company-activities", "Not Available");
+      viewCompanyDetails.setAttribute(
+        "freezone-name",
+        lastRecord.W_Freezone_Name_Offshore_Name_PRO_Services_Name ||
+          "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "legal-type",
+        lastRecord.W_Legal_Type || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "client-type",
+        lastRecord.Client_Type || "Not Available"
+      );
+      viewCompanyDetails.setAttribute("service-agent-name", "Not Available"); // No matching field found
+      viewCompanyDetails.setAttribute(
+        "license-no",
+        lastRecord.License_Number || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "license-type",
+        lastRecord.W_License_Type || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "license-issue-date",
+        lastRecord.License_Issued_Date || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "active-status",
+        lastRecord.Status || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "entity-classification",
+        lastRecord.Entity_Classification || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "lead-source",
+        lastRecord.Lead_Source || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "cm-tax-name",
+        lastRecord.Client_Manager_Tax || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "activity-name",
+        lastRecord.W_Activity_Group || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "consultant-name",
+        lastRecord.Sales_Person_Client_Manager_Client_Manager_Tax
+      ); // No matching field found
+      viewCompanyDetails.setAttribute(
+        "company-email",
+        lastRecord.Email || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "contact-number",
+        lastRecord.Phone || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "company-address",
+        lastRecord.Address || "Not Available"
+      );
+      viewCompanyDetails.setAttribute(
+        "remarks",
+        lastRecord.Remarks || "Not Available"
+      );
+      viewCompanyDetails.setAttribute("scope-of-work", "Not Available"); // No matching field found
+      viewCompanyDetails.setAttribute(
+        "company-activities",
+        lastRecord.Activity_Group || "Not Available"
+      );
     }
 
     // Set attributes dynamically

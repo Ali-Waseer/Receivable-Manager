@@ -62,6 +62,53 @@ class mcmDao {
         Joining_Date: response.Joining_Date || "N/A", // Field for "Joined Date"
         Last_Modified_Date_By: response.Last_Modified_Date_By || "N/A", // Field for "Last Modified By/Date"
         Referral_Source_Name: response.Referral_Source_Name || "N/A", // Field for "Referral Source"
+        W_Legal_Type: response.W_Legal_Type || "N/A", // Field for "Legal Type"
+        Client_Type: response.Client_Type || "N/A", // Field for "Client Type"
+        License_Number: response.License_Number || "N/A", // Field for "License Number"
+        License_Issue_Date: response.License_Issue_Date || "N/A", // Field for "License Issue Date"
+        W_License_Type: response.W_License_Type || "N/A", // Field for "License Type"
+        Status: response.Status || "N/A", // Field for "Status"
+        Entity_Classification: response.Entity_Classification || "N/A", // Field for "Entity Classification"
+        Lead_Source: response.Lead_Source.name || "N/A", // Field for "Lead Source"
+        Client_Manager_Tax: response.Client_Manager_Tax.name || "N/A", // Field for "Client Manager Tax"
+        W_Activity_Group: response.W_Activity_Group || "N/A", // Field for "Activity Group"
+        Email: response.Email || "N/A", // Field for "Email"
+        Phone: response.Phone || "N/A", // Field for "Phone"
+        Address: response.Address || "N/A", // Field for "Address"
+        Remarks: response.Remarks || "N/A", // Field for "Remarks"
+        Activity_Group: response.Activity_Group || "N/A", // Field for "Activity Group"
+        Sales_Person_Client_Manager_Client_Manager_Tax:
+          response.Sales_Person_Client_Manager_Client_Manager_Tax.name || "N/A", // Field for "Sales Person/Client Manager/Client Manager Tax"
+
+        W_Freezone_Name_Offshore_Name_PRO_Services_Name:
+          response.W_Freezone_Name_Offshore_Name_PRO_Services_Name || "N/A", // Field for "Freezone Name/Offshore Name/PRO Services Name"
+        FC_Group_Company: response.FC_Group_Company?.name || "N/A", // Field for "FC Group Company"
+        License_Issued_Date: response.License_Issued_Date || "N/A", // Field for "License Issued Date"
+      };
+      gridData.push(gridRow);
+    });
+
+    return gridData;
+  }
+
+  converttoFollowupGrdiData(data) {
+    let gridData = [];
+    data.forEach((response, index) => {
+      let gridRow = {
+        serialNumber: index + 1, // Auto-incremented serial number
+
+        Company_ID: response.Company_Id || "N/A", // Company Id
+        Followup_Date: response.Modified_Time || "N/A", // Last modified time
+        Due_Date: response.Due_Date || "N/A", // Due Date
+        Followup_Type: Array.isArray(response.Follow_Up_Type)
+          ? response.Follow_Up_Type.join(", ")
+          : response.Follow_Up_Type || "N/A", // Followup Type as comma-separated string
+        Follow_Up: response.Follow_Up || "N/A", // Follow up
+        Followup_Status: response.Status || "N/A", // Followup Status
+        Created_By: response.Created_By?.name || "N/A", // Created By (User Name)
+        Created_By_UserType: response.Created_By?.email || "N/A", // Created By User Type (Email)
+        Comments: response.Comments || "N/A", // Comments
+        Company_Name: response.Company.name || "N/A", // Company Name
       };
       gridData.push(gridRow);
     });

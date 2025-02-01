@@ -29,6 +29,7 @@ window.rowHeight = 150;
 
 const FormType = Object.freeze({
   COMPANYDETAILS: "companydetails",
+  OTHERFOLLOWUP: "otherfollowup",
   EDIT: "edit",
   VIEW: "view",
   DELETE: "delete",

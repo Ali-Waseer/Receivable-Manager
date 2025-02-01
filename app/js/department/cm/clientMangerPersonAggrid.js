@@ -19,7 +19,6 @@ class CMAggrid {
       pageno: 1,
       perpagecount: 200,
       searchText: "",
-      companyid: companyid,
     };
     let data = await this.CMApi.getMyCompanies(params);
     this.rowdata = this.mcmDao.converttoGrdiData(data.data);
