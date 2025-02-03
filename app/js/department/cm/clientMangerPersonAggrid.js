@@ -232,12 +232,20 @@ class CMAggrid {
       cellRenderer: function (params) {
         const sharedata = {};
         sharedata.inquiryno = params.data.Company_ID;
+        sharedata.id = params.data.id;
         sharedata.isitAccepted = true;
         sharedata.canShowCallButton = true;
         sharedata.stage = "UnderProcess Hot";
         sharedata.pageno = 1;
         return `<div>${generateActionButtonscm({ ...sharedata })}</div>`;
       },
+    },
+    {
+      headerName: "id",
+      field: "id",
+      hide: false,
+      suppressToolPanel: true,
+      width: 100,
     },
     {
       headerName: "Company Id",

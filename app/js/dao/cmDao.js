@@ -4,7 +4,7 @@ class mcmDao {
     data.forEach((response, index) => {
       let gridRow = {
         serialNumber: index + 1, // Example index, assumes index is available to increment serial number
-
+        id: response.id, // Field for "ID"
         Inquiry_Id: response.Inquiry_No.id, // Field for "Actions"
         Company_ID: response.Company_Id, // Field for "Company Id"
         Parent_Company: response.Parent_Company || "N/A", // Field for "Parent Company"

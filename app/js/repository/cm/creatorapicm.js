@@ -93,6 +93,49 @@ class CMApi {
     }
     return [];
   }
+  async getCompanyDocuments({
+    pageno,
+    perpagecount,
+    searchText = "",
+    companyid = "",
+  }) {
+    const payload = {
+      apitype: "aggridfncm",
+      subtype: "getCompanyDocument",
+      companyid: companyid,
+
+      serachtext: "",
+      ownerEmail: "",
+      companytype: "",
+
+      pageNo: "1",
+      perpagecount: "200",
+      serachtext: searchText,
+    };
+    const apiConfig = {
+      api_name: "createComplianceRecord", // The function name from your URL
+      workspace_name: "flyingcolourbusinesssetups",
+      http_method: "POST",
+      content_type: "application/json",
+      payload: payload,
+      query_params: "publickey=wtwPD5nzjraP2hbeFGJXWnKYQ",
+    };
+    try {
+      let responxe = await ZOHO.CREATOR.API.invokecustomapi(apiConfig);
+
+      const parsedResponse = JSON.parse(responxe.result);
+
+      // Extract the data array
+      const responseData = parsedResponse.data;
+      let data = {
+        data: responseData[0],
+      };
+      return data;
+    } catch (error) {
+      console.error(error);
+    }
+    return [];
+  }
 
   async getaggridfilterlist(pageno, perpagecount, searchText) {
     const payload = {

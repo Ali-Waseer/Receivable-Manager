@@ -7,6 +7,7 @@ ZOHO.CREATOR.init().then(function (data) {
 
   let isitsalesorcm = queryParams.usertype;
   let companyid = queryParams.cmpid;
+  let crmid = queryParams.CrmId;
   let form = queryParams.form || "";
   decideGridDepartment(isitsalesorcm);
   window.usertype = isitsalesorcm;
@@ -24,6 +25,16 @@ ZOHO.CREATOR.init().then(function (data) {
         showAggrid((isloaded) => {
           let inquirytype = "MY-COMPANIES";
           otherfollowupgrid.intializeAggrid(companyid);
+        });
+      } else if (
+        form.toLowerCase() == FormType.VIEWDOCUMENTDETAILS.toLowerCase()
+      ) {
+        window.rowHeight = 100;
+        console.log("Client Manager (cm)");
+        window.columnDefs = viewdocumentdetails.columnDefs;
+        showAggrid((isloaded) => {
+          let inquirytype = "MY-COMPANIES";
+          viewdocumentdetails.intializeAggrid(companyid,crmid);
         });
       } else {
         window.rowHeight = 100;
