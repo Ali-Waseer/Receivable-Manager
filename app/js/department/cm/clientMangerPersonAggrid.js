@@ -233,6 +233,7 @@ class CMAggrid {
         const sharedata = {};
         sharedata.inquiryno = params.data.Company_ID;
         sharedata.id = params.data.id;
+        sharedata.cmpname = params.data.Company_Name;
         sharedata.isitAccepted = true;
         sharedata.canShowCallButton = true;
         sharedata.stage = "UnderProcess Hot";

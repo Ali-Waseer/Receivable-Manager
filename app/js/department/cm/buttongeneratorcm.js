@@ -5,6 +5,7 @@ function generateActionButtonscm({
   stage,
   pageno,
   id,
+  cmpname,
 }) {
   const isitnotConvertedanddecline_con = stage
     .toLowerCase()
@@ -16,7 +17,7 @@ function generateActionButtonscm({
   if (isitnotConvertedanddecline_dec || isitnotConvertedanddecline_con) {
     isitnotConvertedanddecline = true;
   }
-  console.log(id);
+  // console.log(id);
   // Predefined icon variables
   const ViewCompanyDetailsIcon = '<i class="fas fa-eye"></i>'; // View Company Details
   const AddCompanyProspectIcon = '<i class="fas fa-user-plus"></i>'; // Add Company Prospect
@@ -75,7 +76,7 @@ function generateActionButtonscm({
       let toptab = pToptab.get(key) || "Followup";
       let active = "footer-button-active";
       // Add onClick event to each button
-      action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}')">${value}</a>`;
+      action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${cmpname}')">${value}</a>`;
     }
     index++;
   }
@@ -92,18 +93,18 @@ function generateActionButtonscm({
         let active = "footer-button-active";
         if (key === "Convert Lead") {
           if (!isitnotConvertedanddecline) {
-            action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}')">${value}</a>`;
+            action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${cmpname}')">${value}</a>`;
           } else {
             action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; opacity:.7; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="#"  target="_parent" disabled>${value}</a>`;
           }
         } else {
-          action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}')">${value}</a>`;
+          action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${cmpname}')">${value}</a>`;
         }
       }
       index++;
     }
   } else {
-    action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active footerbuttonaccept" title="Accept" href="javascript:void(0);" onClick="handleCmButtonClick('inquiryaccept', '${inquiryno}', 'Accept', '${id}')"> Accept </a>`;
+    // action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active footerbuttonaccept" title="Accept" href="javascript:void(0);" onClick="handleCmButtonClick('inquiryaccept', '${inquiryno}', 'Accept', '${id}', '${cmpname}')"> Accept </a>`;
   }
   action_btn += "</div>"; // Close second row
 
@@ -113,7 +114,7 @@ function generateActionButtonscm({
 }
 
 // Example of handleCmButtonClick function
-function handleCmButtonClick(tab, inquiryno, action, id) {
+function handleCmButtonClick(tab, inquiryno, action, id, cmpname) {
   console.log(
     `Button clicked! Tab: ${tab}, Enquiry ID: ${inquiryno}, Action: ${action}`
   );
@@ -123,6 +124,8 @@ function handleCmButtonClick(tab, inquiryno, action, id) {
   const secondnavbar_toptab = "LISTING-DETAILS";
   const subtab = tab;
   const Enquiry_ID = inquiryno;
+
+  cmpname = btoa(cmpname);
   let tabparams = {
     pagename,
     maintab,
@@ -130,6 +133,7 @@ function handleCmButtonClick(tab, inquiryno, action, id) {
     subtab,
     Enquiry_ID,
     id,
+    cmpname,
   };
 
   // NavigateMypage({ ...tabparams }); //this not compatible with iframe

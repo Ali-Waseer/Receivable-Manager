@@ -7,7 +7,7 @@ class ViewDocumentDetails {
 
     this.mcmDao = new mcmDao();
   }
-  async intializeAggrid(companyid, crmid) {
+  async intializeAggrid(companyid, crmid, cmpname) {
     this.initializeCompanyTitleclose();
     await sleep(1500);
     const el = document.querySelector("loading-spinner");
@@ -38,10 +38,11 @@ class ViewDocumentDetails {
     this.intializepaginationstatussDetails();
 
     try {
+      const actionButtonLeft = document.querySelector("#actionButtonLeft");
+      actionButtonLeft.innerText = "Company Name: " + cmpname;
       if (this.rowdata.length > 0) {
-        const actionButtonLeft = document.querySelector("#actionButtonLeft");
         actionButtonLeft.innerText =
-          "Company Name: " + this.rowdata[0].Company_Name;
+          "Company Name: " + cmpname + `\n(${this.rowdata[0].Company_Name})`;
       }
     } catch (error) {}
   }

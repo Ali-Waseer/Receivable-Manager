@@ -122,7 +122,29 @@ class mcmDao {
         serialNumber: index + 1, // Auto-incremented serial number
 
         Company_ID: response.Companies || "N/A", // Company Id
-        Company_Name:response.Companies || "N/A", // Company Id
+        Company_Name: response.Companies || "N/A", // Company Id
+        docType: response.Document_Type || "N/A",
+        url: response.Url1 || "N/A",
+        particular: response.particular || "N/A",
+        expiryDate: response.expiryDate || "N/A",
+        docCategory: response.Document_Categories || "N/A",
+        uploadedByDate: response.Created_At || "N/A",
+        updatedByName: response.Created_By || "N/A",
+        receiptAmount: response.Receipt_Amount || 0,
+      };
+      gridData.push(gridRow);
+    });
+
+    return gridData;
+  }
+  converttoshareDetailsGriddata(data) {
+    let gridData = [];
+    data.forEach((response, index) => {
+      let gridRow = {
+        serialNumber: index + 1, // Auto-incremented serial number
+
+        Company_ID: response.Companies || "N/A", // Company Id
+        Company_Name: response.Companies || "N/A", // Company Id
         docType: response.Document_Type || "N/A",
         url: response.Url1 || "N/A",
         particular: response.particular || "N/A",

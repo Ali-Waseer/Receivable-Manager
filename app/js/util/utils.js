@@ -106,11 +106,12 @@ function createAndNavigateLinkFromIframecm({
   Enquiry_ID,
   url = "",
   id,
+  cmpname,
 }) {
   const custom_url =
     url != null && url != ""
       ? url
-      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${id}&cmpid=${Enquiry_ID}`;
+      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${id}&cmpid=${Enquiry_ID}&cmpname=${cmpname}`;
 
   const a = document.createElement("a");
   a.href = custom_url;

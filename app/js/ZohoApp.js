@@ -8,6 +8,8 @@ ZOHO.CREATOR.init().then(function (data) {
   let isitsalesorcm = queryParams.usertype;
   let companyid = queryParams.cmpid;
   let crmid = queryParams.CrmId;
+  let cmpname = queryParams.cmpname;
+  if (cmpname && cmpname != "") cmpname = atob(cmpname);
   let form = queryParams.form || "";
   decideGridDepartment(isitsalesorcm);
   window.usertype = isitsalesorcm;
@@ -16,34 +18,46 @@ ZOHO.CREATOR.init().then(function (data) {
   el.show();
   function decideGridDepartment(isitsalesorcm) {
     if (isitsalesorcm == "cm") {
-      if (form.toLowerCase() == FormType.COMPANYDETAILS.toLowerCase()) {
-        new ViewCompanyReport(cmaggrid).loadPage(companyid);
-      } else if (form.toLowerCase() == FormType.OTHERFOLLOWUP.toLowerCase()) {
-        window.rowHeight = 100;
-        console.log("Client Manager (cm)");
-        window.columnDefs = otherfollowupgrid.columnDefs;
-        showAggrid((isloaded) => {
-          let inquirytype = "MY-COMPANIES";
-          otherfollowupgrid.intializeAggrid(companyid);
-        });
-      } else if (
-        form.toLowerCase() == FormType.VIEWDOCUMENTDETAILS.toLowerCase()
-      ) {
-        window.rowHeight = 100;
-        console.log("Client Manager (cm)");
-        window.columnDefs = viewdocumentdetails.columnDefs;
-        showAggrid((isloaded) => {
-          let inquirytype = "MY-COMPANIES";
-          viewdocumentdetails.intializeAggrid(companyid,crmid);
-        });
-      } else {
-        window.rowHeight = 100;
-        console.log("Client Manager (cm)");
-        window.columnDefs = cmaggrid.columnDefs;
-        showAggrid((isloaded) => {
-          let inquirytype = "MY-COMPANIES";
-          cmaggrid.intializeAggrid();
-        });
+      switch (form.toLowerCase()) {
+        case FormType.COMPANYDETAILS.toLowerCase():
+          new ViewCompanyReport(cmaggrid).loadPage(companyid);
+          break;
+        case FormType.OTHERFOLLOWUP.toLowerCase():
+          window.rowHeight = 100;
+          console.log("Client Manager (cm)");
+          window.columnDefs = otherfollowupgrid.columnDefs;
+          showAggrid((isloaded) => {
+            let inquirytype = "MY-COMPANIES";
+            otherfollowupgrid.intializeAggrid(companyid, cmpname);
+          });
+          break;
+        case FormType.VIEWDOCUMENTDETAILS.toLowerCase():
+          window.rowHeight = 100;
+          console.log("Client Manager (cm)");
+          window.columnDefs = viewdocumentdetails.columnDefs;
+          showAggrid((isloaded) => {
+            let inquirytype = "MY-COMPANIES";
+            viewdocumentdetails.intializeAggrid(companyid, crmid, cmpname);
+          });
+          break;
+        case FormType.COMPANYSHAREHOLDERLISTING.toLowerCase():
+          window.rowHeight = 100;
+          console.log("Client Manager (cm)");
+          window.columnDefs = viewshareholderdetails.columnDefs;
+          showAggrid((isloaded) => {
+            let inquirytype = "MY-COMPANIES";
+            viewshareholderdetails.intializeAggrid(companyid, crmid, cmpname);
+          });
+          break;
+        default:
+          window.rowHeight = 100;
+          console.log("Client Manager (cm)");
+          window.columnDefs = cmaggrid.columnDefs;
+          showAggrid((isloaded) => {
+            let inquirytype = "MY-COMPANIES";
+            cmaggrid.intializeAggrid();
+          });
+          break;
       }
     } else if (isitsalesorcm == "sp") {
       window.rowHeight = 150;

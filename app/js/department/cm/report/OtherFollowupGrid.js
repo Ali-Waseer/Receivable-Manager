@@ -7,7 +7,7 @@ class OtherFollowupGrid {
 
     this.mcmDao = new mcmDao();
   }
-  async intializeAggrid(companyid) {
+  async intializeAggrid(companyid, cmpname) {
     this.initializeCompanyTitleclose();
     await sleep(1500);
     const el = document.querySelector("loading-spinner");
@@ -37,10 +37,11 @@ class OtherFollowupGrid {
     this.intializepaginationstatussDetails();
 
     try {
-      if (this.rowdata.length > 0) {
-        const actionButtonLeft = document.querySelector("#actionButtonLeft");
+      const actionButtonLeft = document.querySelector("#actionButtonLeft");
+      actionButtonLeft.innerText = "Company Name: " + cmpname;
+      if (!cmpname && this.rowdata.length > 0) {
         actionButtonLeft.innerText =
-          "Company Name: " + this.rowdata[0].Company_Name;
+          "Company Name: " + `${this.rowdata[0].Company_Name}`;
       }
     } catch (error) {}
   }
