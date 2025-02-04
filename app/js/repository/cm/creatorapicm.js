@@ -128,7 +128,7 @@ class CMApi {
       // Extract the data array
       const responseData = parsedResponse.data;
       let data = {
-        data: responseData[0],
+        data: responseData,
       };
       return data;
     } catch (error) {

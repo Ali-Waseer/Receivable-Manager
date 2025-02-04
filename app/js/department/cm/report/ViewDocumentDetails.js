@@ -24,7 +24,7 @@ class ViewDocumentDetails {
     };
     let data = await this.CMApi.getCompanyDocuments(params);
 
-    this.rowdata = this.mcmDao.converttoFollowupGrdiData(data.data);
+    this.rowdata = this.mcmDao.converttoDocumentGriddata(data.data);
 
     window.gridApi?.setGridOption("rowData", this.rowdata);
 
@@ -253,6 +253,14 @@ class ViewDocumentDetails {
     });
   }
 
+  static getdownloadbutton({ Company_ID, url }) {
+    const [baseUrl, queryParams] = url.split("href=");
+    const regex = /https?:\/\/[^\s]+/;
+    const match = url.match(regex);
+    const downloadUrl = match;
+    return `<a class="btn btn-primary w-50 m-2" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; min-width:125px !important" target="_blank" title="Download" href="${downloadUrl}">Download</a>`;
+  }
+
   columnDefs = [
     {
       headerName: "S#",
@@ -264,9 +272,41 @@ class ViewDocumentDetails {
     {
       headerName: "Action",
       field: "action",
-      sortable: true,
-      filter: "agTextColumnFilter",
+
       width: 200,
+      cellRenderer: function (params) {
+        const sharedata = {};
+        sharedata.Company_ID = params.data.Company_ID;
+        sharedata.url = params.data.url;
+
+        return `<div>${ViewDocumentDetails.getdownloadbutton({
+          ...sharedata,
+        })}</div>`;
+      },
+    },
+    {
+      headerName: "url",
+      field: "url",
+      sortable: true,
+      filter: "agSetColumnFilter",
+      width: 180,
+      hide: true,
+    },
+    {
+      headerName: "Company id",
+      field: "Company_ID",
+      sortable: true,
+      filter: "agSetColumnFilter",
+      width: 180,
+      hide: true,
+    },
+    {
+      headerName: "Company Name",
+      field: "Company_Name",
+      sortable: true,
+      filter: "agSetColumnFilter",
+      width: 180,
+      hide: true,
     },
     {
       headerName: "Doc Type",

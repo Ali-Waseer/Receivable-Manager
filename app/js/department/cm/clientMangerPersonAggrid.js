@@ -243,7 +243,7 @@ class CMAggrid {
     {
       headerName: "id",
       field: "id",
-      hide: false,
+      hide: true,
       suppressToolPanel: true,
       width: 100,
     },
