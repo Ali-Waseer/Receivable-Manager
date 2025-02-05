@@ -24,7 +24,7 @@ class ViewShareholderdetails {
     };
     let data = await this.CMApi.GetcompanySharedetails(params);
 
-    this.rowdata = this.mcmDao.converttoDocumentGriddata(data.data);
+    this.rowdata = this.mcmDao.converttoshareDetailsGriddata(data.data);
 
     window.gridApi?.setGridOption("rowData", this.rowdata);
 
@@ -40,10 +40,6 @@ class ViewShareholderdetails {
     try {
       const actionButtonLeft = document.querySelector("#actionButtonLeft");
       actionButtonLeft.innerText = "Company Name: " + cmpname;
-      if (this.rowdata.length > 0) {
-        actionButtonLeft.innerText =
-          "Company Name: " + cmpname + `\n(${this.rowdata[0].Company_Name})`;
-      }
     } catch (error) {}
   }
 

@@ -142,17 +142,35 @@ class mcmDao {
     data.forEach((response, index) => {
       let gridRow = {
         serialNumber: index + 1, // Auto-incremented serial number
-
-        Company_ID: response.Companies || "N/A", // Company Id
-        Company_Name: response.Companies || "N/A", // Company Id
-        docType: response.Document_Type || "N/A",
-        url: response.Url1 || "N/A",
-        particular: response.particular || "N/A",
-        expiryDate: response.expiryDate || "N/A",
-        docCategory: response.Document_Categories || "N/A",
-        uploadedByDate: response.Created_At || "N/A",
-        updatedByName: response.Created_By || "N/A",
-        receiptAmount: response.Receipt_Amount || 0,
+        Company_ID: response.Company?.id || "N/A", // Company Id
+        shareholderType: response.Type || "N/A", // Shareholder / Corporate / Sponsor
+        Partner_ID: response.Partner_Id || "N/A", // Partner Id
+        partnerCorporateName:
+          response.Partner_Name_Corporate_Name?.name || "N/A", // Partner / Corporate Name
+        roleInLicense: response.Role_in_License || "N/A", // Role In License
+        additionalRole: response.Additional_Role.join(", ") || "N/A", // Additional Role
+        totalShare: response.No_of_Share || 0, // Total Share
+        clientEmail: response.Email || "N/A", // Client Email
+        clientMobile: response.Phone || "N/A", // Client Mobile No
+        nationality: response.Nationality || "N/A", // Nationality
+        uaeResident: response.UAE_Resident || "N/A", // UAE Resident
+        emiratesIdExpiry: response.Emirates_Id_Expiry_Date || "N/A", // Emirates Id / Emirates Expiry Date
+        dob: response.DOB || "N/A", // DOB
+        gender: response.Gender || "N/A", // Gender
+        excludeSA: response.Exclude_SA || "N/A", // Exclude SA
+        difcClient: response.DIFC_Client || "N/A", // DIFC Client
+        corporateType: response.Company_Type || "N/A", // Corporate Type
+        corporateLicenseNumber: response.Registration_License_Number || "N/A", // Corporate License Number
+        corporateIncorporationCountry: response.Residing_Incorporation || "N/A", // Corporate Incorporation Country
+        createdDate: response.Created_Time || "N/A", // Created Date
+        passportNo: response.Passport_No || "N/A", // Passport No
+        passportIssueDate: response.Passport_Issue_Date || "N/A", // Passport Issue Date
+        passportExpiryDate: response.Passport_Expiry_Date || "N/A", // Passport Expiry Date
+        authorizationEmailLetter: response.Authorization_Email_Letter || "N/A", // Authorization Email Letter
+        fatherName: response.Father_Name || "N/A", // Father Name
+        spouseName: response.Spouse_Name || "N/A", // Spouse Name
+        pocPrimary: response.POC_Primary || "N/A", // POC Primary
+        clientRemarks: response.Remarks || "N/A", // Client Remarks
       };
       gridData.push(gridRow);
     });
