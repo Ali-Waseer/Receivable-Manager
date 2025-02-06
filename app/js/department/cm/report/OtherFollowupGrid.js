@@ -29,6 +29,8 @@ class OtherFollowupGrid {
 
     // Hide the loading overlay (when data is loaded)
     window.gridApi?.hideOverlay();
+
+    if (this.rowdata.length == 0) window.gridApi?.showNoRowsOverlay();
     el.hide();
     // for followup no filters
     // this.initialzeSystemDefaultGridFilter();

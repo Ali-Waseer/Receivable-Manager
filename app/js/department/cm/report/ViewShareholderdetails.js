@@ -30,6 +30,7 @@ class ViewShareholderdetails {
 
     // Hide the loading overlay (when data is loaded)
     window.gridApi?.hideOverlay();
+    if (this.rowdata.length == 0) window.gridApi?.showNoRowsOverlay();
     el.hide();
     // for followup no filters
     // this.initialzeSystemDefaultGridFilter();
@@ -39,7 +40,9 @@ class ViewShareholderdetails {
 
     try {
       const actionButtonLeft = document.querySelector("#actionButtonLeft");
-      actionButtonLeft.innerText = "Company Name: " + cmpname;
+      actionButtonLeft.innerText =
+        " COMPANY SHAREHOLDERS:: ON COMPANY: " + cmpname;
+      actionButtonLeft.style.fontSize = "13px";
     } catch (error) {}
   }
 

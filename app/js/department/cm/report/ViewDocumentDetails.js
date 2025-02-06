@@ -30,6 +30,7 @@ class ViewDocumentDetails {
 
     // Hide the loading overlay (when data is loaded)
     window.gridApi?.hideOverlay();
+    if (this.rowdata.length == 0) window.gridApi?.showNoRowsOverlay();
     el.hide();
     // for followup no filters
     // this.initialzeSystemDefaultGridFilter();
@@ -39,11 +40,14 @@ class ViewDocumentDetails {
 
     try {
       const actionButtonLeft = document.querySelector("#actionButtonLeft");
-      actionButtonLeft.innerText = "Company Name: " + cmpname;
-      if (this.rowdata.length > 0) {
-        actionButtonLeft.innerText =
-          "Company Name: " + cmpname + `\n(${this.rowdata[0].Company_Name})`;
-      }
+      actionButtonLeft.innerText = "VIEW DOCUMENT:: COMPANY NAME: " + cmpname;
+      // if (this.rowdata.length > 0) {
+      //   actionButtonLeft.innerText =
+      //     "VIEW DOCUMENT;COMPANY NAME: " +
+      //     cmpname +
+      //     `\n(${this.rowdata[0].Company_Name})`;
+      // }
+      actionButtonLeft.style.fontSize = "13px";
     } catch (error) {}
   }
 
@@ -279,10 +283,13 @@ class ViewDocumentDetails {
         const sharedata = {};
         sharedata.Company_ID = params.data.Company_ID;
         sharedata.url = params.data.url;
-
-        return `<div>${ViewDocumentDetails.getdownloadbutton({
-          ...sharedata,
-        })}</div>`;
+        let download = "";
+        if (sharedata.url && sharedata.url != "N/A") {
+          download = ViewDocumentDetails.getdownloadbutton({
+            ...sharedata,
+          });
+        }
+        return `<div>${download}</div>`;
       },
     },
     {

@@ -72,6 +72,27 @@ body {
   border-color: #eb6e12;
   color: white;
 }
+.btn-primary {
+  background-color: #eb6e12;
+  border-color: #eb6e12;
+  color: white;
+}
+.btn-primary:active {
+  background-color: #eb6e12;
+  border-color: #eb6e12;
+  color: white;
+  .btn-primary:focus {
+    background-color: #eb6e12;
+    border-color: #eb6e12;
+    color: white;
+  }
+}
+.btn-primary:disabled {
+  background-color: #eb6e12;
+  border-color: #eb6e12;
+  color: rgb(253, 253, 253);
+  opacity: 0.65;
+}
 .btn-primary:hover {
   background-color: #fefdfd;
   border-color: #eb6e12;
@@ -215,4 +236,9 @@ div#btn_filter_group {
 .container_viewcm {
   margin: 0px !important;
   padding-bottom: 8px;
+}
+
+.btn-ligtht {
+  border: 1px solid #eb5012;
+  color: #eb5012;
 }

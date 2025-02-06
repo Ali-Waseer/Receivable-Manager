@@ -23,7 +23,7 @@ ZOHO.CREATOR.init().then(function (data) {
           new ViewCompanyReport(cmaggrid).loadPage(companyid);
           break;
         case FormType.OTHERFOLLOWUP.toLowerCase():
-          window.rowHeight = 100;
+          window.rowHeight = 75;
           console.log("Client Manager (cm)");
           window.columnDefs = otherfollowupgrid.columnDefs;
           showAggrid((isloaded) => {
@@ -32,7 +32,7 @@ ZOHO.CREATOR.init().then(function (data) {
           });
           break;
         case FormType.VIEWDOCUMENTDETAILS.toLowerCase():
-          window.rowHeight = 100;
+          window.rowHeight = 75;
           console.log("Client Manager (cm)");
           window.columnDefs = viewdocumentdetails.columnDefs;
           showAggrid((isloaded) => {
@@ -41,12 +41,25 @@ ZOHO.CREATOR.init().then(function (data) {
           });
           break;
         case FormType.COMPANYSHAREHOLDERLISTING.toLowerCase():
-          window.rowHeight = 100;
+          window.rowHeight = 75;
           console.log("Client Manager (cm)");
           window.columnDefs = viewshareholderdetails.columnDefs;
           showAggrid((isloaded) => {
             let inquirytype = "MY-COMPANIES";
             viewshareholderdetails.intializeAggrid(companyid, crmid, cmpname);
+          });
+          break;
+        case FormType.REQUESTDECLINE.toLowerCase():
+          window.rowHeight = 75;
+          console.log("Client Manager (cm)");
+          window.columnDefs = viewdeclinecompanydetails.columnDefs;
+          showAggrid((isloaded) => {
+            let inquirytype = "MY-COMPANIES";
+            viewdeclinecompanydetails.intializeAggrid(
+              companyid,
+              crmid,
+              cmpname
+            );
           });
           break;
         default:

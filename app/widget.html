@@ -13,6 +13,7 @@
 
   <!-- <script src="https://js.zohostatic.com/creator/widgets/version/2.0/widgetsdk-min.js"></script> -->
 
+  <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
 
   <!-- AG Grid CSS -->
   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/styles/ag-grid.min.css">
@@ -113,11 +114,68 @@ https://cdn.jsdelivr.net/npm/ag-grid-enterprise@33.0.4/dist/ag-grid-enterprise.m
     </div>
   </div>
 
-  <div style="display: none !important" id="spinnerbox"
-    class="d-flex justify-content-center align-items-center spinhidden ">
-    <div class="spinner-border text-warning " role="status" style="width: 3rem; height: 3rem;"></div>
-    <span class="visually-hidden">Loading...</span>
 
+  <!-- decline Modal -->
+  <!-- Modal Structure -->
+  <div class="modal fade" id="declineBlacklistModal" tabindex="-1" aria-labelledby="declineBlacklistModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="declineBlacklistModalLabel">Request Decline / Black List</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="declineBlacklistForm">
+            <div class="form-row">
+              <div class="row  m-2">
+                <label for="companyId " class="col-sm-4">Company ID:</label>
+                <div class="form-group col-sm-8">
+
+                  <input type="text" class="form-control" id="companyId" name="companyId" value="106512" readonly
+                    disabled>
+                </div>
+              </div>
+              <div class="row m-2">
+                <label for="companyName" class="col-sm-4">Company Name:</label>
+                <div class="form-group col-md-8">
+
+                  <input type="text" class="form-control" id="companyName" name="companyName"
+                    value="HAUSFIT INSTALLATION AND MAINTENANCE LLC" readonly disabled>
+                </div>
+              </div>
+
+              <div class="form-group row m-2">
+                <div class="col-sm-8">
+                  <label class="form-check-label  " for="blacklist">Do you want to black list this
+                    company?</label>
+                </div>
+                <div class="col-sm-4">
+                  <input type="checkbox" class="form-check-input" id="blacklist" name="blacklist">
+                </div>
+              </div>
+              <div class="row m-2">
+                <div class="col-sm-4">
+                  <label for="reason" class="">Decline / Black List Reason:</label>
+                </div>
+                <div class="form-group col-sm-8 ">
+
+                  <select id="reason" name="reason" class="selectpicker">
+                    <option value="">Select...</option>
+
+                  </select>
+
+                </div>
+              </div>
+              <div style="text-align: center;">
+                <button type="submit" class="btn btn-primary">SAVE</button>
+                <button type="button" class="btn btn-ligtht" data-bs-dismiss="modal">CANCEL</button>
+              </div>
+          </form>
+        </div>
+      </div>
+    </div>
   </div>
 
   <span id="downloadmessage" style="display: none;text-align: center;font-weight: 900;"></span>
@@ -147,6 +205,7 @@ https://cdn.jsdelivr.net/npm/ag-grid-enterprise@33.0.4/dist/ag-grid-enterprise.m
   <script src="./js/department/cm/report/OtherFollowupGrid.js"></script>
   <script src="./js/department/cm/report/ViewDocumentDetails.js"></script>
   <script src="./js/department/cm/report/ViewShareholderdetails.js"></script>
+  <script src="./js/department/cm/report/ViewDeclineCompanyDetails.js"></script>
 
   <script src="./js/repository/sa/creatorapisa.js"></script>
   <script src="./js/repository/cm/creatorapicm.js"></script>
@@ -164,11 +223,25 @@ https://cdn.jsdelivr.net/npm/ag-grid-enterprise@33.0.4/dist/ag-grid-enterprise.m
 
 
 
+  <!-- Include Bootstrap JS and dependencies -->
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script> -->
 
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+
+
+  <script>
+
+    // document.getElementById("reason").select2();
+    $(document).ready(function () {
+      // var config = {};
+      // new TomSelect('#reason', config);
+    });
+  </script>
 </body>
 
 </html>

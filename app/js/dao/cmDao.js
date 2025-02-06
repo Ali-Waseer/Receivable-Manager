@@ -137,12 +137,35 @@ class mcmDao {
 
     return gridData;
   }
+
+  converttocompanyDeclinelistGriddata(data) {
+    let gridData = [];
+    if (data.data) {
+      data.data.forEach((response, index) => {
+        let gridRow = {
+          serialNumber: index + 1, // Auto-incremented serial number
+
+          Company_number: response.Company_Id1 || "N/A", // Company Id
+          Company_ID: response.Company_Name?.id || "N/A", // Company Id
+          companyName: response.Company_Name?.name || "N/A", // Company Id
+          declineRequestDate: response.Document_Type || "N/A",
+          declineReason: response.Decline_Blacklist_Reason?.name || "N/A",
+          declineStatus: response.Decline_Blacklist_Reason?.name || "N/A",
+          requestedBy: response?.Created_By?.name || "N/A",
+        };
+        gridData.push(gridRow);
+      });
+    }
+
+    return gridData;
+  }
   converttoshareDetailsGriddata(data) {
     let gridData = [];
     data.forEach((response, index) => {
       let gridRow = {
         serialNumber: index + 1, // Auto-incremented serial number
-        Company_ID: response.Company?.id || "N/A", // Company Id
+        Company_ID: response.Company.id || "N/A", // Company Id
+        // Company_ID_id: response.Company?.id || "N/A", // Company Id
         shareholderType: response.Type || "N/A", // Shareholder / Corporate / Sponsor
         Partner_ID: response.Partner_Id || "N/A", // Partner Id
         partnerCorporateName:
