@@ -40,6 +40,7 @@ function RefreshMypageGotoParent() {
   // openUrl("#Script:page.parent.refresh ", "parent window");
   // this only iframe reload or refresh not parent so this not useful
   window.location.reload();
+  // window.parent.location.reload();
 }
 function RefreshMypageGotoParentCreator() {
   console.log(window.location);
@@ -189,12 +190,10 @@ function previewmyFile(Elemenetid, base64Image) {
   element.insertBefore(img, element.children[element.children.length - 1]);
 }
 
-function showAsterikrequiredSymbolField() {
-  const requiredInputs = document.querySelectorAll(
-    "input[required], select[required], textarea[required]"
-  );
+function showAsterikrequiredSymbolField(form) {
+  const requiredInputs = form.querySelectorAll("input, select, textarea");
   requiredInputs.forEach((input) => {
-    const label = input.closest(".mb-3").querySelector("label");
+    const label = input.closest(".row").querySelector("label");
     if (label) {
       label.innerHTML = `<span style="color: red;">*</span> ${label.innerHTML}`;
     }
@@ -231,4 +230,39 @@ function downloadBase64File(base64, filename) {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+}
+function showHiddenreadonlyfield(form) {
+  const formData = new FormData();
+  // Collect all input elements in the form
+  const inputs = form.querySelectorAll("input, select, textarea");
+
+  const originalStates = []; // Store original state (readonly and disabled)
+
+  inputs.forEach((input, index) => {
+    // Save original state
+    originalStates[index] = {
+      readonly: input.readOnly,
+      disabled: input.disabled,
+    };
+
+    // Temporarily remove readonly and disabled
+    input.readOnly = false;
+    input.disabled = false;
+  });
+
+  // Create FormData after enabling fields
+  inputs.forEach((input) => {
+    if (input.name == "blacklist") {
+      formData.append(input.name, input.checked);
+    } else {
+      formData.append(input.name, input.value);
+    }
+  });
+
+  inputs.forEach((input, index) => {
+    input.readOnly = originalStates[index].readonly;
+    input.disabled = originalStates[index].disabled;
+  });
+
+  return formData;
 }

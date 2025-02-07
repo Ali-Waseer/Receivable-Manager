@@ -9,6 +9,7 @@ class ViewShareholderdetails {
   }
   async intializeAggrid(companyid, crmid, cmpname) {
     this.initializeCompanyTitleclose();
+    this.loadcompanyname(cmpname);
     await sleep(1500);
     const el = document.querySelector("loading-spinner");
 
@@ -46,6 +47,18 @@ class ViewShareholderdetails {
     } catch (error) {}
   }
 
+  loadcompanyname(cmpname) {
+    try {
+      const actionButtonLeft = document.querySelector("#actionButtonLeft");
+      actionButtonLeft.innerText = "COMPANY NAME: " + cmpname;
+      // if (this.rowdata.length > 0) {
+      //   actionButtonLeft.innerText =
+      //     "VIEW DOCUMENT;COMPANY NAME: " +
+      //     cmpname +
+      //     `\n(${this.rowdata[0].Company_Name})`;
+      // }
+    } catch (error) {}
+  }
   initializeCompanyTitleclose() {
     const urltab = "MY-COMPANIES";
     let myCompanyTitle = ` <div style="width: 100%;height:100px;  max-height:700px; overflow: auto;margin:0px" class="container my-5 container_viewcm">

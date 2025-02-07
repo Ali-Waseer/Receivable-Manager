@@ -2,6 +2,6 @@
 
 // document.addEventListener("DOMContentLoaded", function () {});
 document.addEventListener("DOMContentLoaded", function () {
-  showAsterikrequiredSymbolField();
+  // showAsterikrequiredSymbolField();
 });
 //show divs bysed on existing or news share holder

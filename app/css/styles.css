@@ -242,3 +242,8 @@ div#btn_filter_group {
   border: 1px solid #eb5012;
   color: #eb5012;
 }
+
+.form-check-input[type="checkbox"] {
+  border-radius: 0.25em;
+  border: 1px solid;
+}

@@ -10,6 +10,8 @@ class ViewDeclineCompanyDetails {
     document
       .getElementById("declineBlacklistForm")
       .addEventListener("submit", this.saveDeclinerequest.bind(this));
+    const form = document.getElementById("declineBlacklistForm");
+    showAsterikrequiredSymbolField(form);
   }
 
   async getcrmCompanyDeclineReason() {
@@ -34,6 +36,9 @@ class ViewDeclineCompanyDetails {
   }
   async intializeAggrid(companyid, crmid, cmpname) {
     this.initializeCompanyTitleclose();
+
+    this.loadcompanyname(cmpname);
+    this.loadcompanydetailsinmodal(companyid, cmpname, crmid);
     this.getcrmCompanyDeclineReason();
     await sleep(1500);
     const el = document.querySelector("loading-spinner");
@@ -64,7 +69,8 @@ class ViewDeclineCompanyDetails {
 
     // this.initializesavedFilters();
     this.intializepaginationstatussDetails();
-
+  }
+  loadcompanyname(cmpname) {
     try {
       const actionButtonLeft = document.querySelector("#actionButtonLeft");
       actionButtonLeft.innerText = "COMPANY NAME: " + cmpname;
@@ -75,6 +81,15 @@ class ViewDeclineCompanyDetails {
       //     `\n(${this.rowdata[0].Company_Name})`;
       // }
     } catch (error) {}
+  }
+
+  loadcompanydetailsinmodal(cmpid, cmpname, cid) {
+    const companyId = document.querySelector("#companyId");
+    const companyName = document.querySelector("#companyName");
+    const crmid = document.querySelector("#crmid");
+    companyId.value = cmpid;
+    companyName.value = cmpname;
+    crmid.value = cid;
   }
   async autoSizeAll(skipHeader) {
     // const allColumnIds = [];
@@ -312,15 +327,79 @@ class ViewDeclineCompanyDetails {
     const downloadUrl = match;
     return `<a class="btn btn-primary w-50 m-2" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; min-width:125px !important" target="_blank" title="Download" href="${downloadUrl}">Download</a>`;
   }
+  convertformtojson(form) {
+    const formdata = showHiddenreadonlyfield(form);
+    const json = {};
+    formdata.forEach((value, key) => {
+      json[key] = value;
+    });
+    return JSON.stringify(json);
+  }
 
-  saveDeclinerequest(e) {
+  refreshMyparentpage() {
+    const pagename = "Client_Manager_SH";
+    const maintab = "MY-COMPANIES";
+    const secondnavbar_toptab = "LISTING-DETAILS";
+
+    let url = `${window.mainurl}#Page:${pagename}?tab=${maintab}`;
+    let tabparams = {
+      url,
+    };
+
+    // NavigateMypage({ ...tabparams }); //this not compatible with iframe
+    createAndNavigateLinkFromIframecm({ ...tabparams });
+  }
+  async saveDeclinerequest(e) {
     e.preventDefault();
     const submitButton = e.submitter;
+    submitButton.disabled = true;
+
     try {
-      submitButton.disabled = true;
+      let isvalidform = this.validatemodalform(e);
+      if (isvalidform) {
+        const json = this.convertformtojson(e.target);
+        let data = await this.CMApi.SaveDeclinecompany(json);
+
+        if ((data.data = "success")) {
+          submitButton.disabled = false;
+          this.refreshMyparentpage();
+        }
+      }
     } catch (error) {
       submitButton.disabled = false;
     }
+  }
+
+  validatemodalform(e) {
+    // Validate my form field even if hidden
+    const form = e.target;
+
+    const formData = showHiddenreadonlyfield(form);
+
+    let isValid = true;
+
+    for (let [name, value] of formData.entries()) {
+      const input = form.querySelector(`[name="${name}"]`);
+      if (input) {
+        input.readOnly = false; // Make the field editable for validation
+        if (input.hasAttribute("required") && value.trim() == "") {
+          isValid = false;
+          input.classList.add("is-invalid");
+        } else {
+          input.classList.remove("is-invalid");
+        }
+        input.readOnly = true; // Revert the field to readonly
+      }
+    }
+
+    if (!isValid) {
+      const submitButton = e.submitter;
+      submitButton.disabled = false;
+      showToast("Enter valid details", e.target, false, true);
+      throw new Error("Form validation failed");
+    }
+
+    return isValid;
   }
 
   columnDefs = [
