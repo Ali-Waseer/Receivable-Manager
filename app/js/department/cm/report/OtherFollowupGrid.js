@@ -49,7 +49,7 @@ class OtherFollowupGrid {
   }
 
   initializeCompanyTitleclose() {
-    const urltab = "MY-COMPANIES";
+    var urltab = window.maintab ?? "MY-COMPANIES";
     let myCompanyTitle = ` <div style="width: 100%;height:100px;  max-height:700px; overflow: auto;margin:0px" class="container my-5 container_viewcm">
       <button id="actionButtonLeft" class="btn btn-primary  my-3 px-4" style="float:left" >ComapnyName:</button>
 
@@ -62,6 +62,7 @@ class OtherFollowupGrid {
     const actionButtonRight = document.querySelector("#actionButtonRight");
 
     actionButtonRight.addEventListener("click", () => {
+      urltab = window.maintab;
       // alert("Action button clicked!");
       createAndNavigateLinkFromIframe({
         pagename: "",

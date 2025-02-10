@@ -15,6 +15,7 @@ ZOHO.CREATOR.init().then(function (data) {
   let form = queryParams.form || "";
   decideGridDepartment(isitsalesorcm);
   window.usertype = queryParams.usertype;
+
   reusablefactory.department = isitsalesorcm;
   const el = document.querySelector("loading-spinner");
   el.show();

@@ -142,7 +142,7 @@ class ViewCompanyDetails extends HTMLElement {
     const scopeOfWork = this.getAttribute("scope-of-work") || "Not Available";
     const companyActivities =
       this.getAttribute("company-activities") || "Not Available";
-    const urltab = this.getAttribute("urltab") || "MY-COMPANIES";
+    var urltab = this.getAttribute("urltab") ?? "MY-COMPANIES";
 
     // Replace the placeholders with the values
     const companyDetailsHTML = companydetails
@@ -180,6 +180,7 @@ class ViewCompanyDetails extends HTMLElement {
     // Add an event listener to the button for custom actions
     const actionButton = this.querySelector("#actionButton");
     actionButton.addEventListener("click", () => {
+      urltab = window.maintab;
       // alert("Action button clicked!");
       createAndNavigateLinkFromIframe({
         pagename: "",

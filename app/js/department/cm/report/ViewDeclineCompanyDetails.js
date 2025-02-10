@@ -100,7 +100,7 @@ class ViewDeclineCompanyDetails {
     // window.gridApi?.autoSizeColumns(allColumnIds, skipHeader);
   }
   initializeCompanyTitleclose() {
-    const urltab = "MY-COMPANIES";
+    var urltab = window.maintab ?? "MY-COMPANIES";
     let myCompanyTitle = ` <div style="width: 100%;height:100px;  max-height:700px; overflow: auto;margin:0px" class="container my-5 container_viewcm">
       <button id="actionButtonLeft" class="btn btn-primary  my-3 px-4" style="float:left" >ComapnyName:</button>
       <button id="actionButtonleftaction" class="btn btn-primary  my-3 mx-2 px-4" style="float:left" >+ REQUEST DECLINE</button>
@@ -126,6 +126,7 @@ class ViewDeclineCompanyDetails {
     });
 
     actionButtonRight.addEventListener("click", () => {
+      urltab = window.maintab;
       // alert("Action button clicked!");
       createAndNavigateLinkFromIframe({
         pagename: "",
