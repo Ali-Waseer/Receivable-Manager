@@ -86,10 +86,11 @@ function createAndNavigateLinkFromIframe({
   Enquiry_ID,
   url = "",
 }) {
+  let usertype = window.usertype && `Usertype=${window.usertype}`;
   const custom_url =
     url != null && url != ""
       ? url
-      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&Enquiry_id=${Enquiry_ID}`;
+      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&PType=${subtab}&CrmId=${Enquiry_ID}&Enquiry_id=${Enquiry_ID}&${usertype}`;
 
   const a = document.createElement("a");
   a.href = custom_url;

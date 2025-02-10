@@ -5,19 +5,22 @@ ZOHO.CREATOR.init().then(function (data) {
 
   console.log(queryParams);
 
-  let isitsalesorcm = queryParams.usertype;
+  let isitsalesorcm = queryParams.usertype ?? "sp";
   let companyid = queryParams.cmpid;
   let crmid = queryParams.CrmId;
   let cmpname = queryParams.cmpname;
+  let maintab = queryParams.tab;
+
   if (cmpname && cmpname != "") cmpname = atob(cmpname);
   let form = queryParams.form || "";
   decideGridDepartment(isitsalesorcm);
-  window.usertype = isitsalesorcm;
+  window.usertype = queryParams.usertype;
   reusablefactory.department = isitsalesorcm;
   const el = document.querySelector("loading-spinner");
   el.show();
   function decideGridDepartment(isitsalesorcm) {
     if (isitsalesorcm == "cm") {
+      window.maintab = maintab ?? "MY-COMPANIES";
       switch (form.toLowerCase()) {
         case FormType.COMPANYDETAILS.toLowerCase():
           new ViewCompanyReport(cmaggrid).loadPage(companyid);
@@ -73,6 +76,7 @@ ZOHO.CREATOR.init().then(function (data) {
           break;
       }
     } else if (isitsalesorcm == "sp") {
+      window.maintab = maintab ?? "MY-INQUIRY";
       window.rowHeight = 150;
       console.log("salesperson (sp)");
       window.columnDefs = salesaggrid.columnDefs;

@@ -16,6 +16,7 @@ function generateActionButtons({
   pageno = 1, // Default value
   isitAccepted = true, // Default value
   isitMarkettinglead = false, // Default value
+  maintab = "MY-INQUIRY",
 }) {
   const isitnotConvertedanddecline_con = stage
     .toLowerCase()
@@ -105,7 +106,7 @@ function generateActionButtons({
       let toptab = pToptab.get(key) || "Followup";
       let active = "footer-button-active";
       // Add onClick event to each button
-      action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')">${value}</a>`;
+      action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}','${maintab}')">${value}</a>`;
     }
     index++;
   }
@@ -122,12 +123,12 @@ function generateActionButtons({
         let active = "footer-button-active";
         if (key === "Convert Lead") {
           if (!isitnotConvertedanddecline) {
-            action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')">${value}</a>`;
+            action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}','${maintab}')">${value}</a>`;
           } else {
             action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; opacity:.7; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="#"  target="_parent" disabled>${value}</a>`;
           }
         } else {
-          action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')">${value}</a>`;
+          action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}','${maintab}')">${value}</a>`;
         }
       }
       index++;
@@ -158,13 +159,16 @@ function generateActionButtons({
 }
 
 // Example of handleButtonClick function
-function handleButtonClick(tab, inquiryno, action) {
+function handleButtonClick(tab, inquiryno, action, maintab) {
   console.log(
     `Button clicked! Tab: ${tab}, Enquiry ID: ${inquiryno}, Action: ${action}`
   );
 
-  const pagename = "Salesperson_SH2";
-  const maintab = "AGGRID";
+  const pagename =
+    window.usertype && window.usertype == "sp"
+      ? "Client_Manager_SH"
+      : "Salesperson_SH2";
+  // const maintab = maintab; // "AGGRID";
   const secondnavbar_toptab = "LISTING-DETAILS";
   const subtab = tab;
   const Enquiry_ID = inquiryno;
@@ -229,7 +233,7 @@ function generatecallLogbtn(
     const toptab = "Call-Log";
     const key = "Call-Log";
     // Add a "Call Log" button linking to a call log page
-    const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}')"     target="_parent">
+    const calllog_html = `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active" title="Call Log" href="javascript:void(0);" onClick="handleButtonClick('${toptab}', '${inquiryno}', '${key}','${maintab}')"     target="_parent">
     <i class="fa fa-database"></i>
               </a>`;
 

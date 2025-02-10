@@ -233,6 +233,7 @@ class SalesPersonAggrid {
         sharedata.callNotConnectedStatus = params.data.callNotConnectedStatus;
         sharedata.stage = "UnderProcess Hot";
         sharedata.pageno = 1;
+        sharedata.maintab = window.maintab;
         return `<div>${generateActionButtons({ ...sharedata })}</div>`;
       },
     },

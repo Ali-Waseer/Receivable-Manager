@@ -26,6 +26,7 @@ window.dom_spinnerbox = document.getElementById("spinnerbox");
 window.coloumndef = [];
 window.gridApi = null;
 window.rowHeight = 150;
+window.maintab = "MY-INQUIRY";
 
 const FormType = Object.freeze({
   COMPANYDETAILS: "companydetails",

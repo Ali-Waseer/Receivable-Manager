@@ -6,6 +6,7 @@ function generateActionButtonscm({
   pageno,
   id,
   cmpname,
+  maintab="MY-COMPANIES"
 }) {
   const isitnotConvertedanddecline_con = stage
     .toLowerCase()
@@ -76,7 +77,7 @@ function generateActionButtonscm({
       let toptab = pToptab.get(key) || "Followup";
       let active = "footer-button-active";
       // Add onClick event to each button
-      action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${cmpname}')">${value}</a>`;
+      action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${cmpname}','${maintab}')">${value}</a>`;
     }
     index++;
   }
@@ -93,18 +94,18 @@ function generateActionButtonscm({
         let active = "footer-button-active";
         if (key === "Convert Lead") {
           if (!isitnotConvertedanddecline) {
-            action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${cmpname}')">${value}</a>`;
+            action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${cmpname}','${maintab}')">${value}</a>`;
           } else {
             action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; opacity:.7; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="#"  target="_parent" disabled>${value}</a>`;
           }
         } else {
-          action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${cmpname}')">${value}</a>`;
+          action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleCmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${cmpname}','${maintab}')">${value}</a>`;
         }
       }
       index++;
     }
   } else {
-    // action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active footerbuttonaccept" title="Accept" href="javascript:void(0);" onClick="handleCmButtonClick('inquiryaccept', '${inquiryno}', 'Accept', '${id}', '${cmpname}')"> Accept </a>`;
+    // action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button footer-button-active footerbuttonaccept" title="Accept" href="javascript:void(0);" onClick="handleCmButtonClick('inquiryaccept', '${inquiryno}', 'Accept', '${id}', '${cmpname}','${maintab}')"> Accept </a>`;
   }
   action_btn += "</div>"; // Close second row
 
@@ -114,13 +115,13 @@ function generateActionButtonscm({
 }
 
 // Example of handleCmButtonClick function
-function handleCmButtonClick(tab, inquiryno, action, id, cmpname) {
+function handleCmButtonClick(tab, inquiryno, action, id, cmpname,maintab) {
   console.log(
     `Button clicked! Tab: ${tab}, Enquiry ID: ${inquiryno}, Action: ${action}`
   );
 
   const pagename = "Client_Manager_SH";
-  const maintab = "MY-COMPANIES";
+  // const maintab = maintab;//"MY-COMPANIES";
   const secondnavbar_toptab = "LISTING-DETAILS";
   const subtab = tab;
   const Enquiry_ID = inquiryno;

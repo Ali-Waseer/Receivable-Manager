@@ -238,6 +238,7 @@ class CMAggrid {
         sharedata.canShowCallButton = true;
         sharedata.stage = "UnderProcess Hot";
         sharedata.pageno = 1;
+        sharedata.maintab = window.maintab;
         return `<div>${generateActionButtonscm({ ...sharedata })}</div>`;
       },
     },
