@@ -29,7 +29,6 @@ function generateActionButtons({
     isitnotConvertedanddecline = true;
   }
 
-
   // Mapping icons to their respective button names
   const icons_map = new Map([
     ["View Lead Description", EyeIcon_View],

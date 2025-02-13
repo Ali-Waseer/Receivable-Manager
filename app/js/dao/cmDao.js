@@ -155,7 +155,7 @@ class mcmDao {
         NOF_Status: item.NOF_Status || "N/A",
         NOF_Id: item.NOF_Id || "N/A",
         subLeadSource: item.Sub_Lead_Source || "N/A",
-        createdByDate: `${item.Created_By || "N/A"} / ${
+        createdByDate: `${item.Created_By.name || "N/A"} / ${
           item.Created_Time || "N/A"
         }`, // Combine Created By and Created Date
       };
