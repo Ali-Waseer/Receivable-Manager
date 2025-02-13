@@ -137,6 +137,33 @@ class mcmDao {
 
     return gridData;
   }
+  converttosubleadGriddata(data) {
+    let gridData = [];
+    data.forEach((item, index) => {
+      let gridRow = {
+        serialNumber: index + 1, // Auto-incremented serial number
+        action: "", // Action will be handled by cellRenderer
+        companyIdName: `${item.Company_ID || "N/A"} / ${
+          item.Company_Name || "N/A"
+        }`, // Combine Company Id and Name
+        subLeadId: item.Sub_Lead_Id || "N/A",
+        cpNumber: item.CP_Number || "N/A",
+        services: item.Services || "N/A",
+        serviceDetails: item.Service_Details || "N/A",
+        lastFollowup: item.Last_Followup || "N/A",
+        subLeadStatus: item.sublead_Status || "N/A",
+        NOF_Status: item.NOF_Status || "N/A",
+        NOF_Id: item.NOF_Id || "N/A",
+        subLeadSource: item.Sub_Lead_Source || "N/A",
+        createdByDate: `${item.Created_By || "N/A"} / ${
+          item.Created_Time || "N/A"
+        }`, // Combine Created By and Created Date
+      };
+      gridData.push(gridRow);
+    });
+
+    return gridData;
+  }
 
   converttocompanyDeclinelistGriddata(data) {
     let gridData = [];

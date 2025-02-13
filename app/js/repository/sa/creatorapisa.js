@@ -5,7 +5,7 @@ class salesApi {
     const payload = {
       apitype: "getInquirylist",
       subtype: "MY-INQUIRY",
-
+      tab: window?.maintab,
       pageNo: "1",
       perpagecount: "200",
       serachtext: "",

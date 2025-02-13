@@ -247,3 +247,17 @@ div#btn_filter_group {
   border-radius: 0.25em;
   border: 1px solid;
 }
+.btn_nof {
+  max-width: 35px !important;
+  min-width: 35px !important;
+  height: 35px;
+}
+.btn_nof_convert {
+  max-width: fit-content !important;
+  /* min-width: 35px !important; */
+  height: 35px;
+}
+
+a.btn.btn-primary.m-1.btn_nof_convert {
+  width: fit-content !important;
+}

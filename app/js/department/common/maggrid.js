@@ -1,6 +1,13 @@
 var rowData = [];
 
 function initgridoptions() {
+  function onFirstDataRendered(params) {
+    window.subgridApi = params.api;
+    // arbitrarily expand a row for presentational purposes
+    // setTimeout(() => {
+    //   params.api.getDisplayedRowAtIndex(1).setExpanded(true);
+    // }, 0);
+  }
   return (gridOptions = {
     rowHeight: window.rowHeight,
     // statusBar: {
@@ -13,6 +20,7 @@ function initgridoptions() {
     //   ],
     // },
     columnDefs: window.columnDefs,
+
     rowData: rowData,
     pagination: true,
     paginationPageSize: window.perPagecount,
@@ -55,6 +63,19 @@ function initgridoptions() {
         // );
       });
     },
+    masterDetail: true,
+    detailCellRendererParams: {
+      detailGridOptions: {
+        columnDefs: window.subcoloumndef,
+        defaultColDef: {
+          flex: 1,
+        },
+      },
+      getDetailRowData: (params) => {
+        params.successCallback(params.data.callRecords);
+      },
+    },
+    onFirstDataRendered: onFirstDataRendered,
   });
 }
 

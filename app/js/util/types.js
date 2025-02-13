@@ -24,13 +24,16 @@ window.dom_pagination_status_details =
 window.dom_btn_filter_group = document.getElementById("btn_filter_group");
 window.dom_spinnerbox = document.getElementById("spinnerbox");
 window.coloumndef = [];
+window.subcoloumndef = [];
 window.gridApi = null;
+window.subgridApi = null;
 window.rowHeight = 150;
 window.maintab = "MY-INQUIRY";
 
 const FormType = Object.freeze({
   COMPANYDETAILS: "companydetails",
   OTHERFOLLOWUP: "otherfollowup",
+  ADDORDERFORM: "AddOrderForm",
   VIEWDOCUMENTDETAILS: "ViewDocumentDetails",
   REQUESTDECLINE: "RequestDecline",
   COMPANYSHAREHOLDERLISTING: "CompanyShareholderListing",
@@ -38,3 +41,23 @@ const FormType = Object.freeze({
   VIEW: "view",
   DELETE: "delete",
 });
+
+// iconlist;
+
+// Predefined icon variables
+const PencilIcon_Edit = '<i class="fas fa-pencil-alt"></i>';
+const EyeIcon_View = '<i class="fas fa-eye"></i>';
+const QuestionIcon_Preq = '<i class="fas fa-question"></i>';
+const AddIcon_Followup = '<i class="fas fa-plus-square"></i>';
+const AddIcon_Qoutation = '<i class="fas fa-file-alt"></i>';
+const AddUserIcon_Qoutation = '<i class="fas fa-user"></i>';
+const AddUploadIcon_Qoutation = '<i class="fas fa-upload"></i>';
+const AddcalcIcon_Viewing = '<i class="fas fa-calculator"></i>';
+const AddmessageIcon_Requi = '<i class="fas fa-comment-dots"></i>';
+const AddtickIcon_Compliance = '<i class="fas fa-check-circle"></i>';
+const AddsynceIcon_Convert = '<i class="fas fa-sync-alt"></i>';
+const AddNoteIcon_Nof = '<i class="fa fa-file-signature"></i>';
+const AddchatIcon_review = '<i class="fas fa-comment-alt"></i>';
+const AddsettingsIcon_assignlog = '<i class="fas fa-cogs"></i>';
+const AddCardIcon_biscard = '<i class="fas fa-credit-card"></i>';
+const AdddIconb_Payreminder = '<i class="fas fa-receipt"></i>';

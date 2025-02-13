@@ -6,7 +6,7 @@ function generateActionButtonscm({
   pageno,
   id,
   cmpname,
-  maintab="MY-COMPANIES"
+  maintab = "MY-COMPANIES",
 }) {
   const isitnotConvertedanddecline_con = stage
     .toLowerCase()
@@ -30,6 +30,7 @@ function generateActionButtonscm({
   const CompanyShareholderListingIcon = '<i class="fas fa-users"></i>'; // Company Shareholder Listing
   const ViewDocumentDetailsIcon = '<i class="fas fa-file-alt"></i>'; // View Document Details
   const RequestDeclineIcon = '<i class="fas fa-times-circle"></i>'; // Request Decline
+  const AddNoteIcon_Nof = '<i class="fa fa-file-signature"></i>';
 
   // Mapping icons to their respective button names
   const icons_map = new Map([
@@ -41,10 +42,19 @@ function generateActionButtonscm({
     ["Add Company History", AddCompanyHistoryIcon],
     ["Add Company Portfolio", AddCompanyPortfolioIcon],
     ["Company Shareholder Listing", CompanyShareholderListingIcon],
+
     ["View Document Details", ViewDocumentDetailsIcon],
     ["Request Decline", RequestDeclineIcon],
   ]);
 
+  if (window.maintab == "MY-COMPANIES") {
+    const entries = Array.from(icons_map.entries());
+    icons_map.clear();
+    entries.splice(entries.length - 1, 0, ["Add Order Form", AddNoteIcon_Nof]);
+    for (const [key, value] of entries) {
+      icons_map.set(key, value);
+    }
+  }
   // Action buttons string
   let action_btn = "";
 
@@ -71,6 +81,10 @@ function generateActionButtonscm({
     ["View Document Details", "ViewDocumentDetails"],
     ["Request Decline", "RequestDecline"],
   ]);
+
+  if (window.maintab == "MY-COMPANIES") {
+    pToptab.set("Add Order Form", "AddOrderForm");
+  }
 
   for (const [key, value] of icons_map.entries()) {
     if (index < half_index) {
@@ -115,7 +129,7 @@ function generateActionButtonscm({
 }
 
 // Example of handleCmButtonClick function
-function handleCmButtonClick(tab, inquiryno, action, id, cmpname,maintab) {
+function handleCmButtonClick(tab, inquiryno, action, id, cmpname, maintab) {
   console.log(
     `Button clicked! Tab: ${tab}, Enquiry ID: ${inquiryno}, Action: ${action}`
   );

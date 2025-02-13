@@ -5,13 +5,14 @@ class CMApi {
     pageno,
     perpagecount,
     searchText = "",
+
     companyid = "",
   }) {
     const payload = {
       apitype: "aggridfncm",
       subtype: "getCompnies",
       companyid: companyid,
-
+      tab: window?.maintab,
       serachtext: "",
       ownerEmail: "",
       companytype: "",
@@ -136,6 +137,97 @@ class CMApi {
     }
     return [];
   }
+
+  async getCompanySublead({
+    pageno,
+    perpagecount,
+    searchText = "",
+    companyid = "",
+  }) {
+    const payload = {
+      apitype: "aggridfncm",
+      subtype: "getCompanySubleadsh",
+      companyid: companyid,
+
+      serachtext: "",
+      ownerEmail: "",
+      companytype: "",
+
+      pageNo: "1",
+      perpagecount: "200",
+      serachtext: searchText,
+    };
+    const apiConfig = {
+      api_name: "createComplianceRecord", // The function name from your URL
+      workspace_name: "flyingcolourbusinesssetups",
+      http_method: "POST",
+      content_type: "application/json",
+      payload: payload,
+      query_params: "publickey=wtwPD5nzjraP2hbeFGJXWnKYQ",
+    };
+    try {
+      let responxe = await ZOHO.CREATOR.API.invokecustomapi(apiConfig);
+
+      const parsedResponse = JSON.parse(responxe.result);
+
+      // Extract the data array
+      const responseData = parsedResponse.data;
+      let data = {
+        data: responseData,
+      };
+      return data;
+    } catch (error) {
+      console.error(error);
+    }
+    return [];
+  }
+
+  async getCompanySubleadNof({
+    pageno,
+    perpagecount,
+    searchText = "",
+    companyid = "",
+    sublead = "",
+  }) {
+    const payload = {
+      apitype: "aggridfncm",
+      subtype: "getCompanySubleadNofSh",
+      companyid: companyid,
+      subleadid: subleadid,
+
+      serachtext: "",
+      ownerEmail: "",
+      companytype: "",
+
+      pageNo: "1",
+      perpagecount: "200",
+      serachtext: searchText,
+    };
+    const apiConfig = {
+      api_name: "createComplianceRecord", // The function name from your URL
+      workspace_name: "flyingcolourbusinesssetups",
+      http_method: "POST",
+      content_type: "application/json",
+      payload: payload,
+      query_params: "publickey=wtwPD5nzjraP2hbeFGJXWnKYQ",
+    };
+    try {
+      let responxe = await ZOHO.CREATOR.API.invokecustomapi(apiConfig);
+
+      const parsedResponse = JSON.parse(responxe.result);
+
+      // Extract the data array
+      const responseData = parsedResponse.data;
+      let data = {
+        data: responseData,
+      };
+      return data;
+    } catch (error) {
+      console.error(error);
+    }
+    return [];
+  }
+
   async GetcompanySharedetails({
     pageno,
     perpagecount,

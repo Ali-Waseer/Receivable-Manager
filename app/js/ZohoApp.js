@@ -27,7 +27,7 @@ ZOHO.CREATOR.init().then(function (data) {
           new ViewCompanyReport(cmaggrid).loadPage(companyid);
           break;
         case FormType.OTHERFOLLOWUP.toLowerCase():
-          window.rowHeight = 75;
+          window.rowHeight = 63;
           console.log("Client Manager (cm)");
           window.columnDefs = otherfollowupgrid.columnDefs;
           showAggrid((isloaded) => {
@@ -36,7 +36,7 @@ ZOHO.CREATOR.init().then(function (data) {
           });
           break;
         case FormType.VIEWDOCUMENTDETAILS.toLowerCase():
-          window.rowHeight = 75;
+          window.rowHeight = 63;
           console.log("Client Manager (cm)");
           window.columnDefs = viewdocumentdetails.columnDefs;
           showAggrid((isloaded) => {
@@ -45,7 +45,7 @@ ZOHO.CREATOR.init().then(function (data) {
           });
           break;
         case FormType.COMPANYSHAREHOLDERLISTING.toLowerCase():
-          window.rowHeight = 75;
+          window.rowHeight = 63;
           console.log("Client Manager (cm)");
           window.columnDefs = viewshareholderdetails.columnDefs;
           showAggrid((isloaded) => {
@@ -54,7 +54,7 @@ ZOHO.CREATOR.init().then(function (data) {
           });
           break;
         case FormType.REQUESTDECLINE.toLowerCase():
-          window.rowHeight = 75;
+          window.rowHeight = 63;
           console.log("Client Manager (cm)");
           window.columnDefs = viewdeclinecompanydetails.columnDefs;
           showAggrid((isloaded) => {
@@ -64,6 +64,16 @@ ZOHO.CREATOR.init().then(function (data) {
               crmid,
               cmpname
             );
+          });
+          break;
+        case FormType.ADDORDERFORM.toLowerCase():
+          window.rowHeight = 63;
+          console.log("Client Manager (cm)");
+          window.subcoloumndef = viewsublleadwithnof.subcoloumndef;
+          window.columnDefs = viewsublleadwithnof.columnDefs;
+          showAggrid((isloaded) => {
+            let inquirytype = "MY-COMPANIES";
+            viewsublleadwithnof.intializeAggrid(companyid, crmid, cmpname);
           });
           break;
         default:
