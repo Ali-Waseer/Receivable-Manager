@@ -13,6 +13,7 @@ ZOHO.CREATOR.init().then(function (data) {
 
   if (cmpname && cmpname != "") cmpname = atob(cmpname);
   let form = queryParams.form || "";
+  window.formtype=form;
   decideGridDepartment(isitsalesorcm);
   window.usertype = queryParams.usertype;
 

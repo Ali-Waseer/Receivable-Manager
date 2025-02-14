@@ -11,7 +11,7 @@ window.isFileUploaded = false;
 window.uploadedFileid = "";
 
 window.usertype = "";
-
+window.formtype = "";
 window.paginationPageSizeSelector = [20, 50, 100, 200, 500, 1000, 2000];
 window.currentpage = 0;
 window.perPagecount = 20;
@@ -61,3 +61,4 @@ const AddchatIcon_review = '<i class="fas fa-comment-alt"></i>';
 const AddsettingsIcon_assignlog = '<i class="fas fa-cogs"></i>';
 const AddCardIcon_biscard = '<i class="fas fa-credit-card"></i>';
 const AdddIconb_Payreminder = '<i class="fas fa-receipt"></i>';
+const Download_icon = '<i class="fas fa-download"></i>';

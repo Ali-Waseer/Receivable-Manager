@@ -66,15 +66,20 @@ function initgridoptions() {
     masterDetail: true,
     detailCellRendererParams: {
       detailGridOptions: {
+        rowHeight: 65,
         columnDefs: window.subcoloumndef,
         defaultColDef: {
-          flex: 1,
+          // flex: 1,
         },
       },
       getDetailRowData: (params) => {
-        params.successCallback(params.data.callRecords);
+        // params.successCallback(params.data.callRecords);
 
-        viewsublleadwithnof.subNofCallback(params);
+        if (
+          window.formtype.toLowerCase() == FormType.ADDORDERFORM.toLowerCase()
+        ) {
+          viewsublleadwithnof.subNofCallback(params);
+        }
       },
     },
     onFirstDataRendered: onFirstDataRendered,
