@@ -261,3 +261,12 @@ div#btn_filter_group {
 a.btn.btn-primary.m-1.btn_nof_convert {
   width: fit-content !important;
 }
+
+.btn_nof_custom_div {
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 200px;
+}

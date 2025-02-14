@@ -288,6 +288,38 @@ class ViewsublleadWithNOf {
 
     eGridDiv.style.setProperty("height", size);
   }
+
+  async subNofCallback(callback) {
+    // let row = window.subgridApi.getDisplayedRowAtIndex(data.index - 1);
+
+    let paramss = {
+      pageno: 1,
+      perpagecount: 200,
+      searchText: "",
+      companyid: callback.data.Company_ID,
+      subleadid: callback.data.subLeadId,
+    };
+    let subdata = await this.CMApi.getCompanySubleadNof(paramss);
+    let subrowdata = this.mcmDao.converttoNofGriddata(subdata.data);
+
+    callback.successCallback(subrowdata);
+  }
+
+  async shownofgrid(data) {
+    let row = window.subgridApi.getDisplayedRowAtIndex(data.index - 1);
+
+    let params = {
+      pageno: 1,
+      perpagecount: 200,
+      searchText: "",
+      companyid: data.Company_ID,
+      subleadid: data.subLeadId,
+    };
+    let subdata = await this.CMApi.getCompanySubleadNof(params);
+    let subrowdata = this.mcmDao.converttoNofGriddata(subdata.data);
+
+    row?.setGridOption("rowData", subrowdata);
+  }
   static actioneditsublead() {
     console.log("Edit Sublead");
   }
@@ -300,7 +332,9 @@ class ViewsublleadWithNOf {
     Company_ID,
     companyIdName,
     subLeadStatus,
+    subLeadId,
     index,
+
     NOF_Status,
     NOF_Id
   ) {
@@ -309,11 +343,53 @@ class ViewsublleadWithNOf {
     let row = window.subgridApi.getDisplayedRowAtIndex(index - 1);
     if (row.expanded) row.setExpanded(false);
     else row.setExpanded(true);
+    const sharedata = {};
+    sharedata.Company_ID = Company_ID;
+    sharedata.index = index;
+    sharedata.companyIdName = companyIdName;
+    sharedata.subLeadStatus = subLeadStatus;
+    sharedata.NOF_Status = NOF_Status;
+    sharedata.NOF_Id = NOF_Id;
+    sharedata.subLeadId = subLeadId;
+
+    // viewsublleadwithnof.shownofgrid(sharedata);
   }
 
   static actioncreatorderform() {
     console.log("Create Order Form");
   }
+
+  static getactionbuttonNof({
+    Company_ID,
+    companyIdName,
+    subLeadStatus,
+    index,
+    NOF_Status,
+    NOF_Id,
+    subLeadId,
+  }) {
+    function getparent(child) {
+      let customattribute = 'style="height:45px" class="btn_nof_custom_div"';
+      return `<div ${customattribute}>${child}</div>`;
+    }
+    let disabled = "disabled";
+    let childedit = `<button class="btn btn-primary btn_nof m-1" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Edit OrderForm" onClick="ViewsublleadWithNOf.actioneditsublead( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )" href="javascript:void(0);">${PencilIcon_Edit}</button>`;
+
+    let viewnof = `<button class="btn btn-primary btn_nof m-1" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="view OrderForm" onClick="ViewsublleadWithNOf.actionchildconvert('${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )" href="javascript:void(0);">${AddsynceIcon_Convert}</button>`;
+
+    let download_nof = `<button class="btn btn-primary m-1 btn_nof_convert" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Download Orderform" onClick="ViewsublleadWithNOf.actionorderlist( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )">${AddIcon_Followup} Order List</button>`;
+    let isnofaddedonsublead =
+      NOF_Status != "N/A" && NOF_Status != "" && NOF_Status.length > 0;
+    if (!isnofaddedonsublead) disabled = "";
+
+    let Createorder = `<button class="btn btn-primary m-1 btn_nof_convert" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Create Order Form" onClick="ViewsublleadWithNOf.actioncreatorderform( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )" href="javascript:void(0);" ${disabled}>${AddIcon_Followup} Create Order</button>`;
+
+    var parent = childedit + viewnof;
+    if (subLeadStatus.toLowerCase() == "converted".toLowerCase())
+      parent = download_nof + Createorder;
+    return getparent(parent);
+  }
+
   static getactionbutton({
     Company_ID,
     companyIdName,
@@ -321,22 +397,23 @@ class ViewsublleadWithNOf {
     index,
     NOF_Status,
     NOF_Id,
+    subLeadId,
   }) {
     function getparent(child) {
-      let customattribute = 'style="height:45px"';
+      let customattribute = 'style="height:45px" class="btn_nof_custom_div"';
       return `<div ${customattribute}>${child}</div>`;
     }
     let disabled = "disabled";
-    let childedit = `<button class="btn btn-primary btn_nof m-1" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Edit Sublead" onClick="ViewsublleadWithNOf.actioneditsublead( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', ${index} )" href="javascript:void(0);">${PencilIcon_Edit}</button>`;
+    let childedit = `<button class="btn btn-primary btn_nof m-1" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Edit Sublead" onClick="ViewsublleadWithNOf.actioneditsublead( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )" href="javascript:void(0);">${PencilIcon_Edit}</button>`;
 
-    let childconvert = `<button class="btn btn-primary btn_nof m-1" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Convert" onClick="ViewsublleadWithNOf.actionchildconvert('${Company_ID}', '${companyIdName}', '${subLeadStatus}', ${index} )" href="javascript:void(0);">${AddsynceIcon_Convert}</button>`;
+    let childconvert = `<button class="btn btn-primary btn_nof m-1" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Convert" onClick="ViewsublleadWithNOf.actionchildconvert('${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )" href="javascript:void(0);">${AddsynceIcon_Convert}</button>`;
 
-    let orderlist = `<button class="btn btn-primary m-1 btn_nof_convert" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Order List" onClick="ViewsublleadWithNOf.actionorderlist( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', ${index} )">${AddIcon_Followup} Order List</button>`;
+    let orderlist = `<button class="btn btn-primary m-1 btn_nof_convert" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Order List" onClick="ViewsublleadWithNOf.actionorderlist( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )">${AddIcon_Followup} Order List</button>`;
     let isnofaddedonsublead =
       NOF_Status != "N/A" && NOF_Status != "" && NOF_Status.length > 0;
     if (!isnofaddedonsublead) disabled = "";
 
-    let Createorder = `<button class="btn btn-primary m-1 btn_nof_convert" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Create Order Form" onClick="ViewsublleadWithNOf.actioncreatorderform( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', ${index} )" href="javascript:void(0);" ${disabled}>${AddIcon_Followup} Create Order</button>`;
+    let Createorder = `<button class="btn btn-primary m-1 btn_nof_convert" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Create Order Form" onClick="ViewsublleadWithNOf.actioncreatorderform( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )" href="javascript:void(0);" ${disabled}>${AddIcon_Followup} Create Order</button>`;
 
     var parent = childedit + childconvert;
     if (subLeadStatus.toLowerCase() == "converted".toLowerCase())
@@ -358,6 +435,11 @@ class ViewsublleadWithNOf {
       hide: true,
     },
     {
+      headerName: "Company_ID",
+      field: "Company_ID",
+      hide: true,
+    },
+    {
       headerName: "NOF_Id",
       field: "NOF_Id",
       hide: true,
@@ -374,6 +456,7 @@ class ViewsublleadWithNOf {
         sharedata.subLeadStatus = params.data.subLeadStatus;
         sharedata.NOF_Status = params.data.NOF_Status;
         sharedata.NOF_Id = params.data.NOF_Id;
+        sharedata.subLeadId = params.data.subLeadId;
         let download = "";
 
         download = ViewsublleadWithNOf.getactionbutton({ ...sharedata });
@@ -442,6 +525,13 @@ class ViewsublleadWithNOf {
       field: "createdByDate",
       sortable: true,
       filter: "agTextColumnFilter",
+      width: 200,
+    },
+    {
+      headerName: "subLeadId",
+      field: "subLeadId",
+      sortable: true,
+      filter: "agNumberColumnFilter",
       width: 200,
     },
   ];

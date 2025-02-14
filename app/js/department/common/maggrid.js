@@ -73,6 +73,8 @@ function initgridoptions() {
       },
       getDetailRowData: (params) => {
         params.successCallback(params.data.callRecords);
+
+        viewsublleadwithnof.subNofCallback(params);
       },
     },
     onFirstDataRendered: onFirstDataRendered,

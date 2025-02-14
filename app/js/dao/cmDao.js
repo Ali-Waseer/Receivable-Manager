@@ -143,10 +143,11 @@ class mcmDao {
       let gridRow = {
         serialNumber: index + 1, // Auto-incremented serial number
         action: "", // Action will be handled by cellRenderer
+        Company_ID: item.Company_ID || "",
         companyIdName: `${item.Company_ID || "N/A"} / ${
           item.Company_Name || "N/A"
         }`, // Combine Company Id and Name
-        subLeadId: item.Sub_Lead_Id || "N/A",
+        subLeadId: item.sub_lead_id || "N/A",
         cpNumber: item.CP_Number || "N/A",
         services: item.Services || "N/A",
         serviceDetails: item.Service_Details || "N/A",
@@ -159,6 +160,31 @@ class mcmDao {
           item.Created_Time || "N/A"
         }`, // Combine Created By and Created Date
       };
+      gridData.push(gridRow);
+    });
+
+    return gridData;
+  }
+  converttoNofGriddata(datas) {
+    let gridData = [];
+    datas.forEach((data, index) => {
+      let gridRow = {
+        serialNumber: index + 1, // Auto-incremented serial number
+        action: "", // Action will be handled by cellRenderer
+        companyId: data.companyId || "N/A", // Company ID
+        clientName: data.clientName || "N/A", // Company Display Name
+        nofTitle: data.nofTitle || "N/A", // NOF Title
+        formationType: data.formationType || "N/A", // Formation Type
+        nofPriority: "", // Placeholder for NOF Priority
+        nofStatus: data.nofStatus || "N/A", // NOF Status
+        nofCreatedDate: data.nofCreatedDate || "N/A", // NOF Created Date
+        nofApprovalDate: data.nofApprovalDate || "N/A", // NOF Approval Date
+        createdBy: data.createdBy || "N/A", // Created By
+        documentType: data.documentType || "N/A", // Document Type
+        viewDocument: data.viewDocument || "N/A", // View Document URL
+        remarks: data.remarks || "N/A", // Remarks
+      };
+
       gridData.push(gridRow);
     });
 
