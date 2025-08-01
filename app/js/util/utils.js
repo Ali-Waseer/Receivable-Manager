@@ -1,5 +1,6 @@
 //testthe new share holder
-function sleep(ms) {
+// Export all utility functions
+ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 function showToast(
@@ -36,13 +37,13 @@ function showToast(
     divContainerwhereshow.removeChild(toast);
   }, 3000);
 }
-function RefreshMypageGotoParent() {
+ function RefreshMypageGotoParent() {
   // openUrl("#Script:page.parent.refresh ", "parent window");
   // this only iframe reload or refresh not parent so this not useful
   window.location.reload();
   // window.parent.location.reload();
 }
-function RefreshMypageGotoParentCreator() {
+ function RefreshMypageGotoParentCreator() {
   console.log(window.location);
 
   // action:"close"  for close but not refresh or reload the page
@@ -123,7 +124,37 @@ function createAndNavigateLinkFromIframecm({
   a.click();
   document.body.removeChild(a);
 }
+function createAndNavigateLinkFromIframerm({
+  pagename,
+  maintab,
+  secondnavbar,
+  subtab,
+  Enquiry_ID,
+  url = "",
+  id,
+  companyId,
+  companyName,
+  parentCompany
+}) {
 
+
+  const custom_url =
+    url != null && url != ""
+      ? url
+      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&TopView=${subtab}&CrmId=${id}&Company_Id=${companyId}&cmpname=${companyName}&parentCompany=${parentCompany}`;
+
+  const a = document.createElement("a");
+  a.href = custom_url;
+  a.target = "_top";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  
+
+
+}
 function validFilesizeislessthan5mb(file) {
   if (file && file.size > 5 * 1024 * 1024) {
     // 5MB in bytes

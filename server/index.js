@@ -11,7 +11,6 @@ var errorHandler = require("errorhandler");
 var morgan = require("morgan");
 var serveIndex = require("serve-index");
 var https = require("https");
-var chalk = require("chalk");
 
 process.env.PWD = process.env.PWD || process.cwd();
 
@@ -45,9 +44,7 @@ portPromise.then((port) => {
       let connectDomains = manifest.cspDomains["connect-src"];
       if (validateDomains(connectDomains)) {
         console.log(
-          chalk.bold.red(
-            connectDomains + " - found to be invalid URL(s) in connect-src"
-          )
+          connectDomains + " - found to be invalid URL(s) in connect-src"
         );
         next();
         return false;
@@ -81,18 +78,15 @@ portPromise.then((port) => {
   https
     .createServer(options, expressApp)
     .listen(port, function () {
-      console.log(chalk.green("Zet running at ht" + "tps://127.0.0.1:" + port));
       console.log(
-        chalk.bold.cyan(
-          "Note: Please enable the host (https://127.0.0.1:" +
-            port +
-            ") in a new tab and authorize the connection by clicking Advanced->Proceed to 127.0.0.1 (unsafe)."
-        )
+        "Note: Please enable the host (https://127.0.0.1:" +
+          port +
+          ") in a new tab and authorize the connection by clicking Advanced->Proceed to 127.0.0.1 (unsafe)."
       );
     })
     .on("error", function (err) {
       if (err.code === "EADDRINUSE") {
-        console.log(chalk.bold.red(port + " port is already in use"));
+        console.log(port + " port is already in use");
       }
     });
 

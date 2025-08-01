@@ -50,7 +50,12 @@ function generateActionButtonscm({
   if (window.maintab == "MY-COMPANIES") {
     const entries = Array.from(icons_map.entries());
     icons_map.clear();
-    entries.splice(entries.length - 1, 0, ["Add Order Form", AddNoteIcon_Nof]);
+
+    entries.splice(entries.length - 2, 0, ["Add Order Form", AddNoteIcon_Nof]);
+    entries.splice(entries.length - 1, 0, [
+      "Add Client Review",
+      AddchatIcon_review,
+    ]);
     for (const [key, value] of entries) {
       icons_map.set(key, value);
     }
@@ -84,6 +89,7 @@ function generateActionButtonscm({
 
   if (window.maintab == "MY-COMPANIES") {
     pToptab.set("Add Order Form", "AddOrderForm");
+    pToptab.set("Add Client Review", "Add-Client-Review");
   }
 
   for (const [key, value] of icons_map.entries()) {

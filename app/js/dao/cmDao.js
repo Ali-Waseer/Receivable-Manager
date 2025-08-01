@@ -183,6 +183,7 @@ class mcmDao {
         documentType: data.documentType || "N/A", // Document Type
         viewDocument: data.viewDocument || "N/A", // View Document URL
         remarks: data.remarks || "N/A", // Remarks
+        NOF_Id: data.NOF_Id || "", // NOF_Id
       };
 
       gridData.push(gridRow);

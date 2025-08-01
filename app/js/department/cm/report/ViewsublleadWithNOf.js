@@ -295,10 +295,10 @@ class ViewsublleadWithNOf {
     subLeadStatus,
     subLeadId,
     index,
-
     NOF_Status,
     NOF_Id
   ) {
+    NOF_Id = "";
     // var modalElement = document.getElementById("nofpreviewModal");
     // // Create a new modal instance
     // window.complianceModal = new bootstrap.Modal(modalElement);
@@ -306,6 +306,15 @@ class ViewsublleadWithNOf {
     // // Show the modal
     // complianceModal.show();
 
+    let viewnofdetailsframe_url =
+      "http://creatorapp.zohopublic.com/flyingcolourbusinesssetups/fc-order-management/record-summary/View_NOF_On_Order_Page_Report/" +
+      NOF_Status +
+      "/8znqe6eUOtrb7u7VKryfsF6qdABrvpS9xWREtGBG6PTGj5Hf58gMYJ2NM45FrBXxQhnFmkrtCzMNA8yYK6UbKtR3aSvdnAF33ZUW/";
+    let dom_frame_viewnofdetails = document.getElementById(
+      "viewnofdetailsframe"
+    );
+
+    // dom_frame_viewnofdetails.src = viewnofdetailsframe_url;
     var myModal = new bootstrap.Modal(
       document.getElementById("nofpreviewModal")
     );
@@ -387,8 +396,9 @@ class ViewsublleadWithNOf {
     companyIdName,
     subLeadStatus,
     index,
-    NOF_Status,
     NOF_Id,
+    NOF_Status,
+
     subLeadId,
   }) {
     function getparent(child) {
@@ -398,7 +408,7 @@ class ViewsublleadWithNOf {
     let disabled = "disabled";
     let childedit = `<button class="btn btn-primary btn_nof m-1" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Edit OrderForm" onClick="ViewsublleadWithNOf.actioneditsublead( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )" href="javascript:void(0);">${PencilIcon_Edit}</button>`;
 
-    let viewnof = `<button class="btn btn-primary btn_nof m-1" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="view OrderForm" onClick="ViewsublleadWithNOf.Viewnofiframe_nof('${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )" href="javascript:void(0);">${EyeIcon_View}</button>`;
+    let viewnof = `<button class="btn btn-primary btn_nof m-1" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="view OrderForm" onClick="ViewsublleadWithNOf.Viewnofiframe_nof('${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', '${index}','${NOF_Id}', '${NOF_Id}', '${NOF_Id}' )" href="javascript:void(0);">${EyeIcon_View}</button>`;
 
     let download_nof = `<button class="btn btn-primary m-1 btn_nof_convert" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" target="_blank" title="Download Orderform" onClick="ViewsublleadWithNOf.actionorderlist( '${Company_ID}', '${companyIdName}', '${subLeadStatus}', '${subLeadId}', ${index} )">${Download_icon} Download</button>`;
     let isnofaddedonsublead = NOF_Status != "N/A" && NOF_Status != "";
@@ -565,6 +575,11 @@ class ViewsublleadWithNOf {
       sortable: true,
       filter: "agNumberColumnFilter",
       width: 100,
+    },
+    {
+      headerName: "NOF_Id",
+      field: "NOF_Id",
+      hide: true,
     },
     {
       headerName: "Actions",

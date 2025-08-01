@@ -1,4 +1,4 @@
-class customFilterAggridCount {
+ class customFilterAggridCount {
   constructor() {
     this.count = 0;
   }

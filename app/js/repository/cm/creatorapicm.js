@@ -2,8 +2,8 @@ class CMApi {
   constructor() {}
 
   async getMyCompanies({
-    pageno,
-    perpagecount,
+    pageno=1,
+    perpagecount=200,
     searchText = "",
 
     companyid = "",
@@ -17,8 +17,8 @@ class CMApi {
       ownerEmail: "",
       companytype: "",
 
-      pageNo: "1",
-      perpagecount: "200",
+      pageNo: pageno,
+      perpagecount: perpagecount,
       serachtext: searchText,
     };
     const apiConfig = {
@@ -48,6 +48,7 @@ class CMApi {
     }
     return [];
   }
+ 
   async getOtherFollowup({
     pageno,
     perpagecount,

@@ -1,0 +1,280 @@
+class RMApi {
+  constructor() {}
+
+  createApiConfig(apiName, payload, queryParams) {
+    return {
+      api_name: apiName,
+      workspace_name: "flyingcolourbusinesssetups",
+      http_method: "POST",
+      content_type: "application/json",
+      payload: payload,
+      public_key: "DgjMuAXBYneR8JtzUb6t2pWB0"
+    };
+  }
+
+  async getBizCompanies({
+    pageno = 1,
+    perpagecount = 200,
+    searchText = "",
+    companyid = "",
+  }) {
+    const payload = {
+      apitype: "getBizCompanies",
+      subtype: "getCompnies",
+      tab: window?.maintab,
+      pageNo: pageno,
+      perpagecount: perpagecount
+    };
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point",
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+    Object.freeze(apiConfig);
+    
+    try {
+      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig);
+      const parsedResponse = JSON.parse(response.result);
+      const responseData = parsedResponse.data;
+      return {
+        count: responseData[0],  // First item is the count
+        data: responseData[1]    // Second item is the records array
+      };
+    } catch (error) {
+      console.error("Error fetching biz companies:", error);
+      return {
+        count: 0,
+        data: []
+      };
+    }
+  }
+  async getTaxCompanies({
+    pageno = 1,
+    perpagecount = 200,
+    searchText = "",
+    companyid = "",
+  }) {
+    const payload = {
+      apitype: "getTaxCompanies",
+      subtype: "getCompnies",
+      tab: window?.maintab,
+      pageNo: pageno,
+      perpagecount: perpagecount
+    };
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point",
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+    Object.freeze(apiConfig);
+    
+    try {
+      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig);
+      const parsedResponse = JSON.parse(response.result);
+      const responseData = parsedResponse.data;
+      return {
+        count: responseData[0],  // First item is the count
+        data: responseData[1]    // Second item is the records array
+      };
+    } catch (error) {
+      console.error("Error fetching tax companies:", error);
+      return {
+        count: 0,
+        data: []
+      };
+    }
+  }
+
+  async getOtherFollowup({
+    pageno,
+    perpagecount,
+    searchText = "",
+    companyid = "",
+  }) {
+    const payload = {
+      apitype: "aggridfncm",
+      subtype: "getotherFollowup",
+      companyid: companyid,
+      searchtext: searchText, // Fixed typo: serachtext -> searchtext
+      ownerEmail: "",
+      companytype: "",
+      pageNo: pageno,
+      perpagecount: perpagecount
+    };
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point",
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+    Object.freeze(apiConfig);
+    try {
+      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
+      const parsedResponse = JSON.parse(response.result);
+      const responseData = parsedResponse.data;
+      return {
+        count: responseData[0]["count"],
+        data: responseData[1],
+      };
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  }
+
+  async getaggridfilterlist(pageno, perpagecount, searchText) {
+    const payload = {
+      apitype: "aggridfn",
+      subtype: "getfilterlist",
+      pageNo: pageno,
+      perpagecount: perpagecount,
+      searchtext: searchText, // Fixed typo: serachtext -> searchtext
+      username: window.username,
+      usertype: "Receivables Manager"
+    };
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point", 
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+    Object.freeze(apiConfig);
+    try {
+      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
+      const parsedResponse = JSON.parse(response.result);
+      return {
+        data: parsedResponse.data
+      };
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  }
+
+  async createaggrid(jsons, filtername) {
+    const payload = {
+      apitype: "aggridfn",
+      subtype: "creategridfilter",
+      jsons: jsons,
+      filtername: filtername,
+      username: window.username,
+      usertype: "Receivables Manager",
+      pageNo: "1",
+      perpagecount: "200",
+      serachtext: ""
+    };
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point",
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+    Object.freeze(apiConfig);
+    try {
+      let responxe = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig);
+      const parsedResponse = JSON.parse(responxe.result);
+      const responseData = parsedResponse.data;
+      let data = {
+        data: responseData
+      };
+      return data;
+    } catch (error) {
+      console.error(error);
+    }
+    return [];
+  }
+
+  async deleteaggridfilter(id) {
+    const payload = {
+      apitype: "aggridfn",
+      subtype: "deletegridfilter",
+      id: id
+    };
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point",
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+    Object.freeze(apiConfig);
+    try {
+      let responxe = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig);
+      const parsedResponse = JSON.parse(responxe.result);
+      const responseData = parsedResponse.data;
+      let data = {
+        data: responseData
+      };
+      return data;
+    } catch (error) {
+      console.error(error);
+    }
+    return [];
+  }
+
+  async getBizExpired45Companies({
+    pageno = 1,
+    perpagecount = 200,
+    searchText = "",
+    companyid = "",
+  }) {
+    const payload = {
+      apitype: "getBizExpired45Companies",
+      subtype: "getCompnies",
+      tab: window?.maintab,
+      pageNo: pageno,
+      perpagecount: perpagecount
+    };
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point",
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+    Object.freeze(apiConfig);
+    
+    try {
+      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig);
+      const parsedResponse = JSON.parse(response.result);
+      const responseData = parsedResponse.data;
+      return {
+        count: responseData[0],  // First item is the count
+        data: responseData[1]    // Second item is the records array
+      };
+    } catch (error) {
+      console.error("Error fetching biz expired 45 companies:", error);
+      return {
+        count: 0,
+        data: []
+      };
+    }
+  }
+
+  async getCompanyWithoutExpiry({
+      pageno = 1,
+      perpagecount = 200,
+      searchText = "",
+      companyid = "",
+  }) {
+      const payload = {
+          apitype: "getCompanyWithoutExpiry",
+          subtype: "getCompnies",
+          tab: window?.maintab,
+          pageNo: pageno,
+          perpagecount: perpagecount
+      };
+      const apiConfig = this.createApiConfig(
+          "Receivables_Manger_Centralized_End_Point",
+          payload,
+          "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+      );
+      Object.freeze(apiConfig);
+      try {
+          let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig);
+          const parsedResponse = JSON.parse(response.result);
+          const responseData = parsedResponse.data;
+          return {
+              count: responseData[0],
+              data: responseData[1]
+          };
+      } catch (error) {
+          console.error("Error fetching non-expired companies:", error);
+          return { count: 0, data: [] };
+      }
+  }
+
+}

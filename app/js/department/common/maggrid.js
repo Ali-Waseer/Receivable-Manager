@@ -41,7 +41,7 @@ function initgridoptions() {
       window.perPagecount = event.api.paginationGetPageSize();
       window.totalrow = event.api.paginationGetRowCount();
       window.dom_paginationPageSize.value = window.perPagecount;
-      salesaggrid.upatetoppaginationstatussDetails();
+      rmAggrid.upatetoppaginationstatussDetails();
     },
     onGridReady: function (params) {
       window.gridApi = params.api;
@@ -86,7 +86,7 @@ function initgridoptions() {
   });
 }
 
-function showAggrid(callback) {
+  function showAggrid(callback) {
   let gridOptions = initgridoptions();
   const gridDiv = document.querySelector("#myGrid");
   if (!document.querySelector("#myGrid .ag-root-wrapper")) {
@@ -105,7 +105,7 @@ document.getElementById("go-to-page").addEventListener("input", function () {
     console.log("Go to page: ", pageno);
     if (pageno < window.gridApi.paginationGetTotalPages()) {
       window.currentpage = pageno;
-      salesaggrid.upatetoppaginationstatussDetails();
+      rmAggrid.upatetoppaginationstatussDetails();
     } else {
       document.getElementById("go-to-page").value = "";
     }
@@ -120,7 +120,7 @@ document
       window.gridApi.currentpage = 1;
       window.perPagecount = parseInt(this.value);
       window.gridApi.setGridOption("paginationPageSize", window.perPagecount);
-      salesaggrid.upatetoppaginationstatussDetails();
+      rmAggrid.upatetoppaginationstatussDetails();
     }
   });
 
