@@ -13,3 +13,5 @@ https://www.zoho.com/deluge/help/openurl.html
 
     openUrl("https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/page-embed/ShMainAggrid?usertype=cm", "iframe", "zohoview_mycompany");
 // openUrl("https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/page-embed/ShMainAggrid?usertype=cm","parent window");
+
+//Let's investigate this module
