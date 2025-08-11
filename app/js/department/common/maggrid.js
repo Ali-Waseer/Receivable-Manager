@@ -35,12 +35,12 @@ function initgridoptions() {
       resizable: true,
     },
     onPaginationChanged: function (event) {
-      console.log("onPaginationChanged", event);
 
       window.currentpage = event.api.paginationGetCurrentPage();
       window.perPagecount = event.api.paginationGetPageSize();
       window.totalrow = event.api.paginationGetRowCount();
       window.dom_paginationPageSize.value = window.perPagecount;
+      console.log(window.currentpage,window.perPagecount, window.totalrow)
       rmAggrid.upatetoppaginationstatussDetails();
     },
     onGridReady: function (params) {

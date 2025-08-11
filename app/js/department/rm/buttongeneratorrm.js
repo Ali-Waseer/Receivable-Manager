@@ -51,9 +51,10 @@ function generateActionButtonsrm({
 
 // Handle button click events
 function handleRmButtonClick(tab, inquiryno, action, id, maintab, companyId, companyName, parentCompany) {
-  console.log(`Button clicked! Tab: ${tab}, Enquiry ID: ${inquiryno}, Action: ${action}`);
+  console.log(`Button clicked! Tab: ${tab}, Enquiry ID: ${inquiryno}, Action: ${action}, Parent Company: ${parentCompany}`);
 
-  const pagename = "Receivable_Mangers";
+
+  const pagename = "Receivable_Manger_Partial_View";
   const secondnavbar_toptab = "LISTING-DETAILS";
   const subtab = tab;
   const Enquiry_ID = inquiryno;

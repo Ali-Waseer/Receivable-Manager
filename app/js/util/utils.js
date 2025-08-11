@@ -141,7 +141,7 @@ function createAndNavigateLinkFromIframerm({
   const custom_url =
     url != null && url != ""
       ? url
-      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&TopView=${subtab}&CrmId=${id}&Company_Id=${companyId}&cmpname=${companyName}&parentCompany=${parentCompany}`;
+      : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&TopView=${subtab}&CrmId=${id}&cmpid=${companyId}&cmpname=${companyName}&parentCompany=${parentCompany}`;
 
   const a = document.createElement("a");
   a.href = custom_url;
@@ -150,8 +150,6 @@ function createAndNavigateLinkFromIframerm({
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-
-  
 
 
 }

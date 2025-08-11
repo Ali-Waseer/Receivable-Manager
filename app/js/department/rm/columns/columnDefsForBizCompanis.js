@@ -20,6 +20,7 @@ var columnDefsForBiZCompanis = [
           isitAccepted: true,
           maintab: "BIZ-SETUP-COMPANIES"
         };
+        
         return `<div>${generateActionButtonsrm({ ...sharedata })}</div>`;
       },
     },

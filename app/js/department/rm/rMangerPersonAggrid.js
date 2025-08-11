@@ -16,7 +16,7 @@ class RMAggrid {
     window.gridApi.showLoadingOverlay();
     this.initialzeGridtopPagination();
     let params = {
-      pageno: 1,
+      pageno: window.currentpage,
       perpagecount: 200,
       searchText: "",
     };
