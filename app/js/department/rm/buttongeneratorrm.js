@@ -14,13 +14,13 @@ function generateActionButtonsrm({
   // Predefined icon variables
   const ViewPaymentHistoryIcon = '<i class="fas fa-eye"></i>';
   const ReceivableProjectionIcon = '<i class="fas fa-chart-bar"></i>';
-  const AddNewProjection = '<i class="fas fa-plus"></i>';
+  const AddFollowUpIcon = '<i class="fas fa-plus"></i>';
 
   // Mapping icons to their respective button names
   const icons_map = new Map([
     ["View Payment History", ViewPaymentHistoryIcon],
     ["Receivable Projection", ReceivableProjectionIcon],
-    ["Add New Projection", AddNewProjection],
+    ["Add New Followup", AddFollowUpIcon],
   ]);
 
   // Initialize action buttons string
@@ -31,15 +31,13 @@ function generateActionButtonsrm({
   const pToptab = new Map([
     ["View Payment History", "ViewPaymentHistory"],
     ["Receivable Projection", "ReceivableProjection"],
-    ["Add New Projection", "AddNewProjection"],
+    ["Add New Followup", "Follow-Up"],
   ]);
 
   // Generate buttons based on icons_map
   for (const [key, value] of icons_map.entries()) {
     let active = "footer-button-active";
         let toptab = pToptab.get(key) || "ViewPaymentHistory";
-
-
   
     action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleRmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${maintab}', '${companyId}', '${companyName}', '${parentCompany}')">${value}</a>`;
   }
@@ -70,7 +68,6 @@ function handleRmButtonClick(tab, inquiryno, action, id, maintab, companyId, com
     companyName,
     parentCompany,
   };
-  
 
   createAndNavigateLinkFromIframerm({ ...tabparams });
 }

@@ -7,8 +7,8 @@ class RMAggrid {
 
     this.mcmDao = new rmDao();
   }
-  async intializeAggrid(tabName) {
-    console.log(tabName);
+  async intializeAggrid(tabName,TopView,cmpid) {
+    console.log(tabName,cmpid);
     await sleep(1500);
     const el = document.querySelector("loading-spinner");
 
@@ -21,7 +21,7 @@ class RMAggrid {
       searchText: "",
     };
 
-    if(tabName === "BIZ-SETUP-COMPANIES") {
+    if(tabName === "BIZ-SETUP-COMPANIES" && !TopView) {
       this.columnDefs = columnDefsForBiZCompanis;
       try {
         let data = await this.RMApi.getBizCompanies(params);
@@ -45,7 +45,7 @@ class RMAggrid {
         console.log(error);
       }
     }
-    else if(tabName === "TAX-COMPANIES") {
+    else if(tabName === "TAX-COMPANIES" && !TopView) {
       this.columnDefs = columnDefsForTaxCompanies;
       try {
         let data = await this.RMApi.getTaxCompanies(params);
@@ -70,7 +70,7 @@ class RMAggrid {
       }
     }
   
-  else if(tabName == "BIZ-SETUP-EXPIRED-45") {
+  else if(tabName == "BIZ-SETUP-EXPIRED-45" && !TopView) {
     this.columnDefs = columnDefsForBizExpired45;
     try {
       let data = await this.RMApi.getBizExpired45Companies(params);
@@ -95,7 +95,7 @@ class RMAggrid {
       console.log(error);
     }
   }
-  else if(tabName == "COMPANY-WITHOUT-EXPIRY") {
+  else if(tabName == "COMPANY-WITHOUT-EXPIRY" && !TopView) {
     this.columnDefs = columnDefsForCompanyWithoutExpiry;
     try {
       let data = await this.RMApi.getCompanyWithoutExpiry(params);
@@ -116,10 +116,47 @@ class RMAggrid {
 
 
     }
+    
     catch(error) {
       console.log(error);
     }
   }
+  else if (TopView == "Follow-Up"){
+    this.columnDefs = columnDefsForFollowups;
+    try{
+    let data = await this.RMApi.getOtherFollowup({
+      ...params,
+      companyid:cmpid,
+      fields:"id, Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Comments,Owner,Created_By",
+
+    });
+        console.log(data);
+    this.rowdata = this.mcmDao.converttoFollowupGrdiData(data.data);
+    console.log(this.rowdata)
+window.totalrow = data.count;
+      //this.rowdata = this.mcmDao.converttoGrdiData(data.data);
+
+
+      window.gridApi?.setGridOption("rowData", this.rowdata); 
+      window.gridApi?.setGridOption("columnDefs", this.columnDefs);
+    //window.gridApi.hideFilter()
+      window.gridApi?.hideOverlay();
+const filterRow = document.querySelector('#filterrow');
+console.log(filterRow)
+if (filterRow) {
+  filterRow.classList.add('d-none');
+}
+
+      filterRow.hide();
+
+      this.intializepaginationstatussDetails();
+
+    }
+    catch (e){
+        console.log(e)
+    }
+
+    }
 }
 
   upatetoppaginationstatussDetails() {

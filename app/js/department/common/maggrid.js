@@ -98,6 +98,8 @@ function initgridoptions() {
   callback(true);
 }
 
+
+
 document.getElementById("go-to-page").addEventListener("input", function () {
   if (!isNaN(this.value) && this.value > 0) {
     let pageno = parseInt(this.value) - 1;

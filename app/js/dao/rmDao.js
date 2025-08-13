@@ -109,20 +109,24 @@ class rmDao {
     let gridData = [];
     data.forEach((response, index) => {
       let gridRow = {
+        
         serialNumber: index + 1, // Auto-incremented serial number
+ Company_Name: response.Company.name || "N/A", // Company Name
+        Employee_Name: response["Owner.first_name"] + " " + response["Owner.last_name"],
 
         Company_ID: response.Company_Id || "N/A", // Company Id
-        Followup_Date: response.Modified_Time || "N/A", // Last modified time
         Due_Date: response.Due_Date || "N/A", // Due Date
+        Followup_Date: response.Modified_Time || "N/A", // Last modified time
+
         Followup_Type: Array.isArray(response.Follow_Up_Type)
           ? response.Follow_Up_Type.join(", ")
           : response.Follow_Up_Type || "N/A", // Followup Type as comma-separated string
         Follow_Up: response.Follow_Up || "N/A", // Follow up
         Followup_Status: response.Status || "N/A", // Followup Status
         Created_By: response.Created_By?.name || "N/A", // Created By (User Name)
-        Created_By_UserType: response.Created_By?.email || "N/A", // Created By User Type (Email)
+        Created_By_UserType: response["Owner.profile.name"] || "N/A", // Created By User Type (Email)
         Comments: response.Comments || "N/A", // Comments
-        Company_Name: response.Company.name || "N/A", // Company Name
+       
       };
       gridData.push(gridRow);
     });

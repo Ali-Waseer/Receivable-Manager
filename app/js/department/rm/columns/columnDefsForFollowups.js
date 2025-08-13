@@ -1,0 +1,80 @@
+var columnDefsForFollowups = [
+    {
+      headerName: "Sr #",
+      field: "serialNumber",
+      sortable: true,
+      filter: "agNumberColumnFilter",
+      width: 100,
+    },
+    {
+      headerName: "Company Id",
+      field: "Company_ID",
+      sortable: true,
+      filter: "agTextColumnFilter",
+      width: 150,
+    },
+    {
+      headerName: "Followup Date",
+      field: "Followup_Date",
+      sortable: true,
+      filter: "agDateColumnFilter",
+      width: 150,
+    },
+    {
+      headerName: "Due Date",
+      field: "Due_Date",
+      sortable: true,
+      filter: "agDateColumnFilter",
+      width: 150,
+    },
+    {
+      headerName: "Followup Type",
+      field: "Followup_Type",
+      sortable: true,
+      filter: "agSetColumnFilter",
+      width: 180,
+    },
+    {
+      headerName: "Follow up",
+      field: "Follow_Up",
+      sortable: true,
+      filter: "agTextColumnFilter",
+      width: 200,
+    },
+    {
+      headerName: "Followup Status",
+      field: "Followup_Status",
+      sortable: true,
+      filter: "agSetColumnFilter",
+      width: 180,
+    },
+    {
+      headerName: "Created By",
+      field: "Created_By",
+      sortable: true,
+      filter: "agTextColumnFilter",
+      width: 170,
+    },
+    {
+      headerName: "Created By UserType",
+      field: "Created_By_UserType",
+      sortable: true,
+      filter: "agSetColumnFilter",
+      width: 200,
+    },
+    {
+      headerName: "Comments",
+      field: "Comments",
+      sortable: true,
+      filter: "agTextColumnFilter",
+      width: 250,
+    },
+    {
+      headerName:"Employee Name",
+      field:"Employee_Name",
+        sortable: true,
+      filter: "agTextColumnFilter",
+      width: 250,
+    }
+  ];
+

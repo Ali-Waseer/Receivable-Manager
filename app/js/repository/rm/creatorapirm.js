@@ -90,6 +90,7 @@ class RMApi {
     perpagecount,
     searchText = "",
     companyid = "",
+    fields
   }) {
     const payload = {
       apitype: "aggridfncm",
@@ -99,7 +100,9 @@ class RMApi {
       ownerEmail: "",
       companytype: "",
       pageNo: pageno,
-      perpagecount: perpagecount
+      perpagecount: perpagecount,
+      fields: fields
+
     };
     const apiConfig = this.createApiConfig(
       "Receivables_Manger_Centralized_End_Point",
@@ -110,9 +113,11 @@ class RMApi {
     try {
       let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
       const parsedResponse = JSON.parse(response.result);
-      const responseData = parsedResponse.data;
+      console.log(parsedResponse)
+      const responseData = JSON.parse("[" + parsedResponse.data + "]");
+console.log(responseData)
       return {
-        count: responseData[0]["count"],
+        count: responseData[0],
         data: responseData[1],
       };
     } catch (error) {
@@ -120,6 +125,7 @@ class RMApi {
       return [];
     }
   }
+  
 
   async getaggridfilterlist(pageno, perpagecount, searchText) {
     const payload = {

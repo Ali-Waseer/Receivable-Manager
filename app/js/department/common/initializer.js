@@ -1,5 +1,6 @@
 
 var rmAggrid = new RMAggrid();
+var otherFollowupGrid = new OtherFollowupGrid()
 
 
 var reusablefactory = new Reusablefucntionality();
