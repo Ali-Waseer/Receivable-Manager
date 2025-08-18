@@ -4,11 +4,11 @@ function initialzeSystemDefaultGridFilterForBizCompanis(getgridFiltercout) {
       Default: null,
       "Missing Projections": {
         Projection_Status: {
-            filter: "No",
-            filterType: "text",
-            type: "contains",
+            values:["No"],
+            filterType: "set",
         },
       },
+      
       "Abu+Dubai+Ajman": {
         State_Name: {
           values: ["Abu Dhabi", "Dubai", "Ajman"],
