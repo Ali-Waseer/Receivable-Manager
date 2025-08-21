@@ -134,15 +134,22 @@ function createAndNavigateLinkFromIframerm({
   id,
   companyId,
   companyName,
-  parentCompany
-}) {
+  parentCompany,
+  TopView,
+  key
 
+}) {
 
   const custom_url =
     url != null && url != ""
       ? url
       : `${window.mainurl}#Page:${pagename}?tab=${maintab}&SecondNavbar=${secondnavbar}&TopView=${subtab}&CrmId=${id}&cmpid=${companyId}&cmpname=${companyName}&parentCompany=${parentCompany}`;
 
+//  custom_url ="https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Form:rm_followup?zc_LoadIn=dialog";
+  //   console.log( id,
+  // companyId,
+  // companyName,
+  // parentCompany,)
   const a = document.createElement("a");
   a.href = custom_url;
   a.target = "_top";
@@ -150,9 +157,9 @@ function createAndNavigateLinkFromIframerm({
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
+  }
 
 
-}
 function validFilesizeislessthan5mb(file) {
   if (file && file.size > 5 * 1024 * 1024) {
     // 5MB in bytes
@@ -209,6 +216,28 @@ async function convertFileToBase64(file) {
     reader.readAsDataURL(file);
   });
 }
+
+function formatDateString(dateString) {
+  const date = new Date(dateString);
+  
+  // Array of month names
+  const months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ];
+  
+  // Get date components
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  const month = months[date.getUTCMonth()];
+  const year = date.getUTCFullYear();
+  const hours = String(date.getUTCHours()).padStart(2, '0');
+  const minutes = String(date.getUTCMinutes()).padStart(2, '0');
+  const seconds = String(date.getUTCSeconds()).padStart(2, '0');
+  
+  // Return formatted string
+  return `${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
+}
+
 
 function previewmyFile(Elemenetid, base64Image) {
   const img = document.createElement("img");

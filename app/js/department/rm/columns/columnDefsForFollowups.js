@@ -3,8 +3,36 @@ var columnDefsForFollowups = [
       headerName: "Sr #",
       field: "serialNumber",
       sortable: true,
-      filter: "agNumberColumnFilter",
+    //  filter: "agNumberColumnFilter",
       width: 100,
+    },
+     {
+      headerName: "Actions",
+      field: "actions",
+      width: 200,
+      filter:"",
+      cellRenderer: function (params) {
+        console.log(params)
+        const sharedata = {
+          
+          id: params.data.id,
+          Followup_Status: params.data.Followup_Status,
+          Company_Id : params.data.Company_ID,
+Company_Name:params.data.Company_Name,
+ Followup_Type: params.data.Followup_Type,
+ Followup: params.data.Follow_Up,
+ Due_date: params.data.Due_Date,
+ Comment: params.data.Comments,
+ owner:params.data.owner,
+          //maintab: "Follow-Up"
+          TopView: "Follow-Up"
+        };
+        console.log(params.data.owner_email)
+        if(params.data.owner_email != window.username){
+          return;
+        }
+        return `<div>${generateActionButtonsFollowUp({ ...sharedata })}</div>`;
+      },
     },
     {
       headerName: "Company Id",
@@ -22,6 +50,7 @@ var columnDefsForFollowups = [
     },
     {
       headerName: "Due Date",
+      //groupRow:true,
       field: "Due_Date",
       sortable: true,
       filter: "agDateColumnFilter",

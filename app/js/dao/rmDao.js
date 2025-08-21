@@ -12,7 +12,7 @@ class rmDao {
         let gridRow = {
           serialNumber: index + 1,
           id: response?.id || "N/A",
-          Inquiry_Id: response?.Inquiry_No?.id || "N/A",
+          Inquiry_Id: response?.Inquiry_No?.name || "N/A",
           Company_ID: response?.Company_Id || "N/A",
           Parent_Company: response?.FC_Group_Company?.name || "N/A",
           Company_Name: response?.Account_Name || "N/A",
@@ -21,22 +21,22 @@ class rmDao {
           Reccuring: response?.Client_Type || "N/A",
           State_Name: response?.State || "N/A",
           Formation_Type: response?.Formation_Type?.name || "N/A",
-          Legal_Type: response?.Legal_Type?.name || "N/A",
+          Legal_Type: response?.W_Legal_Type || "N/A",
           Consultant_Name: response?.Sales_Person_Client_Manager_Client_Manager_Tax?.name || "N/A",
           Client_Manager_Name: response?.Client_Manager?.name || "N/A",
           Client_Manager_Tax: response?.Client_Manager_Tax?.name || "N/A",
           Projection_Status: response?.Projection_Status === true ? "Yes" : "No",
-          Lisence_Issue_Date: response?.License_Issue_Date || "N/A",
+          Lisence_Issue_Date: response?.License_Issued_Date || "N/A",
           License_Expiry_Date: response?.License_Exp_Date || "N/A",
           Company_Status: response?.Company_Status || "N/A",
           Contacted_By: response?.Contacted_By || "N/A",
           Company_Age: response?.Company_Age || "N/A",
           Sponsor_Name: response?.Sponsor_Name || "N/A",
-          Created_Date: response?.Created_Date || "N/A",
+          Created_Date: response?.Company_Creation_Date || "N/A",
           Joining_Date: response?.Joining_Date || "N/A",
-          Last_Modified_Date_By: response?.Last_Modified_Date_By || "N/A",
+          Last_Modified_Date_By: response?.Modified_By.name || "N/A",
           Referral_Source_Name: response?.Referral_Source_Name || "N/A",
-          Lead_Sourcem: response?.Lead_Source?.name || "N/A",
+          Lead_Source: response?.Select_Lead_Source?.name || "N/A",
           Service_Type: response?.Service_Type?.name || "N/A",
         };
         gridData.push(gridRow);
@@ -55,7 +55,7 @@ class rmDao {
       let gridRow = {
         serialNumber: index + 1, // Example index, assumes index is available to increment serial number
 
-        Inquiry_Id: response.Inquiry_No.id, // Field for "Actions"
+        Inquiry_Id: response.Inquiry_No, // Field for "Actions"
         Company_ID: response.Company_Id, // Field for "Company Id"
         Parent_Company: response.Parent_Company || "N/A", // Field for "Parent Company"
         Company_Name: response.Account_Name || "N/A", // Field for "Company Name"
@@ -115,8 +115,8 @@ class rmDao {
         Employee_Name: response["Owner.first_name"] + " " + response["Owner.last_name"],
 
         Company_ID: response.Company_Id || "N/A", // Company Id
-        Due_Date: response.Due_Date || "N/A", // Due Date
-        Followup_Date: response.Modified_Time || "N/A", // Last modified time
+        Due_Date: response.Due_Date ? formatDateString(response.Due_Date) : "N/A",
+        Followup_Date: response.Created_Time ? formatDateString(response.Created_Time) : "N/A", // Last modified time
 
         Followup_Type: Array.isArray(response.Follow_Up_Type)
           ? response.Follow_Up_Type.join(", ")
@@ -126,7 +126,9 @@ class rmDao {
         Created_By: response.Created_By?.name || "N/A", // Created By (User Name)
         Created_By_UserType: response["Owner.profile.name"] || "N/A", // Created By User Type (Email)
         Comments: response.Comments || "N/A", // Comments
-       
+        id : response.id,
+        owner : response.Owner.id,
+        owner_email: response["Owner.email"] || "N/A",
       };
       gridData.push(gridRow);
     });

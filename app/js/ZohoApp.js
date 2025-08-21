@@ -15,6 +15,7 @@ window.otherFollowupGrid =otherFollowupGrid;
     console.log(queryParams.TopView);
     console.log(queryParams.tab);
     console.log(queryParams.cmpid);
+    console.log(queryParams.username)
 
 
 

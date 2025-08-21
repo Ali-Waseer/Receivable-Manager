@@ -121,13 +121,43 @@ class RMAggrid {
       console.log(error);
     }
   }
+  //MISSING-A/R-COMPANIE
+    else if(tabName == "MISSING-A/R-COMPANIES" && !TopView) {
+    this.columnDefs = columnDefsForCompanyWithoutAR;
+    try {
+      let data = await this.RMApi.getCompanyWithoutAR({
+        ...params,
+        perpagecount:2000
+      });
+      console.log(data);
+      window.totalrow = data.count;
+      this.rowdata = this.mcmDao.converttoGrdiData(data.data);
+
+
+      window.gridApi?.setGridOption("rowData", this.rowdata); 
+      initialzeSystemDefaultGridFilterForCompanyWithoutExpiry(this.getgridFiltercout.bind(this));
+      window.gridApi?.setGridOption("columnDefs", this.columnDefs);
+
+      window.gridApi?.hideOverlay();
+      el.hide();
+
+      this.intializepaginationstatussDetails();
+      this.initializesavedFilters();
+
+
+    }
+    
+    catch(error) {
+      console.log(error);
+    }
+  }
   else if (TopView == "Follow-Up"){
     this.columnDefs = columnDefsForFollowups;
     try{
     let data = await this.RMApi.getOtherFollowup({
       ...params,
       companyid:cmpid,
-      fields:"id, Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Comments,Owner,Created_By",
+      fields:"id, Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Owner.email,Comments,Owner,Created_By,Created_Time",
 
     });
         console.log(data);

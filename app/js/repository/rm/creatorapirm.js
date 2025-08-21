@@ -125,6 +125,47 @@ console.log(responseData)
       return [];
     }
   }
+  async getCompanyWithoutAR({
+    pageno,
+    perpagecount,
+    searchText = "",
+    companyid = "",
+  }) {
+    const payload = {
+      apitype: "getMissingCompany",
+      subtype: "getMissingCompany",
+      companyid: companyid,
+      searchtext: searchText, // Fixed typo: serachtext -> searchtext
+      ownerEmail: "",
+      companytype: "",
+      pageNo: pageno,
+      perpagecount: perpagecount,
+
+    };
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point",
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+    Object.freeze(apiConfig);
+    try {
+      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
+      console.log(response.result);
+      const sanitizedData = response.result.replace(/[\u0000-\u001F]/g, "");
+//const responseData = JSON.parse("[" + sanitizedData + "]");
+      const parsedResponse = JSON.parse(sanitizedData);
+      console.log(parsedResponse)
+      const responseData = parsedResponse//JSON.parse("[" + parsedResponse.data + "]");
+console.log(responseData)
+      return {
+        count: responseData.count,
+        data: responseData.data[0],
+      };
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  }
   
 
   async getaggridfilterlist(pageno, perpagecount, searchText) {

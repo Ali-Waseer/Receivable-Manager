@@ -30,13 +30,7 @@ var columnDefsForCompanyWithoutExpiry = [
       suppressToolPanel: true,
       width: 100,
     },
-    {
-      headerName: "Inquiry ID",
-      field: "Inquiry_Id",
-      sortable: true,
-      filter: "agTextColumnFilter",
-      width: 150,
-    },
+
     {
       headerName: "Company ID",
       field: "Company_ID",
@@ -121,6 +115,13 @@ var columnDefsForCompanyWithoutExpiry = [
       sortable: true,
       filter: true,
       width: 170,
+    },
+    {
+      headerName: "Inquiry ID",
+      field: "Inquiry_Id",
+      sortable: true,
+      filter: "agTextColumnFilter",
+      width: 150,
     },
     {
         headerName: "Projection",
