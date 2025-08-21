@@ -68,7 +68,7 @@ Company_Name:params.data.Company_Name,
       field: "Follow_Up",
       sortable: true,
       filter: "agTextColumnFilter",
-      width: 200,
+      width: 300,
     },
     {
       headerName: "Followup Status",

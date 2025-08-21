@@ -151,6 +151,108 @@ class RMAggrid {
       console.log(error);
     }
   }
+    else if (tabName == "Today-Alerts" && !TopView){
+       this.columnDefs = columnDefsForFollowups;
+    try{
+    let data = await this.RMApi.getTodayFollowups({
+      ...params,
+      companyid:cmpid,
+      fields:"id,Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Owner.email,Comments,Owner,Created_By,Created_Time",
+      username:username
+    });
+       // console.log(data);
+    this.rowdata = this.mcmDao.converttoFollowupGrdiData(data.data);
+    console.log(this.rowdata)
+    window.totalrow = data.count;
+      //this.rowdata = this.mcmDao.converttoGrdiData(data.data);
+
+
+      window.gridApi?.setGridOption("rowData", this.rowdata); 
+      window.gridApi?.setGridOption("columnDefs", this.columnDefs);
+      window.gridApi.setGridOption("rowHeight",60);
+     window.gridApi.setGridOption("groupDisplayType", "multipleColumns");
+      
+
+  // autoGroupColumnDef: {
+  //   minWidth: 200,
+  // },
+  // rowGroupPanelShow: "always",
+  // groupDefaultExpanded: 1,
+  //  window.gridApi?.setGridOption("autoGroupColumnDef",{ minWidth: 200,})
+   // window.gridApi?.setGridOption("rowGroupPanelShow","always")
+    // window.gridApi?.setGridOption("groupDefaultExpanded",1)
+    
+
+    //window.gridApi.hideFilter()
+      window.gridApi?.hideOverlay();
+const filterRow = document.querySelector('#filterrow');
+console.log(filterRow)
+if (filterRow) {
+  filterRow.classList.add('d-none');
+}
+
+      filterRow.hide();
+
+      this.intializepaginationstatussDetails();
+
+    }
+    catch (e){
+        console.log(e)
+    }
+
+    }
+        else if (tabName == "All-Alerts" && !TopView){
+       this.columnDefs = columnDefsForFollowupsGrouped;
+    try{
+    let data = await this.RMApi.getAllFollowups({
+      ...params,
+      companyid:cmpid,
+      fields:"id,Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Owner.email,Comments,Owner,Created_By,Created_Time",
+      username:username
+    });
+       // console.log(data);
+    this.rowdata = this.mcmDao.converttoFollowupGrdiData(data.data);
+    console.log(this.rowdata)
+    window.totalrow = data.count;
+      //this.rowdata = this.mcmDao.converttoGrdiData(data.data);
+
+
+      window.gridApi?.setGridOption("rowData", this.rowdata); 
+      window.gridApi?.setGridOption("columnDefs", this.columnDefs);
+      window.gridApi.setGridOption("rowHeight",60);
+     window.gridApi.setGridOption("groupDisplayType", "multipleColumns");
+      
+
+  // autoGroupColumnDef: {
+  //   minWidth: 200,
+  // },
+  // rowGroupPanelShow: "always",
+  // groupDefaultExpanded: 1,
+  //  window.gridApi?.setGridOption("autoGroupColumnDef",{ minWidth: 200,})
+   // window.gridApi?.setGridOption("rowGroupPanelShow","always")
+    // window.gridApi?.setGridOption("groupDefaultExpanded",1)
+    
+
+    //window.gridApi.hideFilter()
+      window.gridApi?.hideOverlay();
+const filterRow = document.querySelector('#filterrow');
+console.log(filterRow)
+if (filterRow) {
+  filterRow.classList.add('d-none');
+}
+
+      filterRow.hide();
+
+      this.intializepaginationstatussDetails();
+
+    }
+    catch (e){
+        console.log(e)
+    }
+
+    }
+    
+
   else if (TopView == "Follow-Up"){
     this.columnDefs = columnDefsForFollowups;
     try{
@@ -169,6 +271,20 @@ window.totalrow = data.count;
 
       window.gridApi?.setGridOption("rowData", this.rowdata); 
       window.gridApi?.setGridOption("columnDefs", this.columnDefs);
+      window.gridApi.setGridOption("rowHeight",60);
+      window.gridApi.setGridOption("groupDisplayType", "multipleColumns");
+      
+
+  // autoGroupColumnDef: {
+  //   minWidth: 200,
+  // },
+  // rowGroupPanelShow: "always",
+  // groupDefaultExpanded: 1,
+  //  window.gridApi?.setGridOption("autoGroupColumnDef",{ minWidth: 200,})
+   // window.gridApi?.setGridOption("rowGroupPanelShow","always")
+    // window.gridApi?.setGridOption("groupDefaultExpanded",1)
+    
+
     //window.gridApi.hideFilter()
       window.gridApi?.hideOverlay();
 const filterRow = document.querySelector('#filterrow');

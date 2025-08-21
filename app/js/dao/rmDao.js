@@ -111,7 +111,7 @@ class rmDao {
       let gridRow = {
         
         serialNumber: index + 1, // Auto-incremented serial number
- Company_Name: response.Company.name || "N/A", // Company Name
+ Company_Name: response.Company?.name || "N/A", // Company Name
         Employee_Name: response["Owner.first_name"] + " " + response["Owner.last_name"],
 
         Company_ID: response.Company_Id || "N/A", // Company Id
@@ -126,6 +126,7 @@ class rmDao {
         Created_By: response.Created_By?.name || "N/A", // Created By (User Name)
         Created_By_UserType: response["Owner.profile.name"] || "N/A", // Created By User Type (Email)
         Comments: response.Comments || "N/A", // Comments
+        dueDateOnly: response.Due_Date ? formatDateString(response.Due_Date).split(" ")[0] : "N/A",
         id : response.id,
         owner : response.Owner.id,
         owner_email: response["Owner.email"] || "N/A",

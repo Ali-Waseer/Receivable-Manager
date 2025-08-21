@@ -84,6 +84,89 @@ class RMApi {
       };
     }
   }
+   
+  async getAllFollowups({
+    pageno,
+    perpagecount,
+    searchText = "",
+    companyid = "",
+    fields
+  }){
+    const payload = {
+      apitype: "aggridfncm",
+      subtype: "getAllFollowups",
+      companyid: companyid,
+      searchtext: searchText, // Fixed typo: serachtext -> searchtext
+      ownerEmail: "",
+      companytype: "",
+      pageNo: pageno,
+      perpagecount: perpagecount,
+      fields: fields,
+      username
+
+    };
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point",
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+    Object.freeze(apiConfig);
+    try {
+      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
+      const parsedResponse = JSON.parse(response.result);
+      console.log(parsedResponse)
+      const responseData = JSON.parse("[" + parsedResponse.data + "]");
+console.log(responseData)
+      return {
+        count: responseData[0],
+        data: responseData[1],
+      };
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  }
+  async getTodayFollowups({
+    pageno,
+    perpagecount,
+    searchText = "",
+    companyid = "",
+    fields
+  }){
+    const payload = {
+      apitype: "aggridfncm",
+      subtype: "getTodayFollowups",
+      companyid: companyid,
+      searchtext: searchText, // Fixed typo: serachtext -> searchtext
+      ownerEmail: "",
+      companytype: "",
+      pageNo: pageno,
+      perpagecount: perpagecount,
+      fields: fields,
+      username
+
+    };
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point",
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+    Object.freeze(apiConfig);
+    try {
+      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
+      const parsedResponse = JSON.parse(response.result);
+      console.log(parsedResponse)
+      const responseData = JSON.parse("[" + parsedResponse.data + "]");
+console.log(responseData)
+      return {
+        count: responseData[0],
+        data: responseData[1],
+      };
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  }
 
   async getOtherFollowup({
     pageno,
