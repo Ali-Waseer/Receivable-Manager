@@ -1,3 +1,4 @@
+
 class RMApi {
   constructor() {}
 
@@ -113,7 +114,19 @@ class RMApi {
     Object.freeze(apiConfig);
     try {
       let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
-      const parsedResponse = JSON.parse(response.result);
+     // response = await response.json();
+     let sanitizedData = response.result;
+       sanitizedData = sanitizedData.replaceAll("\\n"," ");
+      sanitizedData = sanitizedData.replaceAll("\\t"," ");
+      sanitizedData = sanitizedData.replaceAll("\\r"," ");
+      // \r\n
+
+
+
+
+      console.log(sanitizedData.substring(0,28))
+      
+      const parsedResponse = JSON.parse(sanitizedData);
       console.log(parsedResponse)
       const responseData = JSON.parse("[" + parsedResponse.data + "]");
 console.log(responseData)
@@ -164,7 +177,11 @@ console.log(responseData)
       };
     } catch (error) {
       console.error(error);
-      return [];
+      return {
+        count: 0,
+        data: []
+
+      }
     }
   }
 
