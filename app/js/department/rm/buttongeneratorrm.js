@@ -106,7 +106,7 @@ const All_Followup_Types =[{"ID":"4267538000029659135","Name":"Upselling Call"},
 
 
 // construct url 
-   custom_url =`https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Form:rm_followup?zc_LoadIn=dialog&For_field=${action}&Followup_Status=${Followup_Status}&CRM_Record_ID=${id}&Company_Id=${Company_Id}&Company_Name=${Company_Name}&Followup_Type=${Followup_Type_IDs}&Follow_up=${Followup}&Due_Date=${Due_date}&Comments=${Comment}`;
+   custom_url =`https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Form:rm_followup?zc_LoadIn=dialog&zc_Header=false&For_field=${action}&Followup_Status=${Followup_Status}&CRM_Record_ID=${id}&Company_Id=${Company_Id}&Company_Name=${Company_Name}&Followup_Type=${Followup_Type_IDs}&Follow_up=${Followup}&Due_Date=${Due_date}&Comments=${Comment}`;
    console.log(custom_url)
 
 

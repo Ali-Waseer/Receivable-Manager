@@ -4,6 +4,7 @@ class RMAggrid {
     this.RMApi = new RMApi();
 
     this.customFilterAggridCount = new customFilterAggridCount();
+    this.followupFields= "id,Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Owner.email,Comments,Owner,Created_By.first_name,Created_By.last_name,Created_By,Created_Time,Modified_By.first_name,Modified_By.last_name,Modified_By";
 
     this.mcmDao = new rmDao();
   }
@@ -22,6 +23,11 @@ class RMAggrid {
     };
 
     if(tabName === "BIZ-SETUP-COMPANIES" && !TopView) {
+      params = {
+        ...params,
+              perpagecount: 2000,
+
+      }
       this.columnDefs = columnDefsForBiZCompanis;
       try {
         let data = await this.RMApi.getBizCompanies(params);
@@ -46,6 +52,11 @@ class RMAggrid {
       }
     }
     else if(tabName === "TAX-COMPANIES" && !TopView) {
+      params = {
+        ...params,
+              perpagecount: 2000,
+
+      }
       this.columnDefs = columnDefsForTaxCompanies;
       try {
         let data = await this.RMApi.getTaxCompanies(params);
@@ -71,6 +82,11 @@ class RMAggrid {
     }
   
   else if(tabName == "BIZ-SETUP-EXPIRED-45" && !TopView) {
+    params = {
+        ...params,
+              perpagecount: 2000,
+
+      }
     this.columnDefs = columnDefsForBizExpired45;
     try {
       let data = await this.RMApi.getBizExpired45Companies(params);
@@ -96,6 +112,11 @@ class RMAggrid {
     }
   }
   else if(tabName == "COMPANY-WITHOUT-EXPIRY" && !TopView) {
+    params = {
+        ...params,
+              perpagecount: 2000,
+
+      }
     this.columnDefs = columnDefsForCompanyWithoutExpiry;
     try {
       let data = await this.RMApi.getCompanyWithoutExpiry(params);
@@ -157,7 +178,7 @@ class RMAggrid {
     let data = await this.RMApi.getTodayFollowups({
       ...params,
       companyid:cmpid,
-      fields:"id,Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Owner.email,Comments,Owner,Created_By,Created_Time",
+      fields:this.followupFields,
       username:username
     });
        // console.log(data);
@@ -207,7 +228,7 @@ if (filterRow) {
     let data = await this.RMApi.getAllFollowups({
       ...params,
       companyid:cmpid,
-      fields:"id,Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Owner.email,Comments,Owner,Created_By,Created_Time",
+      fields:this.followupFields,
       username:username
     });
        // console.log(data);
@@ -259,10 +280,9 @@ if (filterRow) {
     let data = await this.RMApi.getOtherFollowup({
       ...params,
       companyid:cmpid,
-      fields:"id, Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Owner.email,Comments,Owner,Created_By,Created_Time",
+      fields:this.followupFields,
 
     });
-        console.log(data);
     this.rowdata = this.mcmDao.converttoFollowupGrdiData(data.data);
     console.log(this.rowdata)
 window.totalrow = data.count;

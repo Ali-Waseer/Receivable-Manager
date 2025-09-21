@@ -77,20 +77,7 @@ Company_Name:params.data.Company_Name,
       filter: "agSetColumnFilter",
       width: 180,
     },
-    {
-      headerName: "Created By",
-      field: "Created_By",
-      sortable: true,
-      filter: "agTextColumnFilter",
-      width: 170,
-    },
-    {
-      headerName: "Created By UserType",
-      field: "Created_By_UserType",
-      sortable: true,
-      filter: "agSetColumnFilter",
-      width: 200,
-    },
+    
     {
       headerName: "Comments",
       field: "Comments",
@@ -104,6 +91,16 @@ Company_Name:params.data.Company_Name,
         sortable: true,
       filter: "agTextColumnFilter",
       width: 250,
-    }
+    },
+    
+    {
+      headerName: "Created By UserType",
+      field: "Created_By_UserType",
+      sortable: true,
+      filter: "agSetColumnFilter",
+      width: 200,
+    },
+    
+
   ];
 

@@ -34,7 +34,7 @@ class rmDao {
           Sponsor_Name: response?.Sponsor_Name || "N/A",
           Created_Date: response?.Company_Creation_Date || "N/A",
           Joining_Date: response?.Joining_Date || "N/A",
-          Last_Modified_Date_By: response?.Modified_By.name || "N/A",
+          Last_Modified_Date_By: response?.Modified_By?.name || "N/A",
           Referral_Source_Name: response?.Referral_Source_Name || "N/A",
           Lead_Source: response?.Select_Lead_Source?.name || "N/A",
           Service_Type: response?.Service_Type?.name || "N/A",
@@ -123,8 +123,13 @@ class rmDao {
           : response.Follow_Up_Type || "N/A", // Followup Type as comma-separated string
         Follow_Up: response.Follow_Up || "N/A", // Follow up
         Followup_Status: response.Status || "N/A", // Followup Status
-        Created_By: response.Created_By?.name || "N/A", // Created By (User Name)
+      //  Created_By: response.Created_By?.name || "N/A", // Created By (User Name)
         Created_By_UserType: response["Owner.profile.name"] || "N/A", // Created By User Type (Email)
+        Created_By : response["Created_By.first_name"]?response["Created_By.first_name"]+" "+response["Created_By.last_name"] : "N/A",
+
+        Modified_By : response["Modified_By.first_name"]? response["Modified_By.first_name"]+" "+response["Modified_By.last_name"] : "N/A",
+
+
         Comments: response.Comments || "N/A", // Comments
         dueDateOnly: response.Due_Date ? formatDateString(response.Due_Date).split(" ")[0] : "N/A",
         id : response.id,
