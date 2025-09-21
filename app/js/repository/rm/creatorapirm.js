@@ -71,7 +71,8 @@ class RMApi {
     
     try {
       let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig);
-      const parsedResponse = JSON.parse(response.result);
+            const sanitizedData = response.result.replace(/[\u0000-\u001F]/g, "");
+            const parsedResponse = JSON.parse(sanitizedData);
       const responseData = parsedResponse.data;
       return {
         count: responseData[0],  // First item is the count
