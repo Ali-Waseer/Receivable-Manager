@@ -133,13 +133,13 @@ console.log(responseData)
     Object.freeze(apiConfig);
     try {
       let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
-      const parsedResponse = JSON.parse(response.result);
-      console.log(parsedResponse)
-      const responseData = JSON.parse("[" + parsedResponse.data + "]");
-console.log(responseData)
-      return {
-        count: responseData[0],
-        data: responseData[1],
+      const sanitizedData = response.result.replace(/[\u0000-\u001F]/g, "");
+         const parsedResponse = JSON.parse(sanitizedData);
+      
+      console.log(parsedResponse); 
+        return {
+        count: parsedResponse.data?.count,
+        data: parsedResponse.data?.data,
       };
     } catch (error) {
       console.error(error);
