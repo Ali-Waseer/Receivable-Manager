@@ -81,24 +81,28 @@ class RMApi {
     try {
       let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
      // response = await response.json();
-     let sanitizedData = response.result;
-       sanitizedData = sanitizedData.replaceAll("\\n"," ");
-      sanitizedData = sanitizedData.replaceAll("\\t"," ");
-      sanitizedData = sanitizedData.replaceAll("\\r"," ");
-      // \r\n
+          
+ let sanitizedData = response.result;
+
+// sanitizedData = sanitizedData.replace(/\\r\\n/g, '\\n');
+
+// // Optional: Also handle cases where there might be standalone \r or \n as literal escapes
+// sanitizedData = sanitizedData.replace(/\\r/g, '\\n');
+// sanitizedData = sanitizedData.replace(/\\n/g, '\\n');
+//  sanitizedData = response.result.replace(/[\u0000-\u001F]/g, "");
+//       // \r\n
 
 
 
 
-      console.log(sanitizedData.substring(0,28))
+      //console.log(sanitizedData.substring(0,28))
       
       const parsedResponse = JSON.parse(sanitizedData);
       console.log(parsedResponse)
-      const responseData = JSON.parse("[" + parsedResponse.data + "]");
-console.log(responseData)
+    //  const responseData = JSON.parse("[" + parsedResponse.data + "]");
       return {
-        count: responseData[0],
-        data: responseData[1],
+        count: parsedResponse.data[0],
+        data: parsedResponse.data[1],
       };
     } catch (error) {
       console.error(error);
@@ -252,63 +256,121 @@ console.log(responseData)
   }
   }
 
-   async getBizCompanies({
-    pageno,
-    perpagecount,
+ async getBizCompanies({
+    pageno = 1,
+    perpagecount = 200,
     searchText = "",
     companyid = "",
   }) {
-    // loop until returning count is less than per page count
+    // --- CACHING SETUP ---
+    const CACHE_KEY = 'bizCompaniesCache';
+    const EXPIRY_DURATION_MS = 7200000; // 2 hours in milliseconds
+    const now = Date.now();
+    
+    // Bypass cache if search or specific filtering is active
+    const isSearchActive = searchText || companyid;
+    
+    if (!isSearchActive && typeof localforage !== 'undefined') {
+        try {
+            // 1. ASYNCHRONOUS Check Cache using localforage.getItem
+            const cachedItem = await localforage.getItem(CACHE_KEY);
+
+            if (cachedItem) {
+                const { data, expiry } = cachedItem;
+
+                // 2. Check Expiry
+                if (now < expiry) {
+                    console.log("Returning cached Biz Companies data from IndexedDB.");
+                    return data; // Returns the cached object: { totalCount, data: Array }
+                } else {
+                    console.warn("Biz Companies cache expired. Fetching new data.");
+                    await localforage.removeItem(CACHE_KEY); 
+                }
+            }
+        } catch (e) {
+            console.error("Error accessing LocalForage cache. Bypassing.", e);
+            // If cache check fails, we proceed to fetch
+        }
+    } else if (isSearchActive) {
+        console.log("Search or company ID active. Bypassing cache to get fresh results.");
+    }
+    else {
+      console.log(localforage)
+    }
+    // --- END ASYNCHRONOUS CACHING CHECK ---
+
+
+    // --- ORIGINAL FETCH LOGIC (executed on cache miss/expiry/active search) ---
     let respCount = perpagecount;
     let data = [];
     let gaurd = pageno;
     let totalCount = 0;
-    while(respCount==perpagecount && gaurd<7){
-    const payload = {
-      apitype: "getBizCompanies",
-      subtype: "getBizCompanies",
-      companyid: companyid,
-      searchtext: searchText, // Fixed typo: serachtext -> searchtext
-      ownerEmail: "",
-      companytype: "",
-      pageNo: gaurd,
-      perpagecount: perpagecount,
+    
+    // Loop fetches up to 7 pages (gaurd < 7)
+    while(respCount == perpagecount && gaurd < 7){
+        const payload = {
+            apitype: "getBizCompanies",
+            subtype: "getBizCompanies",
+            companyid: companyid,
+            searchtext: searchText,
+            ownerEmail: "",
+            companytype: "",
+            pageNo: gaurd,
+            perpagecount: perpagecount,
+        };
+        gaurd++;
 
-    };
-          gaurd++
-
-    const apiConfig = this.createApiConfig(
-      "Receivables_Manger_Centralized_End_Point",
-      payload,
-      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
-    );
-    Object.freeze(apiConfig);
-    try {
-      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
-     // console.log(response.result);
-      const sanitizedData = response.result.replace(/[\u0000-\u001F]/g, "");
-//const responseData = JSON.parse("[" + sanitizedData + "]");
-      const parsedResponse = JSON.parse(sanitizedData);
-    //  console.log(parsedResponse)
-      const responseData = parsedResponse//JSON.parse("[" + parsedResponse.data + "]");
-//console.log(responseData)
-      // return {
-      //   count: responseData.count,
-      //   data: responseData.data[0],
-      // };
-      data.push(...responseData.data[0]);
-      respCount = responseData.count;
-      totalCount += Number(responseData.count);
-    } catch (error) {
-      console.error(error);
-      return [];
+        const apiConfig = this.createApiConfig(
+            "Receivables_Manger_Centralized_End_Point",
+            payload,
+            "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+        );
+        Object.freeze(apiConfig);
+        
+        try {
+            let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig);
+            const sanitizedData = response.result.replace(/[\u0000-\u001F]/g, "");
+            const parsedResponse = JSON.parse(sanitizedData);
+            
+            data.push(...parsedResponse.data[0]);
+            respCount = parsedResponse.count;
+            totalCount += Number(parsedResponse.count);
+        } catch (error) {
+            console.error(error);
+            // Return current accumulated data on fetch error
+            return {
+                totalCount,
+                data: data.sort((a, b) => b.Modified_Time.localeCompare(a.Modified_Time))
+            } 
+        }
     }
+
+    const finalResult = {
+        totalCount,
+        data: data.sort((a, b) => b.Modified_Time.localeCompare(a.Modified_Time))
+    };
+
+    // 4. ASYNCHRONOUS Update Cache
+    // Only cache the full, unfiltered result
+    if (!isSearchActive && typeof localforage !== 'undefined') {
+        try {
+            const newExpiry = now + EXPIRY_DURATION_MS;
+            const cacheValue = {
+                data: finalResult,
+                expiry: newExpiry
+            };
+            // 5. ASYNCHRONOUS Set Item using localforage.setItem
+            await localforage.setItem(CACHE_KEY, cacheValue);
+            console.log("Biz Companies cache updated in IndexedDB.");
+        } catch (e) {
+             console.error("Error setting cache item in LocalForage:", e);
+        }
+    }
+
+    // Ensure the function always returns the correct format { totalCount, data: Array }
+    return finalResult;
   }
-  return {
-    totalCount,
-    data: data.sort((a, b) => b.Modified_Time.localeCompare(a.Modified_Time))
-  }
-  }
+
 
   async getTaxCompanies({
 

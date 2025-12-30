@@ -63,11 +63,12 @@ function generateActionButtonsFollowUp({
   Followup,
   Due_date,
   Comment,
-  }){
-if(Followup_Status!="Created" && !Followup_Status.toLowerCase().includes("from")){
-    return ""
+}) {
+  if (Followup_Status !== "Created" && !Followup_Status.toLowerCase().includes("from")) {
+    return "";
   }
-    const EditText = '<span>Edit</span>';
+
+  const EditText = '<span>Edit</span>';
   const RescheduleText = '<span>Reschedule</span>';
 
   const text_map = new Map([
@@ -75,24 +76,53 @@ if(Followup_Status!="Created" && !Followup_Status.toLowerCase().includes("from")
     ["Reschedule", RescheduleText],
   ]);
 
-  // Initialize action buttons string
+  // Helper to safely escape strings for inline JS
+  const escapeJS = (str) => {
+    if (str === null || str === undefined) return '';
+    return str.toString()
+      .replace(/\\/g, '\\\\')
+      .replace(/'/g, "\\'")
+      .replace(/"/g, "\\&quot;")
+      .replace(/\n/g, '\\n')
+      .replace(/\r/g, '\\r');
+  };
+
+  // Escape all parameters
+  const escaped = {
+    id: escapeJS(id),
+    Followup_Status: escapeJS(Followup_Status),
+    Company_Id: escapeJS(Company_Id),
+    Company_Name: escapeJS(Company_Name),
+    Followup_Type: escapeJS(Followup_Type),
+    Followup: escapeJS(Followup),
+    Due_date: escapeJS(Due_date),
+    Comment: escapeJS(Comment),
+  };
+
   let action_btn = '<div style="display: flex; flex-direction: column; margin: 10px 10px 0 10px;">';
-  // Button container
   action_btn += '<div class="button-container action_btn_container" style="min-width:fit-content; width:100%;">';
 
-
-  // Generate buttons based on text_map
   for (const [key, value] of text_map.entries()) {
-    action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; min-width:fit-content;" class="footer-button" title="${key}" href="javascript:void(0);" onClick="handleRmFollowupButtonClick('${key}', '${id}', '${Followup_Status}', '${Company_Id}', '${Company_Name}', '${Followup_Type}', '${Followup}', '${Due_date}', '${Comment}')">${value}</a>`;
+    const title = key === "Edit" ? "Edit" : "Reschedule";
 
-
-
+    action_btn += `<a class="btn btn-primary footer-button"
+      style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; min-width:fit-content;"
+      title="${title}"
+      href="javascript:void(0);"
+      onclick="handleRmFollowupButtonClick('${key}',
+        '${escaped.id}',
+        '${escaped.Followup_Status}',
+        '${escaped.Company_Id}',
+        '${escaped.Company_Name}',
+        '${escaped.Followup_Type}',
+        '${escaped.Followup}',
+        '${escaped.Due_date}',
+        '${escaped.Comment}')">${value}</a>`;
   }
-  action_btn += "</div>"; // Close button container
-  action_btn += "</div>"; // Close main container
 
+  action_btn += "</div></div>";
   return action_btn;
-  }
+}
 
   function handleRmFollowupButtonClick(action, id, Followup_Status, Company_Id, Company_Name, Followup_Type, Followup, Due_date, Comment) {
     console.log(action, id, Followup_Status, Company_Id, Company_Name, Followup_Type, Followup, Due_date, Comment)

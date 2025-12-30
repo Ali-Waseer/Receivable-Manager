@@ -40,3 +40,181 @@
 [error] [2025-10-22T08:32:22.111Z] : ✖ Below file formats are not allowed in Sigma
 [info] [2025-10-22T08:32:22.111Z] :  ==> app/js/dao/Untitled-2.yml
 [info] [2025-10-22T08:32:22.111Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-11-11T09:48:07.644Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-11-11T09:48:07.646Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-11-11T09:48:07.646Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-11-11T09:48:07.650Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-11-11T09:48:07.650Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-11-11T09:48:07.651Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-11-11T09:50:54.121Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-11-11T09:50:54.127Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-11-11T09:50:54.127Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-11-11T09:50:54.133Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-11-11T09:50:54.133Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-11-11T09:50:54.133Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-11-11T10:05:07.132Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-11-11T10:05:07.138Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-11-11T10:05:07.138Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-11-11T10:05:07.141Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-11-11T10:05:07.141Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-11-11T10:05:07.142Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-11-30T00:19:21.020Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-11-30T00:19:21.022Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-11-30T00:19:21.022Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-11-30T00:19:21.026Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-11-30T00:19:21.026Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-11-30T00:19:21.027Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T16:33:08.599Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T16:33:08.607Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T16:33:08.607Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T16:33:08.611Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T16:33:08.611Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T16:33:08.612Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T16:35:36.775Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T16:35:36.780Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T16:35:36.781Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T16:35:36.787Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T16:35:36.787Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T16:35:36.788Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T16:41:08.126Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T16:41:08.132Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T16:41:08.133Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T16:41:08.136Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T16:41:08.136Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T16:41:08.137Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T16:56:21.433Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T16:56:21.437Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T16:56:21.438Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T16:56:21.441Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T16:56:21.441Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T16:56:21.442Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T17:04:46.473Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T17:04:46.480Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T17:04:46.480Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T17:04:46.484Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T17:04:46.484Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T17:04:46.484Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T17:08:35.904Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T17:08:35.910Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T17:08:35.911Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T17:08:35.914Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T17:08:35.914Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T17:08:35.915Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T17:20:04.694Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T17:20:04.700Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T17:20:04.700Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T17:20:04.704Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T17:20:04.704Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T17:20:04.705Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T17:23:31.478Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T17:23:31.485Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T17:23:31.486Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T17:23:31.492Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T17:23:31.493Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T17:23:31.493Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T17:28:05.058Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T17:28:05.063Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T17:28:05.063Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-07T17:28:05.066Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-07T17:28:05.066Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-07T17:28:05.067Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T15:44:14.235Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T15:44:14.243Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T15:44:14.243Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T15:44:14.248Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T15:44:14.248Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T15:44:14.248Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T15:49:05.955Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T15:49:05.962Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T15:49:05.962Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T15:49:05.968Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T15:49:05.968Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T15:49:05.969Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T15:52:46.473Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T15:52:46.480Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T15:52:46.480Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T15:52:46.483Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T15:52:46.484Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T15:52:46.484Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T15:56:04.264Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T15:56:04.270Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T15:56:04.270Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T15:56:04.274Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T15:56:04.274Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T15:56:04.274Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T15:59:23.803Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T15:59:23.809Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T15:59:23.809Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T15:59:23.813Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T15:59:23.813Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T15:59:23.814Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:02:09.675Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:02:09.682Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:02:09.682Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:02:09.687Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:02:09.687Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:02:09.687Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:02:21.575Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:02:21.581Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:02:21.581Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:02:21.584Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:02:21.584Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:02:21.585Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:07:36.284Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:07:36.290Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:07:36.290Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:07:36.294Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:07:36.294Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:07:36.294Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:08:46.731Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:08:46.736Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:08:46.736Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:08:46.740Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:08:46.740Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:08:46.741Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:08:53.775Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:08:53.777Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:08:53.777Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:08:53.780Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:08:53.780Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:08:53.781Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:41:13.086Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:41:13.092Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:41:13.092Z] :  ==> app/js/repository/rm/a
+[info] [2025-12-11T16:41:13.093Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:41:13.096Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:41:13.097Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:41:13.097Z] :  ==> app/js/repository/rm/a
+[info] [2025-12-11T16:41:13.097Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:43:34.124Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:43:34.132Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:43:34.133Z] :  ==> app/js/repository/rm/a
+[info] [2025-12-11T16:43:34.133Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:43:34.138Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:43:34.138Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:43:34.138Z] :  ==> app/js/repository/rm/a
+[info] [2025-12-11T16:43:34.139Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:44:53.604Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:44:53.609Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:44:53.609Z] :  ==> app/js/repository/rm/a
+[info] [2025-12-11T16:44:53.610Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:44:53.614Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:44:53.614Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:44:53.615Z] :  ==> app/js/repository/rm/a
+[info] [2025-12-11T16:44:53.615Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:47:52.899Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:47:52.905Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:47:52.905Z] :  ==> app/js/repository/rm/a
+[info] [2025-12-11T16:47:52.906Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:47:52.910Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:47:52.910Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:47:52.910Z] :  ==> app/js/repository/rm/a
+[info] [2025-12-11T16:47:52.911Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:48:07.750Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:48:07.756Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:48:07.756Z] :  ==> app/js/repository/rm/a
+[info] [2025-12-11T16:48:07.756Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2
+[error] [2025-12-11T16:48:07.760Z] : ✖ Below file formats are not allowed in Sigma
+[info] [2025-12-11T16:48:07.760Z] :  ==> app/js/dao/Untitled-2.yml
+[info] [2025-12-11T16:48:07.760Z] :  ==> app/js/repository/rm/a
+[info] [2025-12-11T16:48:07.761Z] : Note - File formats that can be packed are: txt, md, xml, dre, jpg, jpeg, png, gif, css, js, html, json, mp3, svg, woff, ttf, eot, webm, mp4, and woff2

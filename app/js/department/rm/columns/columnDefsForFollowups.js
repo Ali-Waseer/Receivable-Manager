@@ -42,6 +42,13 @@ Company_Name:params.data.Company_Name,
       width: 150,
     },
     {
+      headerName: "Company Name",
+      field: "Company_Name",
+      sortable: true,
+      filter: "agTextColumnFilter",
+      width: 150,
+    },
+    {
       headerName: "Followup Date",
       field: "Followup_Date",
       sortable: true,
