@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compliance Request Information</title>
+  <link rel="stylesheet" href="./css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="https://js.zohostatic.com/creator/widgets/version/2.0/widgetsdk-min.js"></script>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+  <!-- <script src="https://js.zohostatic.com/creator/widgets/version/2.0/widgetsdk-min.js"></script> -->
+
+  <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+
+  <!-- AG Grid CSS -->
+  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/styles/ag-grid.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ag-grid/31.0.1/styles/ag-theme-alpine.min.css"> -->
+
+  <!-- AG Grid JavaScript -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script> -->
+
+  <!-- Remove any CDN AG Grid imports if they exist -->
+  <script type="module" src="./js/util/aggrid.js"></script>
+  <!-- AG Grid Enterprise JavaScript -->
+  <!-- <script src="
+https://cdn.jsdelivr.net/npm/ag-grid-enterprise@33.0.4/dist/ag-grid-enterprise.min.js
+"></script> -->
+<style>
+  body {
+  background-color: #f7f7f7;
+  color: #333;
+  /* padding-top: 20px !important; */
+}
+
+.container {
+  background-color: #fff;
+  max-width: 100% !important;
+  height: 100% !important;
+  margin: 0px;
+}
+
+/* manage dialoag box size  */
+.zcpopup.compact
+  .popupbox-wrapper
+  .popupbox
+  .popupboxOuter.zc-pb-livePopup-wrapper {
+  padding: 0;
+  box-sizing: border-box;
+  width: 100vh !important;
+}
+
+.title-head {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: white;
+  text-align: center;
+  height: 45px;
+  background-color: #eb6e12;
+  padding: 5px;
+  margin: 0px;
+}
+
+#savefilter:hover {
+  background-color: #eb6e12;
+  color: white;
+  font-weight: bold;
+}
+
+#savefilter {
+  color: #eb6e12;
+  background-color: white;
+  margin-top: 10px;
+}
+
+#myGrid {
+  height: 71.5vh;
+  min-height: 67vh;
+  max-height: 100%;
+  width: 100%;
+  padding-bottom: 10px !important;
+}
+
+.header_grid {
+  background-color: #eb6e12;
+  color: white;
+}
+
+.spinhidden {
+  display: none !important;
+}
+.column-container .zc-pb-tile-container {
+  padding: 0px !important;
+}
+.btn-primary {
+  background-color: #eb6e12;
+  border-color: #eb6e12;
+  color: white;
+}
+.btn-primary {
+  background-color: #eb6e12;
+  border-color: #eb6e12;
+  color: white;
+}
+.btn-primary:active {
+  background-color: #eb6e12;
+  border-color: #eb6e12;
+  color: white;
+  .btn-primary:focus {
+    background-color: #eb6e12;
+    border-color: #eb6e12;
+    color: white;
+  }
+}
+.btn-primary:disabled {
+  background-color: #eb6e12;
+  border-color: #eb6e12;
+  color: rgb(253, 253, 253);
+  opacity: 0.65;
+}
+.btn-primary:hover {
+  background-color: #fefdfd;
+  border-color: #eb6e12;
+  color: rgb(0, 0, 0);
+}
+
+.button-container {
+  line-height: 0px;
+}
+a.btn.btn-primary {
+  max-width: 35px;
+  width: 35px;
+}
+
+html {
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.ag-status-bar {
+  background-color: #eb6e12;
+  border-color: #eb6e12;
+  color: white;
+  font-weight: normal;
+  position: absolute;
+  top: -100px;
+  left: 5px;
+  border-top: none !important;
+}
+
+.ag-paging-panel {
+  background-color: #eb6e12;
+  border-color: #eb6e12;
+  color: white;
+}
+
+.btn_filter {
+  font-size: 12px;
+  border-radius: 16px;
+  font-weight: 600;
+  box-shadow: #333;
+
+  min-width: 55px;
+}
+div#btn_filter_group {
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: row;
+  align-items: center;
+  align-content: flex-start;
+  gap:16px;
+}
+
+.ag-icon.ag-icon-small-down {
+  color: black !important;
+}
+
+.ag-wrapper.ag-picker-field-wrapper.ag-picker-collapsed {
+  color: black;
+}
+
+#paginationi_top_wrapper {
+  width: 25%;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.badge {
+  right: 7px;
+  position: absolute;
+  /* top: -25px;
+  right: -26px; */
+  /* padding: 3px 8px; */
+  font-size: 12px; /* Optional: Adjust the badge font size */
+  color: #ffffff;
+  background-color: #eb6e12;
+  border: 1px solid #ffffff;
+  transform: translate(50%, -50%);
+  border-radius: 36px;
+}
+
+.badge-delete {
+  right: -6px;
+  bottom: -5px !important;
+  position: absolute;
+  /* padding: 3px 8px; */
+  font-size: 9px;
+  color: #ffffff;
+  max-width: 25px;
+  max-height: 25px;
+  background-color: #eb5012;
+  border: 1px solid #ffffff;
+  transform: translate(0%, 0%);
+  /* border-radius: 36px; */
+}
+
+.filterdiv {
+  position: relative;
+  padding-right: 8px;
+  margin: 1px;
+}
+
+/* manage scrollbar if it exceed  */
+#btn_filter_group_main {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+#btn_filter_group_main::-webkit-scrollbar {
+  width: 5px;
+  max-height: 6px;
+}
+
+#btn_filter_group_main::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 5px;
+}
+
+#btn_filter_group_main::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+#btn_filter_group_main::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.btn-light {
+  background-color: white;
+  color: #eb6e12;
+  border: 1px solid #eb6e12;
+}
+.btn-light:hover {
+  background-color: #eb6e12;
+  color: white;
+}
+
+.container_viewcm {
+  margin: 0px !important;
+  padding-bottom: 8px;
+}
+
+.btn-ligtht {
+  border: 1px solid #eb5012;
+  color: #eb5012;
+}
+
+.form-check-input[type="checkbox"] {
+  border-radius: 0.25em;
+  border: 1px solid;
+}
+.btn_nof {
+  max-width: 35px !important;
+  min-width: 35px !important;
+  height: 35px;
+}
+.btn_nof_convert {
+  max-width: fit-content !important;
+  /* min-width: 35px !important; */
+  height: 35px;
+}
+
+a.btn.btn-primary.m-1.btn_nof_convert {
+  width: fit-content !important;
+}
+
+.btn_nof_custom_div {
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 200px;
+}
+
+</style>
+</head>
+
+<body>
+  <div class="container pt-4 ">
+    <div class="compliancedivform" id="compliancedivform">
+
+      <div id="shreport"></div>
+      <div id="gridwrapper">
+
+        <div class="row mb-3">
+          <div class="col-12 ">
+            <div class="row" id="filterrow">
+              <label for="filters" class="form-label btn_filter col-1" style="">Filters</label>
+
+              <button type="button" title="Save Filter"
+                style="width: auto; height: 35px;padding: 4px;font-weight: 700;font-size: 14px;"
+                class="btn btn-primary col-1" id="savefilter">+Add Filter</button>
+
+
+              <div class="  col-10 " role="group" aria-label="Filter options" id="btn_filter_group_main">
+                <div id="btn_filter_group" class=""></div>
+
+                <div id="btn_filter_group_savedfilters" class=" "></div>
+
+              </div>
+            </div>
+          </div>
+          <div class="col-10 "></div>
+          <div class="col-2 ">
+            <!-- <label for="search" class="form-label">Search</label> -->
+            <input type="text" class="form-control" id="search" placeholder="Search...">
+          </div>
+
+        </div>
+        <div class="tot-count"
+          style="display: flex; justify-content: space-between; align-items: baseline; margin: 0px 10px 10px; font-size: 14px;">
+          <div id="paginationi_top_wrapper"><select id="page-size-top" class="form-select "
+              style="padding:4px; border-radius: 12%;font-size: 14px;text-align: start;max-width: 55px; background: no-repeat;">
+
+            </select>
+            <p style="margin: 0px;"> &nbsp; records per page</p>
+          </div>
+          <div style="display: flex; align-items: center;">
+            <p style="margin: 0px;" id="status_details"></p>
+            <p style="margin: 0px; display: flex; align-items: center;"> &nbsp; Go to: &nbsp;</p>
+            <input id="go-to-page" class="form-control" type="number" style="width: 75px; margin-right: -9px;">
+          </div>
+        </div>
+        <div id="myGrid" class="ag-theme-alpine"></div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="complianceModal" tabindex="-1" aria-labelledby="complianceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="complianceModalLabel">Save your Filters</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalContent">
+
+            <label for="newInputField" class="form-label">Filter Name</label>
+            <input type="text" class="form-control mb-3" id="searchname"
+              placeholder="Enter filter name  here. Name should be unique and 10 char max">
+
+
+            <input class="form-control w-25" id="dom_length" style="float: right;" disabled>
+
+            <button type="button" class="btn btn-primary" id="savesearch">Submit</button>
+
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+  <!-- nofpreview Modal Structure -->
+
+  <div class="modal fade" id="nofpreviewModal" tabindex="-1" aria-labelledby="nofpreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="nofpreLabel">View OrderForm</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalContentnofpre">
+
+
+            <iframe id="viewnofdetailsframe" name="viewnofdetailsframe" height='500px' width='100%' frameborder='0'
+              allowTransparency='true' scrolling='auto' src=''></iframe>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <!-- decline Modal -->
+  <!-- Modal Structure -->
+  <div class="modal fade" id="declineBlacklistModal" tabindex="-1" aria-labelledby="declineBlacklistModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="declineBlacklistModalLabel">Request Decline / Black List</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="declineBlacklistForm">
+            <div class="form-row">
+              <div class="row  m-2" hidden>
+                <label for="companyId " class="col-sm-4"></label>
+                <div class="form-group col-sm-8">
+
+                  <input type="text" class="form-control" id="crmid" name="crmid" value="106512" hidden readonly
+                    disabled>
+
+                </div>
+              </div>
+
+              <div class="row  m-2">
+                <label for="companyId " class="col-sm-4">Company ID:</label>
+                <div class="form-group col-sm-8">
+
+                  <input type="text" class="form-control" id="companyId" name="companyId" value="106512" readonly
+                    disabled>
+
+                </div>
+              </div>
+              <div class="row m-2">
+                <label for="companyName" class="col-sm-4">Company Name:</label>
+                <div class="form-group col-md-8">
+
+                  <input type="text" class="form-control" id="companyName" name="companyName"
+                    value="HAUSFIT INSTALLATION AND MAINTENANCE LLC" readonly disabled>
+                </div>
+              </div>
+
+              <div class="form-group row m-2">
+                <div class="col-sm-8">
+                  <label class="form-check-label  " for="blacklist">Do you want to black list this
+                    company?</label>
+                </div>
+                <div class="col-sm-4">
+                  <input type="checkbox" class="form-check-input" id="blacklist" name="blacklist">
+                </div>
+              </div>
+              <div class="row m-2">
+                <div class="col-sm-4">
+                  <label for="reason" class="">Decline / Black List Reason:</label>
+                </div>
+                <div class="form-group col-sm-8 ">
+
+                  <select id="reason" name="reason" class="selectpicker" required>
+                    <option value="">Select...</option>
+
+                  </select>
+
+                </div>
+              </div>
+              <div style="text-align: center;">
+                <button type="submit" class="btn btn-primary">SAVE</button>
+                <button type="button" class="btn btn-ligtht" data-bs-dismiss="modal">CANCEL</button>
+              </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+  <span id="downloadmessage" style="display: none;text-align: center;font-weight: 900;"></span>
+
+columnDefsForNoFutureAlertsCompanies
+
+  <!-- Remove this line -->
+  <!-- <script type="module" src="./js/util/loadingelement.js"></script> -->
+   <script src="../node_modules/parse-json/index.js"></script>
+
+  <script type="module" src="./js/util/types.js"></script>
+  <script type="module" src="./js/util/utils.js"></script>
+  <script type="module" src="./js/util/customFilterAggridCount.js"></script>
+  <script src ="js/repository/cm/creatorapicm.js" ></script>
+<script src="js/department/cm/report/OtherFollowupGrid.js" >  </script>
+<script src="js/department/rm/rMangerPersonAggrid.js"></script>
+  <script src="js/department/rm/columns/columnDefsForTaxCompanies.js"></script>
+  <script src="js/department/rm/filters/defaultFilterForTaxCompanies.js"></script>
+  <script src="./js/department/rm/columns/columnDefsForBizCompanis.js"></script>
+  <script src="./js/department/rm/columns/columnDefsForFollowups.js">  </script>
+
+  
+    <script src="./js/department/rm/columns/columnDefsForNoFutureAlertsCompanies.js">  </script>
+
+
+  <script src="./js/department/rm/columns/columnDefsForFollowupsGrouped.js">  </script>
+  <script src="./js/department/rm/filters/defaultFiltersForBizCompanies.js"></script>
+  <script src="./js/department/rm/columns/columnDefsForCompanyWithoutExpiry.js"></script>
+    <script src="./js/department/rm/columns/columnDefsForCompanyWithoutAR.js"></script>
+
+  <script src="./js/department/rm/filters/defaultFilterForCompanyWithoutExpiry.js"></script>
+  <script src="./js/department/rm/columns/columnDefsForBizExpired45.js"></script>
+  <script src="./js/department/rm/filters/defaultFilterForBizExpired45.js"></script>
+  <script src="./js/department/rm/buttongeneratorrm.js"></script>
+  <script src="./js/repository/rm/creatorapirm.js"></script>
+  <script src="./js/dao/rmDao.js"></script>
+  
+  <!-- Remove bundled version and use individual scripts -->
+  <script src="./js/util/aggrid.js"></script>
+  <script src="./js/util/loadingelement.js"></script>
+  <script src="./js/util/customPhoneNumberValidate.js"></script>
+  <script src="./js/util/types.js"></script>
+  <script src="./js/util/utils.js"></script>
+  <script src="./js/util/customFilterAggridCount.js"></script>
+  <script src="./js/department/common/reuse.js"></script>
+  <script src="./js/department/common/initializer.js"></script>
+  <script src="./js/viewReport/viewReporthtml.js"></script>
+  <script src="./js/viewReport/viewReport.js"></script>
+  <script src="./js/department/common/maggrid.js"></script>
+  <script src="./js/ZohoApp.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "service": "CREATOR",
+  "cspDomains": {
+    "connect-src": [
+      "wss://*.zohopublic.com",
+      "https://*.zoho.com",
+      "https://*.zohopublic.com",
+      "https://*.zohoapis.com",
+      "https://*.zohostatic.com",
+      "https://127.0.0.1:5001/app/viewReport.html",
+      "https://cdnjs.cloudflare.com",
+      "https://cdnjs.jsdelivr.net"
+    ]
+  },
+  "config": []
+}

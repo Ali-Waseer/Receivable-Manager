@@ -1,0 +1,17 @@
+{
+  "name": "aggrid-sales-client-manager",
+  "version": "1.0.0",
+  "description": "Sales Client Manager with AG Grid",
+  "main": "app/js/department/common/initializer.js",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "errorhandler": "^1.5.1",
+    "express": "^5.1.0",
+    "morgan": "^1.10.0",
+    "portfinder": "^1.0.37",
+    "serve-index": "^1.9.1"
+  }
+}
