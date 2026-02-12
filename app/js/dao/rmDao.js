@@ -41,6 +41,11 @@ console.log("data", data)
           Service_Type: response?.Service_Type || "N/A",
           Last_Follow_Up_Date: response?.Last_Follow_Up_On?.split("T")[0] || "N/A", // Field for "Last Follow Up Date"
           Last_Followup: response?.Last_Follow_Up || "N/A", // Field for "Last Follow Up"
+          CP_Referral: response?.Commercial_Partner_Referral?.name || "No Data",
+          CP_Referral_Owner: response?.Commercial_Partners_Referral_Owner?.name || "No Data",
+          CP: response.Commercial_Partner || "No Data",
+          Referral_Source: response.Referral_Source || "No Data",
+
         };
         gridData.push(gridRow);
       } catch (error) {
@@ -94,14 +99,15 @@ console.log("data", data)
         Address: response.Address || "N/A", // Field for "Address"
         Remarks: response.Remarks || "N/A", // Field for "Remarks"
         Activity_Group: response.Activity_Group || "N/A", // Field for "Activity Group"
-        Sales_Person_Client_Manager_Client_Manager_Tax:
-          response.Sales_Person_Client_Manager_Client_Manager_Tax.name || "N/A", // Field for "Sales Person/Client Manager/Client Manager Tax"
-
+        Sales_Person_Client_Manager_Client_Manager_Tax: response.Sales_Person_Client_Manager_Client_Manager_Tax.name || "N/A", // Field for "Sales Person/Client Manager/Client Manager Tax"
         W_Freezone_Name_Offshore_Name_PRO_Services_Name:
           response.W_Freezone_Name_Offshore_Name_PRO_Services_Name || "N/A", // Field for "Freezone Name/Offshore Name/PRO Services Name"
         FC_Group_Company: response.FC_Group_Company?.name || "N/A", // Field for "FC Group Company"
         License_Issued_Date: response.License_Issued_Date || "N/A", // Field for "License Issued Date"item.Last_Follow_Up_On
         Last_Follow_Up_Date: response.Last_Follow_Up_On.split("T")[0] || "N/A", // Field for "Last Follow Up Date"
+        CP_Referral: response.Commercial_Partner_Referral.name || "No Data",
+        CP_Referral_Owner: response.Commercial_Partners_Referral_Owner.name || "No Data",
+        CP: response.Commercial_Partner || "No Data",
 
       };
       gridData.push(gridRow);

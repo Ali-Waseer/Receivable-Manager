@@ -4,7 +4,7 @@ class RMAggrid {
     this.RMApi = new RMApi();
 
     this.customFilterAggridCount = new customFilterAggridCount();
-    this.followupFields = "id,Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Owner.email,Comments,Owner,Created_By.first_name,Created_By.last_name,Created_By,Created_Time,Modified_By.first_name,Modified_By.last_name,Modified_By";
+    this.followupFields = "id,Follow_Up,Owner.first_name,Owner.last_name,Company_Id, Company, Due_Date, Follow_Up_Type,Status,Modified_Time,Owner.profile.name,Owner.email,Comments,Owner,Created_By_Role,Created_By.first_name,Created_By.last_name,Created_By,Created_Time,Modified_By.first_name,Modified_By.last_name,Modified_By";
 
     this.mcmDao = new rmDao();
   }
@@ -175,10 +175,8 @@ class RMAggrid {
     
     // Get current date (set to start of day for proper comparison)
     const currentDate = new Date();
-    currentDate.setHours(0, 0, 0, 0); // Set to beginning of day
-    console.log("Current date (start of day):", currentDate.toISOString());
-    
-    // Function to filter data based on user role AND date condition
+    currentDate.setHours(0, 0, 0, 0); // Set to beginning of day    
+
     const filterDataByRoleAndDate = (data, sourceName) => {
       if (!data || !data.data) {
         console.log(`${sourceName}: No data available`);
