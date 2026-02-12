@@ -116,6 +116,20 @@ var columnDefsForCompanyWithoutAR = [
       filter: true,
       width: 170,
     },
+    {
+      headerName: "RM Name",
+      field: "RM_Name",
+      sortable: true,
+      filter: true,
+      width: 170,
+    },
+    {
+      headerName: "Referral Source",
+      field: "Referral_Source",
+      sortable: true,
+      filter: true,
+      width: 170,
+    },
         {
       headerName: "Inquiry ID",
       field: "Inquiry_Id",

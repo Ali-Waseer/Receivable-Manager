@@ -107,6 +107,13 @@ var columnDefsForNoFutureAlertsCompanies = [
       width: 170,
     },
     {
+      headerName: "Referral Source",
+      field: "Referral_Source",
+      sortable: true,
+      filter: true,
+      width: 170,
+    },
+    {
       headerName: "Client Manager",
       field: "Client_Manager_Name",
       sortable: true,

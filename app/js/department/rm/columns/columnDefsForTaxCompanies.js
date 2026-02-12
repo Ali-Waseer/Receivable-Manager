@@ -117,6 +117,13 @@ var columnDefsForTaxCompanies = [
       width: 170,
     },
     {
+      headerName: "RM Name",
+      field: "RM_Name",
+      sortable: true,
+      filter: true,
+      width: 170,
+    },
+    {
       headerName: "CP Referral",
       field: "CP_Referral",
       sortable: true,
