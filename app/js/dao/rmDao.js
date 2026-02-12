@@ -39,6 +39,10 @@ class rmDao {
           Referral_Source_Name: response?.Referral_Source_Name || "N/A",
           Lead_Source: response?.Select_Lead_Source?.name || "N/A",
           Service_Type: response?.Service_Type?.name || "N/A",
+          CP_Referral: response?.Commercial_Partner_Referral?.name || "No Data",
+          CP_Referral_Owner: response?.Commercial_Partners_Referral_Owner?.name || "No Data",
+          CP: response?.Commercial_Partner || "No Data",
+          Referral_Source: response?.Referral_Source || "No Data",
         };
         gridData.push(gridRow);
       } catch (error) {
@@ -99,6 +103,9 @@ class rmDao {
           response.W_Freezone_Name_Offshore_Name_PRO_Services_Name || "N/A", // Field for "Freezone Name/Offshore Name/PRO Services Name"
         FC_Group_Company: response.FC_Group_Company?.name || "N/A", // Field for "FC Group Company"
         License_Issued_Date: response.License_Issued_Date || "N/A", // Field for "License Issued Date"
+        CP_Referral: response.Commercial_Partner_Referral?.name || "No Data",
+        CP_Referral_Owner: response.Commercial_Partners_Referral_Owner?.name || "No Data",
+        CP: response.Commercial_Partner || "No Data",
       };
       gridData.push(gridRow);
     });

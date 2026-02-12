@@ -116,7 +116,28 @@ var columnDefsForTaxCompanies = [
       filter: true,
       width: 170,
     },
-      {
+    {
+      headerName: "CP Referral",
+      field: "CP_Referral",
+      sortable: true,
+      filter: true,
+      width: 170,
+    },
+    {
+      headerName: "Referral Source",
+      field: "Referral_Source",
+      sortable: true,
+      filter: true,
+      width: 170,
+    },
+    {
+      headerName: "CP Referral Owner",
+      field: "CP_Referral_Owner",
+      sortable: true,
+      filter: true,
+      width: 170,
+    },
+    {
       headerName: "Inquiry ID",
       field: "Inquiry_Id",
       sortable: true,
