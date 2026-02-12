@@ -222,13 +222,6 @@ var columnDefsForTaxCompanies = [
       width: 170,
     },
     {
-      headerName: "Referral Source",
-      field: "Referral_Source_Name",
-      sortable: true,
-      filter: true,
-      width: 150,
-    },
-    {
       headerName: "Lead Source",
       field: "Lead_Sourcem",
       sortable: true,

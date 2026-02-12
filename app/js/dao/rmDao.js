@@ -44,7 +44,7 @@ console.log("data", data)
           CP_Referral: response?.Commercial_Partner_Referral?.name || "No Data",
           CP_Referral_Owner: response?.Commercial_Partners_Referral_Owner?.name || "No Data",
           CP: response.Commercial_Partner || "No Data",
-          Referral_Source: response.Referral_Source || "No Data",
+          Referral_Source: response.Referral_Classification || "No Data",
 
         };
         gridData.push(gridRow);
