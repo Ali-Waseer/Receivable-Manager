@@ -84,7 +84,7 @@ var columnDefsForFollowups = [
       filter: "agSetColumnFilter",
       width: 180,
     },
-    
+
     {
       headerName: "Comments",
       field: "Comments",
@@ -99,7 +99,7 @@ var columnDefsForFollowups = [
       filter: "agTextColumnFilter",
       width: 250,
     },
-    
+
     {
       headerName: "Created By UserType",
       field: "Created_By_UserType",
@@ -107,7 +107,7 @@ var columnDefsForFollowups = [
       filter: "agSetColumnFilter",
       width: 200,
     },
-    
+
 
   ];
 

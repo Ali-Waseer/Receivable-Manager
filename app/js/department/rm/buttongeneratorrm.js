@@ -13,8 +13,7 @@ function generateActionButtonsrm({
 }) {
   // Check if the stage includes "converted" or "decline"
   //const isitnotConvertedanddecline = stage.toLowerCase().includes("converted") || stage.toLowerCase().includes("decline");
-  
-  
+
 
 
   // Predefined icon variables
@@ -44,14 +43,14 @@ function generateActionButtonsrm({
   for (const [key, value] of icons_map.entries()) {
     let active = "footer-button-active";
         let toptab = pToptab.get(key) || "ViewPaymentHistory";
-  
+
     action_btn += `<a class="btn btn-primary" style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px;" class="footer-button ${active}" title="${key}" href="javascript:void(0);" onClick="handleRmButtonClick('${toptab}', '${inquiryno}', '${key}', '${id}', '${maintab}', '${companyId}', '${companyName}', '${parentCompany}')">${value}</a>`;
   }
   action_btn += "</div>"; // Close button container
   action_btn += "</div>"; // Close main container
 
   return action_btn;
-  
+
 }
 
 /**
@@ -240,7 +239,7 @@ function handleRmFollowupButtonClick(action, data) {
   }
 }
 
-  
+
 
 // Handle button click events
 function handleRmButtonClick(tab, inquiryno, action, id, maintab, companyId, companyName, parentCompany, TopView) {

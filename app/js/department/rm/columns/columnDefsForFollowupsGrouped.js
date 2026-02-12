@@ -2,13 +2,13 @@ var columnDefsForFollowupsGrouped = [
   {
       // This column is correctly configured for grouping, but is hidden.
       // AG Grid will automatically apply the grouping to the first visible column.
-      rowGroup: true, 
+      rowGroup: true,
       field: "dueDateOnly",
       hide: true,
       headerName:"Due Date",
       width: 150,
   },
-   
+
   {
       headerName: "Actions",
       field: "actions",
@@ -67,7 +67,7 @@ var columnDefsForFollowupsGrouped = [
       filter: "agSetColumnFilter",
       width: 180,
   },
-  
+
   {
       headerName: "Follow up",
       field: "Follow_Up",
