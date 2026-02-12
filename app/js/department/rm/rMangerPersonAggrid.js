@@ -8,6 +8,39 @@ class RMAggrid {
 
     this.mcmDao = new rmDao();
   }
+
+  /**
+   * Helper: filters data based on user role
+   * - Receivable Manager Head: sees all data
+   * - Receivable Manager: sees only their assigned companies
+   * - Other roles: sees all data
+   */
+  filterByRole(data, userInfo) {
+    if (!userInfo) return data;
+
+    if (userInfo.Role === "Receivable Manager Head") {
+      return {
+        ...data,
+        data: data?.data || [],
+        count: data?.count || 0
+      };
+    }
+
+    if (userInfo.Role === "Receivable Manager") {
+      const filteredItems = (data?.data || []).filter(item => {
+        return item.Receivable_Manager?.id === userInfo.CRM_Record_ID;
+      });
+      return {
+        ...data,
+        data: filteredItems,
+        count: filteredItems.length
+      };
+    }
+
+    // Other roles - return all data
+    return data;
+  }
+
   async intializeAggrid(tabName,TopView,cmpid) {
     console.log(tabName,cmpid);
     await sleep(1500);
@@ -25,54 +58,195 @@ class RMAggrid {
     if(tabName === "BIZ-SETUP-COMPANIES" && !TopView) {
       params = {
         ...params,
-              perpagecount: 2000,
-
+        perpagecount: 2000,
       }
       this.columnDefs = columnDefsForBiZCompanis;
       try {
         let data = await this.RMApi.getBizCompanies(params);
-        // Store the server-side count
-        window.totalrow = data.count;
-        // Convert data to grid data (JSON to Object)
-        this.rowdata = this.mcmDao.converttoGrdiData(data.data);
+        const userInfo = await this.RMApi.getUserInfo();
+        if (!userInfo) {
+          console.error("User info not loaded");
+          return;
+        }
+        console.log("BizSetup", data);
+        console.log("User Info:", userInfo);
+
+        const filteredData = this.filterByRole(data, userInfo);
+
+        window.totalrow = filteredData.count;
+        this.rowdata = this.mcmDao.converttoGrdiData(filteredData.data);
 
         window.gridApi?.setGridOption("rowData", this.rowdata);
-        
+
         initialzeSystemDefaultGridFilterForBizCompanis(this.getgridFiltercout.bind(this));
         window.gridApi?.setGridOption("columnDefs", this.columnDefs);
-        
+
         window.gridApi?.hideOverlay();
         el.hide();
-        
+
         this.intializepaginationstatussDetails();
         this.initializesavedFilters();
       }
       catch(error) {
         console.log(error);
+      }
+    }
+    else if (tabName === "No-Future-Alerts" && !TopView) {
+      params = {
+        ...params,
+        perpagecount: 2000,
+      }
+      this.columnDefs = columnDefsForNoFutureAlertsCompanies;
+
+      try {
+        let taxCompaniesData = await this.RMApi.getTaxCompanies(params);
+        let bizCompaniesData = await this.RMApi.getBizCompanies(params);
+
+        const userInfo = await this.RMApi.getUserInfo();
+        if (!userInfo) {
+          console.error("User info not loaded");
+          return;
+        }
+
+        console.log("Tax Companies Data count:", taxCompaniesData?.data?.length || 0);
+        console.log("Biz Companies Data count:", bizCompaniesData?.data?.length || 0);
+
+        // Get current date (set to start of day for proper comparison)
+        const currentDate = new Date();
+        currentDate.setHours(0, 0, 0, 0);
+
+        const filterDataByRoleAndDate = (data, sourceName) => {
+          if (!data || !data.data) {
+            console.log(`${sourceName}: No data available`);
+            return { data: [], count: 0 };
+          }
+
+          console.log(`${sourceName}: Processing ${data.data.length} records`);
+          let filteredItems = data.data;
+
+          // Apply role-based filtering first
+          if (userInfo.Role === "Receivable Manager") {
+            const beforeRoleFilter = filteredItems.length;
+            filteredItems = filteredItems.filter(item => {
+              return item.Receivable_Manager?.id === userInfo.CRM_Record_ID;
+            }) || [];
+            console.log(`${sourceName}: After role filtering: ${filteredItems.length} of ${beforeRoleFilter}`);
+          }
+
+          // Apply date filtering: only include items where Last_Follow_Up_On is not a future date
+          const beforeDateFilter = filteredItems.length;
+          filteredItems = filteredItems.filter(item => {
+            const followUpDateStr = item.Last_Follow_Up_On || item.Last_Follow_Up_Date;
+
+            // If no follow-up date, include it
+            if (!followUpDateStr) {
+              return true;
+            }
+
+            try {
+              let followUpDate;
+              // Handle date-only strings (YYYY-MM-DD) to avoid timezone issues
+              if (!followUpDateStr.includes('T')) {
+                const parts = followUpDateStr.split('-');
+                if (parts.length === 3) {
+                  followUpDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+                } else {
+                  followUpDate = new Date(followUpDateStr);
+                }
+              } else {
+                followUpDate = new Date(followUpDateStr);
+              }
+
+              if (isNaN(followUpDate.getTime())) {
+                console.warn(`${sourceName}: Invalid date format:`, followUpDateStr);
+                return true;
+              }
+
+              followUpDate.setHours(0, 0, 0, 0);
+
+              // Only include if followUpDate is not in the future
+              const isNotFuture = followUpDate <= currentDate;
+
+              if (!isNotFuture) {
+                console.log(`${sourceName}: Excluding future date: ${followUpDateStr}`);
+              }
+
+              return isNotFuture;
+
+            } catch (error) {
+              console.error(`${sourceName}: Error parsing date ${followUpDateStr}:`, error);
+              return true;
+            }
+          });
+
+          console.log(`${sourceName}: After date filtering: ${filteredItems.length} of ${beforeDateFilter}`);
+
+          return {
+            ...data,
+            data: filteredItems,
+            count: filteredItems.length
+          };
+        };
+
+        // Filter both datasets
+        const filteredTaxData = filterDataByRoleAndDate(taxCompaniesData, "Tax Companies");
+        const filteredBizData = filterDataByRoleAndDate(bizCompaniesData, "Biz Companies");
+
+        // Combine the filtered data
+        const combinedData = {
+          data: [...(filteredTaxData.data || []), ...(filteredBizData.data || [])],
+          count: (filteredTaxData.count || 0) + (filteredBizData.count || 0)
+        };
+
+        console.log(`Final No-Future-Alerts data: ${combinedData.count} records total`);
+
+        window.totalrow = combinedData.count;
+        this.rowdata = this.mcmDao.converttoGrdiData(combinedData.data);
+
+        window.gridApi?.setGridOption("rowData", this.rowdata);
+
+        initialzeSystemDefaultGridFilterForTaxCompanis(this.getgridFiltercout.bind(this));
+        window.gridApi?.setGridOption("columnDefs", this.columnDefs);
+
+        window.gridApi?.hideOverlay();
+        el.hide();
+
+        this.intializepaginationstatussDetails();
+        this.initializesavedFilters();
+      }
+      catch (error) {
+        console.log("Error loading No-Future-Alerts data:", error);
       }
     }
     else if(tabName === "TAX-COMPANIES" && !TopView) {
       params = {
         ...params,
-              perpagecount: 2000,
-
+        perpagecount: 2000,
       }
       this.columnDefs = columnDefsForTaxCompanies;
       try {
         let data = await this.RMApi.getTaxCompanies(params);
-        console.log(data);
+        const userInfo = await this.RMApi.getUserInfo();
+        if (!userInfo) {
+          console.error("User info not loaded");
+          return;
+        }
+        console.log("TaxCompanies", data);
+        console.log("User Info:", userInfo);
 
-        window.totalrow = data.count;
-        this.rowdata = this.mcmDao.converttoGrdiData(data.data);
+        const filteredData = this.filterByRole(data, userInfo);
+
+        window.totalrow = filteredData.count;
+        this.rowdata = this.mcmDao.converttoGrdiData(filteredData.data);
 
         window.gridApi?.setGridOption("rowData", this.rowdata);
-        
+
         initialzeSystemDefaultGridFilterForTaxCompanis(this.getgridFiltercout.bind(this));
         window.gridApi?.setGridOption("columnDefs", this.columnDefs);
-        
+
         window.gridApi?.hideOverlay();
         el.hide();
-        
+
         this.intializepaginationstatussDetails();
         this.initializesavedFilters();
       }
@@ -80,22 +254,27 @@ class RMAggrid {
         console.log(error);
       }
     }
-  
+
   else if(tabName == "BIZ-SETUP-EXPIRED-45" && !TopView) {
     params = {
         ...params,
-              perpagecount: 2000,
-
+        perpagecount: 2000,
       }
     this.columnDefs = columnDefsForBizExpired45;
     try {
       let data = await this.RMApi.getBizExpired45Companies(params);
-      console.log(data);
-      window.totalrow = data.count;
-      this.rowdata = this.mcmDao.converttoGrdiData(data.data);
+      const userInfo = await this.RMApi.getUserInfo();
+      if (!userInfo) {
+        console.error("User info not loaded");
+        return;
+      }
 
+      const filteredData = this.filterByRole(data, userInfo);
 
-      window.gridApi?.setGridOption("rowData", this.rowdata); 
+      window.totalrow = filteredData.count;
+      this.rowdata = this.mcmDao.converttoGrdiData(filteredData.data);
+
+      window.gridApi?.setGridOption("rowData", this.rowdata);
       initialzeSystemDefaultGridFilterForBizSetupExpired45(this.getgridFiltercout.bind(this));
       window.gridApi?.setGridOption("columnDefs", this.columnDefs);
 
@@ -104,8 +283,6 @@ class RMAggrid {
 
       this.intializepaginationstatussDetails();
       this.initializesavedFilters();
-
-
     }
     catch(error) {
       console.log(error);
@@ -114,18 +291,23 @@ class RMAggrid {
   else if(tabName == "COMPANY-WITHOUT-EXPIRY" && !TopView) {
     params = {
         ...params,
-              perpagecount: 2000,
-
+        perpagecount: 2000,
       }
     this.columnDefs = columnDefsForCompanyWithoutExpiry;
     try {
       let data = await this.RMApi.getCompanyWithoutExpiry(params);
-      console.log(data);
-      window.totalrow = data.count;
-      this.rowdata = this.mcmDao.converttoGrdiData(data.data);
+      const userInfo = await this.RMApi.getUserInfo();
+      if (!userInfo) {
+        console.error("User info not loaded");
+        return;
+      }
 
+      const filteredData = this.filterByRole(data, userInfo);
 
-      window.gridApi?.setGridOption("rowData", this.rowdata); 
+      window.totalrow = filteredData.count;
+      this.rowdata = this.mcmDao.converttoGrdiData(filteredData.data);
+
+      window.gridApi?.setGridOption("rowData", this.rowdata);
       initialzeSystemDefaultGridFilterForCompanyWithoutExpiry(this.getgridFiltercout.bind(this));
       window.gridApi?.setGridOption("columnDefs", this.columnDefs);
 
@@ -134,10 +316,7 @@ class RMAggrid {
 
       this.intializepaginationstatussDetails();
       this.initializesavedFilters();
-
-
     }
-    
     catch(error) {
       console.log(error);
     }
@@ -150,12 +329,18 @@ class RMAggrid {
         ...params,
         perpagecount:2000
       });
-      console.log(data);
-      window.totalrow = data.count;
-      this.rowdata = this.mcmDao.converttoGrdiData(data.data);
+      const userInfo = await this.RMApi.getUserInfo();
+      if (!userInfo) {
+        console.error("User info not loaded");
+        return;
+      }
 
+      const filteredData = this.filterByRole(data, userInfo);
 
-      window.gridApi?.setGridOption("rowData", this.rowdata); 
+      window.totalrow = filteredData.count;
+      this.rowdata = this.mcmDao.converttoGrdiData(filteredData.data);
+
+      window.gridApi?.setGridOption("rowData", this.rowdata);
       initialzeSystemDefaultGridFilterForCompanyWithoutExpiry(this.getgridFiltercout.bind(this));
       window.gridApi?.setGridOption("columnDefs", this.columnDefs);
 
@@ -164,10 +349,7 @@ class RMAggrid {
 
       this.intializepaginationstatussDetails();
       this.initializesavedFilters();
-
-
     }
-    
     catch(error) {
       console.log(error);
     }
@@ -181,30 +363,15 @@ class RMAggrid {
       fields:this.followupFields,
       username:username
     });
-       // console.log(data);
     this.rowdata = this.mcmDao.converttoFollowupGrdiData(data.data);
     console.log(this.rowdata)
     window.totalrow = data.count;
-      //this.rowdata = this.mcmDao.converttoGrdiData(data.data);
-
 
       window.gridApi?.setGridOption("rowData", this.rowdata);
       window.gridApi?.setGridOption("columnDefs", this.columnDefs);
       window.gridApi.setGridOption("rowHeight",60);
      window.gridApi.setGridOption("groupDisplayType", "multipleColumns");
 
-
-  // autoGroupColumnDef: {
-  //   minWidth: 200,
-  // },
-  // rowGroupPanelShow: "always",
-  // groupDefaultExpanded: 1,
-  //  window.gridApi?.setGridOption("autoGroupColumnDef",{ minWidth: 200,})
-   // window.gridApi?.setGridOption("rowGroupPanelShow","always")
-    // window.gridApi?.setGridOption("groupDefaultExpanded",1)
-
-
-    //window.gridApi.hideFilter()
       window.gridApi?.hideOverlay();
 const filterRow = document.querySelector('#filterrow');
 console.log(filterRow)
@@ -231,30 +398,15 @@ if (filterRow) {
       fields:this.followupFields,
       username:username
     });
-       // console.log(data);
     this.rowdata = this.mcmDao.converttoFollowupGrdiData(data.data);
     console.log(this.rowdata)
     window.totalrow = data.count;
-      //this.rowdata = this.mcmDao.converttoGrdiData(data.data);
-
 
       window.gridApi?.setGridOption("rowData", this.rowdata);
       window.gridApi?.setGridOption("columnDefs", this.columnDefs);
       window.gridApi.setGridOption("rowHeight",60);
      window.gridApi.setGridOption("groupDisplayType", "multipleColumns");
 
-
-  // autoGroupColumnDef: {
-  //   minWidth: 200,
-  // },
-  // rowGroupPanelShow: "always",
-  // groupDefaultExpanded: 1,
-  //  window.gridApi?.setGridOption("autoGroupColumnDef",{ minWidth: 200,})
-   // window.gridApi?.setGridOption("rowGroupPanelShow","always")
-    // window.gridApi?.setGridOption("groupDefaultExpanded",1)
-
-
-    //window.gridApi.hideFilter()
       window.gridApi?.hideOverlay();
 const filterRow = document.querySelector('#filterrow');
 console.log(filterRow)
@@ -286,26 +438,12 @@ if (filterRow) {
     this.rowdata = this.mcmDao.converttoFollowupGrdiData(data.data);
     console.log(this.rowdata)
 window.totalrow = data.count;
-      //this.rowdata = this.mcmDao.converttoGrdiData(data.data);
-
 
       window.gridApi?.setGridOption("rowData", this.rowdata);
       window.gridApi?.setGridOption("columnDefs", this.columnDefs);
       window.gridApi.setGridOption("rowHeight",60);
       window.gridApi.setGridOption("groupDisplayType", "multipleColumns");
 
-
-  // autoGroupColumnDef: {
-  //   minWidth: 200,
-  // },
-  // rowGroupPanelShow: "always",
-  // groupDefaultExpanded: 1,
-  //  window.gridApi?.setGridOption("autoGroupColumnDef",{ minWidth: 200,})
-   // window.gridApi?.setGridOption("rowGroupPanelShow","always")
-    // window.gridApi?.setGridOption("groupDefaultExpanded",1)
-
-
-    //window.gridApi.hideFilter()
       window.gridApi?.hideOverlay();
 const filterRow = document.querySelector('#filterrow');
 console.log(filterRow)
@@ -414,6 +552,5 @@ if (filterRow) {
     });
   }
 
-  
-}
 
+}

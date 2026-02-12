@@ -13,6 +13,40 @@ class RMApi {
     };
   }
 
+  async getUserInfo() {
+    let loginUser = await window.ZOHO.CREATOR.UTIL.getInitParams();
+    console.log("loginUser", loginUser);
+
+    const payload = {
+      apitype: "getLoginUserData",
+      subtype: "",
+      email: loginUser?.loginUser
+    };
+
+    const apiConfig = this.createApiConfig(
+      "Receivables_Manger_Centralized_End_Point",
+      payload,
+      "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
+    );
+
+    Object.freeze(apiConfig);
+
+    try {
+      const response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig);
+      let result = response.result;
+      if (typeof result === "object") {
+        return result;
+      }
+      if (typeof result === "string") {
+        const sanitized = result.replace(/[\u0000-\u001F]/g, "");
+        return JSON.parse(sanitized);
+      }
+      return result;
+    } catch (error) {
+      console.error("getLoginUserInfo API Error:", error);
+      return null;
+    }
+  }
 
   async getTaxCompanies({
     pageno = 1,

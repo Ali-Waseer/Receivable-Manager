@@ -43,6 +43,9 @@ class rmDao {
           CP_Referral_Owner: response?.Commercial_Partners_Referral_Owner?.name || "No Data",
           CP: response?.Commercial_Partner || "No Data",
           Referral_Source: response?.Referral_Source || "No Data",
+          Last_Follow_Up_Date: response?.Last_Follow_Up_On?.split("T")[0] || "N/A", // Field for "Last Follow Up Date"
+          Last_Followup: response?.Last_Follow_Up || "N/A", // Field for "Last Follow Up"
+      
         };
         gridData.push(gridRow);
       } catch (error) {
