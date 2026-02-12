@@ -15,35 +15,28 @@ var columnDefsForFollowupsGrouped = [
       width: 200,
       filter: false, // The filter is unnecessary for a non-data column
 
-      // This is the key change. We check if params.data exists before trying to access it.
       cellRenderer: function (params) {
-        // Only render buttons if this is a leaf node (a normal data row).
-        // Grouping rows will not have a 'data' property.
-        if (params.data) {
-            console.log(params);
-            const sharedata = {
-              id: params.data.id,
-              Followup_Status: params.data.Followup_Status,
-              Company_Id: params.data.Company_ID,
-              Company_Name: params.data.Company_Name,
-              Followup_Type: params.data.Followup_Type,
-              Followup: params.data.Follow_Up,
-              Due_date: params.data.Due_Date,
-              Comment: params.data.Comments,
-              owner: params.data.owner,
-              TopView: "Follow-Up"
-            };
-            
-            console.log(params.data.owner_email);
-            // This check now functions as intended, returning null for non-owners.
-            if (params.data.owner_email !== window.username) {
-                return null; // Return nothing if the user is not the owner
-            }
-            return `<div>${generateActionButtonsFollowUp({ ...sharedata })}</div>`;
-        }
-        // If params.data does not exist, this is a group row.
-        // Return an empty string or null to avoid rendering anything.
-        return '';
+        // Group rows have no data - skip
+        if (!params.data) return '';
+
+        // Check ownership
+        if (params.data.owner_email !== window.username) return '';
+
+        // Check status
+        const status = params.data.Followup_Status || '';
+        if (status !== "Created" && !status.toLowerCase().includes("from")) return '';
+
+        // Returns a DOM element with click listeners attached directly
+        return generateActionButtonsFollowUp({
+          id: params.data.id,
+          Followup_Status: params.data.Followup_Status,
+          Company_Id: params.data.Company_ID,
+          Company_Name: params.data.Company_Name,
+          Followup_Type: params.data.Followup_Type,
+          Followup: params.data.Follow_Up,
+          Due_date: params.data.Due_Date,
+          Comment: params.data.Comments,
+        });
       }
   },
   {

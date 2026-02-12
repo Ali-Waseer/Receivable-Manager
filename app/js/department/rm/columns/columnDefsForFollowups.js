@@ -12,26 +12,26 @@ var columnDefsForFollowups = [
       width: 200,
       filter:"",
       cellRenderer: function (params) {
-        console.log(params)
-        const sharedata = {
-          
+        if (!params.data) return '';
+
+        // Check ownership
+        if (params.data.owner_email !== window.username) return '';
+
+        // Check status
+        const status = params.data.Followup_Status || '';
+        if (status !== "Created" && !status.toLowerCase().includes("from")) return '';
+
+        // Returns a DOM element with click listeners attached directly
+        return generateActionButtonsFollowUp({
           id: params.data.id,
           Followup_Status: params.data.Followup_Status,
-          Company_Id : params.data.Company_ID,
-Company_Name:params.data.Company_Name,
- Followup_Type: params.data.Followup_Type,
- Followup: params.data.Follow_Up,
- Due_date: params.data.Due_Date,
- Comment: params.data.Comments,
- owner:params.data.owner,
-          //maintab: "Follow-Up"
-          TopView: "Follow-Up"
-        };
-        console.log(params.data.owner_email)
-        if(params.data.owner_email != window.username){
-          return;
-        }
-        return `<div>${generateActionButtonsFollowUp({ ...sharedata })}</div>`;
+          Company_Id: params.data.Company_ID,
+          Company_Name: params.data.Company_Name,
+          Followup_Type: params.data.Followup_Type,
+          Followup: params.data.Follow_Up,
+          Due_date: params.data.Due_Date,
+          Comment: params.data.Comments,
+        });
       },
     },
     {

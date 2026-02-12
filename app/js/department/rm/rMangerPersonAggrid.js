@@ -188,11 +188,11 @@ class RMAggrid {
       //this.rowdata = this.mcmDao.converttoGrdiData(data.data);
 
 
-      window.gridApi?.setGridOption("rowData", this.rowdata); 
+      window.gridApi?.setGridOption("rowData", this.rowdata);
       window.gridApi?.setGridOption("columnDefs", this.columnDefs);
       window.gridApi.setGridOption("rowHeight",60);
      window.gridApi.setGridOption("groupDisplayType", "multipleColumns");
-      
+
 
   // autoGroupColumnDef: {
   //   minWidth: 200,
@@ -202,7 +202,7 @@ class RMAggrid {
   //  window.gridApi?.setGridOption("autoGroupColumnDef",{ minWidth: 200,})
    // window.gridApi?.setGridOption("rowGroupPanelShow","always")
     // window.gridApi?.setGridOption("groupDefaultExpanded",1)
-    
+
 
     //window.gridApi.hideFilter()
       window.gridApi?.hideOverlay();
@@ -238,11 +238,11 @@ if (filterRow) {
       //this.rowdata = this.mcmDao.converttoGrdiData(data.data);
 
 
-      window.gridApi?.setGridOption("rowData", this.rowdata); 
+      window.gridApi?.setGridOption("rowData", this.rowdata);
       window.gridApi?.setGridOption("columnDefs", this.columnDefs);
       window.gridApi.setGridOption("rowHeight",60);
      window.gridApi.setGridOption("groupDisplayType", "multipleColumns");
-      
+
 
   // autoGroupColumnDef: {
   //   minWidth: 200,
@@ -252,7 +252,7 @@ if (filterRow) {
   //  window.gridApi?.setGridOption("autoGroupColumnDef",{ minWidth: 200,})
    // window.gridApi?.setGridOption("rowGroupPanelShow","always")
     // window.gridApi?.setGridOption("groupDefaultExpanded",1)
-    
+
 
     //window.gridApi.hideFilter()
       window.gridApi?.hideOverlay();
@@ -272,7 +272,7 @@ if (filterRow) {
     }
 
     }
-    
+
 
   else if (TopView == "Follow-Up"){
     this.columnDefs = columnDefsForFollowups;
@@ -289,11 +289,11 @@ window.totalrow = data.count;
       //this.rowdata = this.mcmDao.converttoGrdiData(data.data);
 
 
-      window.gridApi?.setGridOption("rowData", this.rowdata); 
+      window.gridApi?.setGridOption("rowData", this.rowdata);
       window.gridApi?.setGridOption("columnDefs", this.columnDefs);
       window.gridApi.setGridOption("rowHeight",60);
       window.gridApi.setGridOption("groupDisplayType", "multipleColumns");
-      
+
 
   // autoGroupColumnDef: {
   //   minWidth: 200,
@@ -303,7 +303,7 @@ window.totalrow = data.count;
   //  window.gridApi?.setGridOption("autoGroupColumnDef",{ minWidth: 200,})
    // window.gridApi?.setGridOption("rowGroupPanelShow","always")
     // window.gridApi?.setGridOption("groupDefaultExpanded",1)
-    
+
 
     //window.gridApi.hideFilter()
       window.gridApi?.hideOverlay();

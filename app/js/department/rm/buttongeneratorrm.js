@@ -54,6 +54,10 @@ function generateActionButtonsrm({
   
 }
 
+/**
+ * Generates followup action buttons as a DOM element with click listeners attached directly.
+ * Returns a DOM element (not a string) so AG Grid preserves event listeners.
+ */
 function generateActionButtonsFollowUp({
   id,
   Followup_Status,
@@ -65,94 +69,176 @@ function generateActionButtonsFollowUp({
   Comment,
 }) {
   if (Followup_Status !== "Created" && !Followup_Status.toLowerCase().includes("from")) {
-    return "";
+    return null;
   }
 
-  const EditText = '<span>Edit</span>';
-  const RescheduleText = '<span>Reschedule</span>';
-
-  const text_map = new Map([
-    ["Edit", EditText],
-    ["Reschedule", RescheduleText],
-  ]);
-
-  // Helper to safely escape strings for inline JS
-  const escapeJS = (str) => {
-    if (str === null || str === undefined) return '';
-    return str.toString()
-      .replace(/\\/g, '\\\\')
-      .replace(/'/g, "\\'")
-      .replace(/"/g, "\\&quot;")
-      .replace(/\n/g, '\\n')
-      .replace(/\r/g, '\\r');
-  };
-
-  // Escape all parameters
-  const escaped = {
-    id: escapeJS(id),
-    Followup_Status: escapeJS(Followup_Status),
-    Company_Id: escapeJS(Company_Id),
-    Company_Name: escapeJS(Company_Name),
-    Followup_Type: escapeJS(Followup_Type),
-    Followup: escapeJS(Followup),
-    Due_date: escapeJS(Due_date),
-    Comment: escapeJS(Comment),
-  };
-
-  let action_btn = '<div style="display: flex; flex-direction: column; margin: 10px 10px 0 10px;">';
-  action_btn += '<div class="button-container action_btn_container" style="min-width:fit-content; width:100%;">';
-
-  for (const [key, value] of text_map.entries()) {
-    const title = key === "Edit" ? "Edit" : "Reschedule";
-
-    action_btn += `<a class="btn btn-primary footer-button"
-      style="text-align:center; text-decoration:none; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; min-width:fit-content;"
-      title="${title}"
-      href="javascript:void(0);"
-      onclick="handleRmFollowupButtonClick('${key}',
-        '${escaped.id}',
-        '${escaped.Followup_Status}',
-        '${escaped.Company_Id}',
-        '${escaped.Company_Name}',
-        '${escaped.Followup_Type}',
-        '${escaped.Followup}',
-        '${escaped.Due_date}',
-        '${escaped.Comment}')">${value}</a>`;
+  if (!id) {
+    console.warn('Cannot generate action buttons: missing id');
+    return null;
   }
 
-  action_btn += "</div></div>";
-  return action_btn;
+  // Store the data in a closure - no global map or string escaping needed
+  const buttonData = {
+    id: id,
+    status: Followup_Status || '',
+    companyId: Company_Id || '',
+    companyName: Company_Name || '',
+    type: Followup_Type || '',
+    followup: Followup || '',
+    dueDate: Due_date || '',
+    comment: Comment || ''
+  };
+
+  // Create container as a real DOM element
+  const wrapper = document.createElement('div');
+  wrapper.style.cssText = 'display: flex; flex-direction: column; margin: 10px 10px 0 10px;';
+
+  const container = document.createElement('div');
+  container.className = 'button-container action_btn_container';
+  container.style.cssText = 'min-width:fit-content; width:100%;';
+
+  const actions = ['Edit', 'Reschedule'];
+
+  actions.forEach(action => {
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-primary footer-button';
+    btn.type = 'button';
+    btn.title = action;
+    btn.textContent = action;
+    btn.style.cssText = 'text-align:center; margin: 2px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; min-width:fit-content;';
+
+    // Direct event listener - works reliably with AG Grid
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      handleRmFollowupButtonClick(action, buttonData);
+    });
+
+    container.appendChild(btn);
+  });
+
+  wrapper.appendChild(container);
+  return wrapper;
 }
 
-  function handleRmFollowupButtonClick(action, id, Followup_Status, Company_Id, Company_Name, Followup_Type, Followup, Due_date, Comment) {
-    console.log(action, id, Followup_Status, Company_Id, Company_Name, Followup_Type, Followup, Due_date, Comment)
-const All_Followup_Types =[{"ID":"4267538000029659135","Name":"Upselling Call"},{"ID":"4267538000029659131","Name":"Upselling"},{"ID":"4267538000029659127","Name":"TL Call Not Connected"},{"ID":"4267538000029659123","Name":"TL Call Connected"},{"ID":"4267538000029659119","Name":"Text/whatsapp"},{"ID":"4267538000029659115","Name":"Referral Self Connected Call"},{"ID":"4267538000029659111","Name":"Referral Manager Connected Call"},{"ID":"4267538000029659107","Name":"Referral Joint Call with reporting manager"},{"ID":"4267538000029659103","Name":"Referral Joint Call with Director"},{"ID":"4267538000029659099","Name":"Referral Follow-up Email/SMS/Whatsapp"},{"ID":"4267538000029659095","Name":"Payment Details"},{"ID":"4267538000029659091","Name":"Payment Call"},{"ID":"4267538000029659087","Name":"New Meeting Attended"},{"ID":"4267538000029659083","Name":"Meeting Referral Appointment"},{"ID":"4267538000029659079","Name":"Meeting New Business Appointment"},{"ID":"4267538000029659075","Name":"Meeting Manager"},{"ID":"4267538000029659071","Name":"Meeting General Appointment"},{"ID":"4267538000029659067","Name":"Joint Meeting - With Reporting Manager"},{"ID":"4267538000029659063","Name":"Joint Meeting - With Management not connected"},{"ID":"4267538000029659059","Name":"Joint Meeting - With Management"},{"ID":"4267538000029659055","Name":"Joint Meeting - With HOD"},{"ID":"4267538000029659051","Name":"Joint Call not connected"},{"ID":"4267538000029659047","Name":"Joint Call - With Reporting Manager"},{"ID":"4267538000029659043","Name":"Joint Call - With HOD"},{"ID":"4267538000029659039","Name":"Followup Meeting Attended"},{"ID":"4267538000029659035","Name":"Email"},{"ID":"4267538000029659031","Name":"Company Updates"},{"ID":"4267538000029659027","Name":"Call Self Not Connected"},{"ID":"4267538000029659023","Name":"Call Self"},{"ID":"4267538000029659019","Name":"Call Manager Not Connected"},{"ID":"4267538000029659015","Name":"Call Manager"},{"ID":"4267538000029659011","Name":"Call Director"}]
-//replace Followup_Type with id: name1, name2 => [id1, id2]
-    Followup_Type_IDs =  Followup_Type.split(', ').map((item) => {
-      let id = All_Followup_Types.find((i) => i.Name == item).ID;
-      return id;
-    }).join(',')
-    console.log(Followup_Type_IDs)
+// Helper function to map followup type names to IDs
+function mapFollowupTypesToIds(typeString) {
+  if (!typeString) return '';
 
+  const ALL_FOLLOWUP_TYPES = [
+    {"ID":"4267538000029659135","Name":"Upselling Call"},
+    {"ID":"4267538000029659131","Name":"Upselling"},
+    {"ID":"4267538000029659127","Name":"TL Call Not Connected"},
+    {"ID":"4267538000029659123","Name":"TL Call Connected"},
+    {"ID":"4267538000029659119","Name":"Text/whatsapp"},
+    {"ID":"4267538000029659115","Name":"Referral Self Connected Call"},
+    {"ID":"4267538000029659111","Name":"Referral Manager Connected Call"},
+    {"ID":"4267538000029659107","Name":"Referral Joint Call with reporting manager"},
+    {"ID":"4267538000029659103","Name":"Referral Joint Call with Director"},
+    {"ID":"4267538000029659099","Name":"Referral Follow-up Email/SMS/Whatsapp"},
+    {"ID":"4267538000029659095","Name":"Payment Details"},
+    {"ID":"4267538000029659091","Name":"Payment Call"},
+    {"ID":"4267538000029659087","Name":"New Meeting Attended"},
+    {"ID":"4267538000029659083","Name":"Meeting Referral Appointment"},
+    {"ID":"4267538000029659079","Name":"Meeting New Business Appointment"},
+    {"ID":"4267538000029659075","Name":"Meeting Manager"},
+    {"ID":"4267538000029659071","Name":"Meeting General Appointment"},
+    {"ID":"4267538000029659067","Name":"Joint Meeting - With Reporting Manager"},
+    {"ID":"4267538000029659063","Name":"Joint Meeting - With Management not connected"},
+    {"ID":"4267538000029659059","Name":"Joint Meeting - With Management"},
+    {"ID":"4267538000029659055","Name":"Joint Meeting - With HOD"},
+    {"ID":"4267538000029659051","Name":"Joint Call not connected"},
+    {"ID":"4267538000029659047","Name":"Joint Call - With Reporting Manager"},
+    {"ID":"4267538000029659043","Name":"Joint Call - With HOD"},
+    {"ID":"4267538000029659039","Name":"Followup Meeting Attended"},
+    {"ID":"4267538000029659035","Name":"Email"},
+    {"ID":"4267538000029659031","Name":"Company Updates"},
+    {"ID":"4267538000029659027","Name":"Call Self Not Connected"},
+    {"ID":"4267538000029659023","Name":"Call Self"},
+    {"ID":"4267538000029659019","Name":"Call Manager Not Connected"},
+    {"ID":"4267538000029659015","Name":"Call Manager"},
+    {"ID":"4267538000029659011","Name":"Call Director"}
+  ];
 
-// construct url 
-   custom_url =`https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Form:rm_followup?zc_LoadIn=dialog&zc_Header=false&For_field=${action}&Followup_Status=${Followup_Status}&CRM_Record_ID=${id}&Company_Id=${Company_Id}&Company_Name=${Company_Name}&Followup_Type=${Followup_Type_IDs}&Follow_up=${Followup}&Due_Date=${Due_date}&Comments=${Comment}`;
-   console.log(custom_url)
+  try {
+    const types = typeString.split(', ');
+    const ids = types
+      .map(typeName => {
+        const found = ALL_FOLLOWUP_TYPES.find(t => t.Name === typeName);
+        if (!found) {
+          console.warn('Followup type not found:', typeName);
+          return null;
+        }
+        return found.ID;
+      })
+      .filter(id => id !== null);
 
+    if (ids.length === 0) {
+      console.warn('No valid followup type IDs found for:', typeString);
+      return '';
+    }
 
-  //   console.log( id,
-  // companyId,
-  // companyName,
-  // parentCompany,)
-  const a = document.createElement("a");
-  a.href = custom_url;
-  a.target = "_top";
-  a.style.display = "none";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-
+    return ids.join(',');
+  } catch (error) {
+    console.error('Error mapping followup types:', error);
+    return '';
   }
+}
+
+// Improved handler function with proper error handling
+function handleRmFollowupButtonClick(action, data) {
+  try {
+    console.log('Followup Action:', action, 'Data:', data);
+
+    // Validate required data
+    const required = ['id', 'companyId', 'companyName'];
+    const missing = required.filter(field => !data[field]);
+
+    if (missing.length > 0) {
+      console.error('Missing required fields:', missing);
+      alert('Cannot process action: Missing required data');
+      return;
+    }
+
+    // Map followup types with error handling
+    const followupTypeIds = mapFollowupTypesToIds(data.type);
+    if (!followupTypeIds && data.type) {
+      console.warn('Could not map followup types, proceeding with empty types');
+    }
+
+    // Build URL with proper encoding using URLSearchParams
+    const params = new URLSearchParams({
+      zc_LoadIn: 'dialog',
+      zc_Header: 'false',
+      For_field: action,
+      Followup_Status: data.status || '',
+      CRM_Record_ID: data.id,
+      Company_Id: data.companyId,
+      Company_Name: data.companyName,
+      Followup_Type: followupTypeIds,
+      Follow_up: data.followup || '',
+      Due_Date: data.dueDate || '',
+      Comments: data.comment || ''
+    });
+
+    const url = `https://creatorapp.zoho.com/flyingcolourbusinesssetups/fc-order-management/#Form:rm_followup?${params.toString()}`;
+
+    console.log('Opening followup form URL:', url);
+
+    // Navigate to the URL
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_top';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+  } catch (error) {
+    console.error('Error handling followup button click:', error);
+    alert('Failed to open followup form. Please try again or contact support.');
+  }
+}
 
   
 
