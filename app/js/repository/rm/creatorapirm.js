@@ -734,27 +734,59 @@ class RMApi {
   }
 
   async getaggridfilterlist(pageno, perpagecount, searchText) {
+    // --- CACHING SETUP ---
+    const CACHE_KEY = 'aggridFilterListCache';
+    const EXPIRY_DURATION_MS = 172800000; // 2 days in milliseconds
+    const now = Date.now();
+
+    if (typeof localforage !== 'undefined') {
+        try {
+            const cachedItem = await localforage.getItem(CACHE_KEY);
+            if (cachedItem) {
+                const { data, expiry } = cachedItem;
+                if (now < expiry) {
+                    console.log("Returning cached filter list from IndexedDB.");
+                    return data;
+                } else {
+                    console.warn("Filter list cache expired. Fetching new data.");
+                    await localforage.removeItem(CACHE_KEY);
+                }
+            }
+        } catch (e) {
+            console.error("Error accessing LocalForage cache. Bypassing.", e);
+        }
+    }
+    // --- END CACHING CHECK ---
+
     const payload = {
       apitype: "aggridfn",
       subtype: "getfilterlist",
       pageNo: pageno,
       perpagecount: perpagecount,
-      searchtext: searchText, // Fixed typo: serachtext -> searchtext
+      searchtext: searchText,
       username: window.username,
       usertype: "Receivables Manager"
     };
     const apiConfig = this.createApiConfig(
-      "Receivables_Manger_Centralized_End_Point", 
+      "Receivables_Manger_Centralized_End_Point",
       payload,
       "public_key=DgjMuAXBYneR8JtzUb6t2pWB0"
     );
     Object.freeze(apiConfig);
     try {
-      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig); // Fixed typo: responxe -> response
+      let response = await ZOHO.CREATOR.DATA.invokeCustomApi(apiConfig);
       const parsedResponse = JSON.parse(response.result);
-      return {
+      const result = {
         data: parsedResponse.data
       };
+
+      // Update Cache
+      if (typeof localforage !== 'undefined') {
+          await localforage.setItem(CACHE_KEY, { data: result, expiry: now + EXPIRY_DURATION_MS });
+          console.log("Filter list cache updated in IndexedDB.");
+      }
+
+      return result;
     } catch (error) {
       console.error(error);
       return [];
@@ -786,6 +818,10 @@ class RMApi {
       let data = {
         data: responseData
       };
+      // Invalidate filter cache on create
+      if (typeof localforage !== 'undefined') {
+          await localforage.removeItem('aggridFilterListCache');
+      }
       return data;
     } catch (error) {
       console.error(error);
@@ -812,6 +848,10 @@ class RMApi {
       let data = {
         data: responseData
       };
+      // Invalidate filter cache on delete
+      if (typeof localforage !== 'undefined') {
+          await localforage.removeItem('aggridFilterListCache');
+      }
       return data;
     } catch (error) {
       console.error(error);

@@ -5,7 +5,7 @@ class OtherFollowupGrid {
 
     // this.customFilterAggridCount = new customFilterAggridCount();
 
-    this.mcmDao = new mcmDao();
+    this.mcmDao = new rmDao();
   }
   async intializeAggrid(companyid, cmpname) {
     this.initializeCompanyTitleclose();
