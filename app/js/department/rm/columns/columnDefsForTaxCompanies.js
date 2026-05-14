@@ -5,11 +5,13 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: "agNumberColumnFilter",
       width: 100,
+      minWidth: 90,
     },
     {
       headerName: "Actions",
       field: "actions",
-      width: 350,
+      width: 210,
+      minWidth: 160,
       cellRenderer: function (params) {
         const sharedata = {
           inquiryno: params.data.Company_ID,
@@ -29,6 +31,7 @@ var columnDefsForTaxCompanies = [
       hide: true,
       suppressToolPanel: true,
       width: 100,
+      minWidth: 100,
     },
   
     {
@@ -37,6 +40,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: "agTextColumnFilter", 
       width: 150,
+      minWidth: 150,
     },
     
     {
@@ -45,6 +49,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: "agSetColumnFilter",
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "Company Name",
@@ -52,6 +57,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 200,
+      minWidth: 200,
     },
     {
       headerName: "Company Category",
@@ -59,6 +65,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 180,
+      minWidth: 150,
     },
     {
       headerName: "Company Type",
@@ -66,6 +73,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Recurring",
@@ -73,6 +81,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 130,
+      minWidth: 150,
     },
     {
       headerName: "State",
@@ -80,6 +89,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Formation Type",
@@ -87,6 +97,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Legal Type",
@@ -94,6 +105,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Consultant",
@@ -101,6 +113,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Client Manager",
@@ -108,6 +121,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "Client Manager Tax",
@@ -115,6 +129,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "RM Name",
@@ -122,6 +137,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "CP Referral",
@@ -129,6 +145,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "Referral Source",
@@ -136,6 +153,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "CP Referral Owner",
@@ -143,6 +161,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Inquiry ID",
@@ -150,6 +169,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
         headerName: "Projection",
@@ -157,6 +177,7 @@ var columnDefsForTaxCompanies = [
         sortable: true,
         filter: true,
         width: 150,
+        minWidth: 150,
     },
     {
       headerName: "License Issue Date",
@@ -164,6 +185,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "License Expiry Date", 
@@ -171,6 +193,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "Company Status",
@@ -178,6 +201,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Contacted By",
@@ -185,6 +209,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Company Age",
@@ -192,6 +217,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 130,
+      minWidth: 130,
     },
     {
       headerName: "Sponsor Name",
@@ -199,6 +225,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Created Date",
@@ -206,6 +233,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Joining Date",
@@ -213,6 +241,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Last Modified",
@@ -220,6 +249,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Referral Source",
@@ -227,6 +257,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Lead Source",
@@ -234,6 +265,7 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Service Type",
@@ -241,5 +273,6 @@ var columnDefsForTaxCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     }
 ];

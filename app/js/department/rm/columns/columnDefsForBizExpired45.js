@@ -5,11 +5,13 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: "agNumberColumnFilter",
           width: 100,
+          minWidth: 100,
         },
         {
           headerName: "Actions",
           field: "actions",
-          width: 350,
+          width: 210,
+          minWidth: 160,
           cellRenderer: function (params) {
             const sharedata = {
               inquiryno: params.data.Company_ID,
@@ -28,7 +30,8 @@ var columnDefsForBizExpired45 =[
           field: "id",
           hide: true,
           suppressToolPanel: true,
-          width: 100,
+          width: 200,
+          minWidth: 200,
         },
         {
           headerName: "Inquiry ID",
@@ -36,6 +39,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: "agTextColumnFilter",
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Company ID",
@@ -43,6 +47,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: "agTextColumnFilter", 
           width: 150,
+          minWidth: 150,
         },
         
         {
@@ -51,6 +56,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: "agSetColumnFilter",
           width: 170,
+          minWidth: 170,
         },
         {
           headerName: "Company Name",
@@ -58,6 +64,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: "agTextColumnFilter",
           width: 200,
+          minWidth: 200,
         },
         {
           headerName: "Company Category",
@@ -65,6 +72,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 180,
+          minWidth: 180,
         },
         {
           headerName: "Company Type",
@@ -72,13 +80,15 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Recurring",
           field: "Reccuring",
           sortable: true,
           filter: true,
-          width: 130,
+          width: 150,
+          minWidth: 150,
         },
         {
           headerName: "State",
@@ -86,6 +96,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Formation Type",
@@ -93,6 +104,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Legal Type",
@@ -100,6 +112,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Consultant",
@@ -107,6 +120,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 170,
+          minWidth: 170,
         },
         {
           headerName: "Client Manager",
@@ -114,6 +128,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 170,
+          minWidth: 170,
         },
         {
           headerName: "Client Manager Tax",
@@ -121,6 +136,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 170,
+          minWidth: 170,
         },
         {
           headerName: "RM Name",
@@ -128,6 +144,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 170,
+          minWidth: 170,
         },
         {
           headerName: "Referral Source",
@@ -135,6 +152,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 170,
+          minWidth: 170,
         },
         {
             headerName: "Projection",
@@ -142,6 +160,7 @@ var columnDefsForBizExpired45 =[
             sortable: true,
             filter: true,
             width: 150,
+            minWidth: 150,
         },
         {
           headerName: "License Issue Date",
@@ -149,6 +168,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: "agDateColumnFilter",
           width: 170,
+          minWidth: 170,
         },
         {
           headerName: "License Expiry Date", 
@@ -156,6 +176,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: "agDateColumnFilter",
           width: 170,
+          minWidth: 170,
         },
         {
           headerName: "Company Status",
@@ -163,6 +184,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Contacted By",
@@ -170,13 +192,15 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Company Age",
           field: "Company_Age",
           sortable: true,
           filter: true,
-          width: 130,
+          width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Sponsor Name",
@@ -184,6 +208,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Created Date",
@@ -191,6 +216,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: "agDateColumnFilter",
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Joining Date",
@@ -198,6 +224,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: "agDateColumnFilter",
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Last Modified",
@@ -205,13 +232,15 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: "agDateColumnFilter",
           width: 170,
-        },
+          minWidth: 170,
+        },        
         {
           headerName: "Referral Source",
           field: "Referral_Source_Name",
           sortable: true,
           filter: true,
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Lead Source",
@@ -219,6 +248,7 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 150,
+          minWidth: 150,
         },
         {
           headerName: "Service Type",
@@ -226,5 +256,6 @@ var columnDefsForBizExpired45 =[
           sortable: true,
           filter: true,
           width: 150,
+          minWidth: 150,
         }
     ];

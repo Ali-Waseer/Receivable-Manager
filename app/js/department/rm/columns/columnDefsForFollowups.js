@@ -5,11 +5,13 @@ var columnDefsForFollowups = [
       sortable: true,
     //  filter: "agNumberColumnFilter",
       width: 100,
+      minWidth: 100,
     },
      {
       headerName: "Actions",
       field: "actions",
       width: 200,
+      minWidth: 200,
       filter:"",
       cellRenderer: function (params) {
         if (!params.data) return '';
@@ -40,6 +42,7 @@ var columnDefsForFollowups = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Company Name",
@@ -47,6 +50,7 @@ var columnDefsForFollowups = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Followup Date",
@@ -54,6 +58,7 @@ var columnDefsForFollowups = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Due Date",
@@ -62,6 +67,7 @@ var columnDefsForFollowups = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Followup Type",
@@ -69,6 +75,7 @@ var columnDefsForFollowups = [
       sortable: true,
       filter: "agSetColumnFilter",
       width: 180,
+      minWidth: 180,
     },
     {
       headerName: "Follow up",
@@ -76,6 +83,7 @@ var columnDefsForFollowups = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 300,
+      minWidth: 300,
     },
     {
       headerName: "Followup Status",
@@ -83,6 +91,7 @@ var columnDefsForFollowups = [
       sortable: true,
       filter: "agSetColumnFilter",
       width: 180,
+      minWidth: 180,
     },
 
     {
@@ -91,6 +100,7 @@ var columnDefsForFollowups = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 250,
+      minWidth: 250,
     },
     {
       headerName:"Employee Name",
@@ -98,6 +108,7 @@ var columnDefsForFollowups = [
         sortable: true,
       filter: "agTextColumnFilter",
       width: 250,
+      minWidth: 250,
     },
 
     {
@@ -106,6 +117,7 @@ var columnDefsForFollowups = [
       sortable: true,
       filter: "agSetColumnFilter",
       width: 200,
+      minWidth: 200,
     },
 
 

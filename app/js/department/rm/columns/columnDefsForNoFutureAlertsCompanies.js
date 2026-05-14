@@ -5,6 +5,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: "agNumberColumnFilter",
       width: 100,
+      minWidth: 100,
     },
 
     {
@@ -12,7 +13,8 @@ var columnDefsForNoFutureAlertsCompanies = [
       field: "id",
       hide: true,
       suppressToolPanel: true,
-      width: 100,
+      width: 200,
+      minWidth: 200,
     },
 
     {
@@ -21,6 +23,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Company Name",
@@ -28,20 +31,54 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 200,
+      minWidth: 200,
     },
-     {
-      headerName: "Lats Followup Due Date",
-      field: "Last_Follow_Up_Date",
-      sortable: true,
-      filter: "agSetColumnFilter",
-      width: 170,
-    },
+    {
+  headerName: "Last Followup Date",
+  field: "Last_Follow_Up_Date",
+ 
+  // ✅ Converts timestamp to Date object — enables AG Grid date filter
+  valueGetter: (params) => {
+    const val = params.data?.Last_Follow_Up_Date;
+    if (!val || val === "Invalid Number") return null;
+    const ts = parseInt(val);
+    return isNaN(ts) ? null : new Date(ts);
+  },
+ 
+  // ✅ Shows readable date in the cell
+  valueFormatter: (params) => {
+    if (!params.value) return "";
+    return params.value instanceof Date
+      ? params.value.toLocaleDateString("en-GB") // e.g. 23/08/2025
+      : "";
+  },
+ 
+  filter: "agDateColumnFilter",
+ 
+  filterParams: {
+    // ✅ Tell AG Grid how to read the cell value for filtering
+    comparator: (filterDate, cellValue) => {
+      if (!cellValue) return -1;
+      const cellDate = cellValue instanceof Date ? cellValue : new Date(parseInt(cellValue));
+      if (isNaN(cellDate.getTime())) return -1;
+ 
+      const f = filterDate.getTime();
+      const c = new Date(cellDate.toDateString()).getTime(); // strip time
+ 
+      if (c < f) return -1;
+      if (c > f) return 1;
+      return 0;
+    }
+  }
+},
+     
      {
       headerName: "Last Followup",
       field: "Last_Followup",
       sortable: true,
       filter: "agSetColumnFilter",
       width: 170,
+      minWidth: 170,
     },
      {
       headerName: "Parent Company",
@@ -49,6 +86,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: "agSetColumnFilter",
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "Company Category",
@@ -56,6 +94,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 180,
+      minWidth: 180,
     },
     {
       headerName: "Company Type",
@@ -63,13 +102,15 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Recurring",
       field: "Reccuring",
       sortable: true,
       filter: true,
-      width: 130,
+      width: 150,
+      minWidth: 150,
     },
     {
       headerName: "State",
@@ -77,6 +118,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Formation Type",
@@ -84,6 +126,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Legal Type",
@@ -91,6 +134,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Consultant",
@@ -98,6 +142,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "RM Name",
@@ -105,6 +150,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "Referral Source",
@@ -112,6 +158,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "Client Manager",
@@ -119,6 +166,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "Client Manager Tax",
@@ -126,6 +174,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 170,
     },
       {
       headerName: "Inquiry ID",
@@ -133,6 +182,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
         headerName: "Projection",
@@ -140,6 +190,7 @@ var columnDefsForNoFutureAlertsCompanies = [
         sortable: true,
         filter: true,
         width: 150,
+        minWidth: 150,
     },
     {
       headerName: "License Issue Date",
@@ -147,6 +198,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "License Expiry Date",
@@ -154,6 +206,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 170,
+      minWidth: 170,
     },
     {
       headerName: "Company Status",
@@ -161,6 +214,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Contacted By",
@@ -168,13 +222,15 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Company Age",
       field: "Company_Age",
       sortable: true,
       filter: true,
-      width: 130,
+      width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Sponsor Name",
@@ -182,6 +238,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Created Date",
@@ -189,6 +246,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Joining Date",
@@ -196,6 +254,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Last Modified",
@@ -203,6 +262,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Referral Source",
@@ -210,6 +270,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Lead Source",
@@ -217,6 +278,7 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Service Type",
@@ -224,5 +286,6 @@ var columnDefsForNoFutureAlertsCompanies = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     }
 ];

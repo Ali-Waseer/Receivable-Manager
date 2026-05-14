@@ -28,286 +28,282 @@
   <!-- <script src="
 https://cdn.jsdelivr.net/npm/ag-grid-enterprise@33.0.4/dist/ag-grid-enterprise.min.js
 "></script> -->
-<style>
-  body {
-  background-color: #f7f7f7;
-  color: #333;
-  /* padding-top: 20px !important; */
-}
+  <style>
+    /* manage dialoag box size  */
+    .zcpopup.compact .popupbox-wrapper .popupbox .popupboxOuter.zc-pb-livePopup-wrapper {
+      padding: 0;
+      box-sizing: border-box;
+      width: 100vh !important;
+    }
 
-.container {
-  background-color: #fff;
-  max-width: 100% !important;
-  height: 100% !important;
-  margin: 0px;
-}
+    .title-head {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: white;
+      text-align: center;
+      height: 45px;
+      background-color: #eb6e12;
+      padding: 5px;
+      margin: 0px;
+    }
 
-/* manage dialoag box size  */
-.zcpopup.compact
-  .popupbox-wrapper
-  .popupbox
-  .popupboxOuter.zc-pb-livePopup-wrapper {
-  padding: 0;
-  box-sizing: border-box;
-  width: 100vh !important;
-}
+    #savefilter:hover {
+      background-color: #eb6e12;
+      color: white;
+      font-weight: bold;
+    }
 
-.title-head {
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 10px;
-  color: white;
-  text-align: center;
-  height: 45px;
-  background-color: #eb6e12;
-  padding: 5px;
-  margin: 0px;
-}
+    #savefilter {
+      color: #eb6e12;
+      background-color: white;
+      margin-top: 10px;
+    }
 
-#savefilter:hover {
-  background-color: #eb6e12;
-  color: white;
-  font-weight: bold;
-}
+    /* #myGrid {
+      height: 71.5vh;
+      min-height: 67vh;
+      max-height: 100%;
+      width: 100%;
+      padding-bottom: 10px !important;
+    } */
 
-#savefilter {
-  color: #eb6e12;
-  background-color: white;
-  margin-top: 10px;
-}
+    .header_grid {
+      background-color: #eb6e12;
+      color: white;
+    }
 
-#myGrid {
-  height: 71.5vh;
-  min-height: 67vh;
-  max-height: 100%;
-  width: 100%;
-  padding-bottom: 10px !important;
-}
+    .spinhidden {
+      display: none !important;
+    }
 
-.header_grid {
-  background-color: #eb6e12;
-  color: white;
-}
+    .column-container .zc-pb-tile-container {
+      padding: 0px !important;
+    }
 
-.spinhidden {
-  display: none !important;
-}
-.column-container .zc-pb-tile-container {
-  padding: 0px !important;
-}
-.btn-primary {
-  background-color: #eb6e12;
-  border-color: #eb6e12;
-  color: white;
-}
-.btn-primary {
-  background-color: #eb6e12;
-  border-color: #eb6e12;
-  color: white;
-}
-.btn-primary:active {
-  background-color: #eb6e12;
-  border-color: #eb6e12;
-  color: white;
-  .btn-primary:focus {
-    background-color: #eb6e12;
-    border-color: #eb6e12;
-    color: white;
-  }
-}
-.btn-primary:disabled {
-  background-color: #eb6e12;
-  border-color: #eb6e12;
-  color: rgb(253, 253, 253);
-  opacity: 0.65;
-}
-.btn-primary:hover {
-  background-color: #fefdfd;
-  border-color: #eb6e12;
-  color: rgb(0, 0, 0);
-}
+    .btn-primary {
+      background-color: #eb6e12;
+      border-color: #eb6e12;
+      color: white;
+    }
 
-.button-container {
-  line-height: 0px;
-}
-a.btn.btn-primary {
-  max-width: 35px;
-  width: 35px;
-}
+    .btn-primary {
+      background-color: #eb6e12;
+      border-color: #eb6e12;
+      color: white;
+    }
 
-html {
-  overflow-x: hidden;
-  overflow-y: hidden;
-}
+    .btn-primary:active {
+      background-color: #eb6e12;
+      border-color: #eb6e12;
+      color: white;
 
-.ag-status-bar {
-  background-color: #eb6e12;
-  border-color: #eb6e12;
-  color: white;
-  font-weight: normal;
-  position: absolute;
-  top: -100px;
-  left: 5px;
-  border-top: none !important;
-}
+      .btn-primary:focus {
+        background-color: #eb6e12;
+        border-color: #eb6e12;
+        color: white;
+      }
+    }
 
-.ag-paging-panel {
-  background-color: #eb6e12;
-  border-color: #eb6e12;
-  color: white;
-}
+    .btn-primary:disabled {
+      background-color: #eb6e12;
+      border-color: #eb6e12;
+      color: rgb(253, 253, 253);
+      opacity: 0.65;
+    }
 
-.btn_filter {
-  font-size: 12px;
-  border-radius: 16px;
-  font-weight: 600;
-  box-shadow: #333;
+    .btn-primary:hover {
+      background-color: #fefdfd;
+      border-color: #eb6e12;
+      color: rgb(0, 0, 0);
+    }
 
-  min-width: 55px;
-}
-div#btn_filter_group {
-  display: flex;
-  justify-content: flex-start;
-  flex-direction: row;
-  align-items: center;
-  align-content: flex-start;
-  gap:16px;
-}
+    .button-container {
+      line-height: 0px;
+    }
 
-.ag-icon.ag-icon-small-down {
-  color: black !important;
-}
+    a.btn.btn-primary {
+      max-width: 35px;
+      width: 35px;
+    }
 
-.ag-wrapper.ag-picker-field-wrapper.ag-picker-collapsed {
-  color: black;
-}
+    html {
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
 
-#paginationi_top_wrapper {
-  width: 25%;
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-  justify-content: flex-start;
-}
+    .ag-status-bar {
+      background-color: #eb6e12;
+      border-color: #eb6e12;
+      color: white;
+      font-weight: normal;
+      position: absolute;
+      top: -100px;
+      left: 5px;
+      border-top: none !important;
+    }
 
-.badge {
-  right: 7px;
-  position: absolute;
-  /* top: -25px;
+    .ag-paging-panel {
+      background-color: #eb6e12;
+      border-color: #eb6e12;
+      color: white;
+    }
+
+    .btn_filter {
+      font-size: 12px;
+      border-radius: 16px;
+      font-weight: 600;
+      box-shadow: #333;
+
+      min-width: 55px;
+    }
+
+    div#btn_filter_group {
+      display: flex;
+      justify-content: flex-start;
+      flex-direction: row;
+      align-items: center;
+      align-content: flex-start;
+      gap: 16px;
+    }
+
+    .ag-icon.ag-icon-small-down {
+      color: black !important;
+    }
+
+    .ag-wrapper.ag-picker-field-wrapper.ag-picker-collapsed {
+      color: black;
+    }
+
+    #paginationi_top_wrapper {
+      width: 25%;
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      justify-content: flex-start;
+    }
+
+    .badge {
+      right: 7px;
+      position: absolute;
+      /* top: -25px;
   right: -26px; */
-  /* padding: 3px 8px; */
-  font-size: 12px; /* Optional: Adjust the badge font size */
-  color: #ffffff;
-  background-color: #eb6e12;
-  border: 1px solid #ffffff;
-  transform: translate(50%, -50%);
-  border-radius: 36px;
-}
+      /* padding: 3px 8px; */
+      font-size: 12px;
+      /* Optional: Adjust the badge font size */
+      color: #ffffff;
+      background-color: #eb6e12;
+      border: 1px solid #ffffff;
+      transform: translate(50%, -50%);
+      border-radius: 36px;
+    }
 
-.badge-delete {
-  right: -6px;
-  bottom: -5px !important;
-  position: absolute;
-  /* padding: 3px 8px; */
-  font-size: 9px;
-  color: #ffffff;
-  max-width: 25px;
-  max-height: 25px;
-  background-color: #eb5012;
-  border: 1px solid #ffffff;
-  transform: translate(0%, 0%);
-  /* border-radius: 36px; */
-}
+    .badge-delete {
+      right: -6px;
+      bottom: -5px !important;
+      position: absolute;
+      /* padding: 3px 8px; */
+      font-size: 9px;
+      color: #ffffff;
+      max-width: 25px;
+      max-height: 25px;
+      background-color: #eb5012;
+      border: 1px solid #ffffff;
+      transform: translate(0%, 0%);
+      /* border-radius: 36px; */
+    }
 
-.filterdiv {
-  position: relative;
-  padding-right: 8px;
-  margin: 1px;
-}
+    .filterdiv {
+      position: relative;
+      padding-right: 8px;
+      margin: 1px;
+    }
 
-/* manage scrollbar if it exceed  */
-#btn_filter_group_main {
-  max-height: 200px;
-  overflow-y: auto;
-  padding: 10px;
-  border-radius: 5px;
-}
+    /* manage scrollbar if it exceed  */
+    #btn_filter_group_main {
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 5px;
+    }
 
-#btn_filter_group_main::-webkit-scrollbar {
-  width: 5px;
-  max-height: 6px;
-}
+    #btn_filter_group_main::-webkit-scrollbar {
+      width: 5px;
+      max-height: 6px;
+    }
 
-#btn_filter_group_main::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 5px;
-}
+    #btn_filter_group_main::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 5px;
+    }
 
-#btn_filter_group_main::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 5px;
-}
+    #btn_filter_group_main::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 5px;
+    }
 
-#btn_filter_group_main::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
+    #btn_filter_group_main::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
 
-.btn-light {
-  background-color: white;
-  color: #eb6e12;
-  border: 1px solid #eb6e12;
-}
-.btn-light:hover {
-  background-color: #eb6e12;
-  color: white;
-}
+    .btn-light {
+      background-color: white;
+      color: #eb6e12;
+      border: 1px solid #eb6e12;
+    }
 
-.container_viewcm {
-  margin: 0px !important;
-  padding-bottom: 8px;
-}
+    .btn-light:hover {
+      background-color: #eb6e12;
+      color: white;
+    }
 
-.btn-ligtht {
-  border: 1px solid #eb5012;
-  color: #eb5012;
-}
+    .container_viewcm {
+      margin: 0px !important;
+      padding-bottom: 8px;
+    }
 
-.form-check-input[type="checkbox"] {
-  border-radius: 0.25em;
-  border: 1px solid;
-}
-.btn_nof {
-  max-width: 35px !important;
-  min-width: 35px !important;
-  height: 35px;
-}
-.btn_nof_convert {
-  max-width: fit-content !important;
-  /* min-width: 35px !important; */
-  height: 35px;
-}
+    .btn-ligtht {
+      border: 1px solid #eb5012;
+      color: #eb5012;
+    }
 
-a.btn.btn-primary.m-1.btn_nof_convert {
-  width: fit-content !important;
-}
+    .form-check-input[type="checkbox"] {
+      border-radius: 0.25em;
+      border: 1px solid;
+    }
 
-.btn_nof_custom_div {
-  height: 45px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: nowrap;
-  width: 200px;
-}
+    .btn_nof {
+      max-width: 35px !important;
+      min-width: 35px !important;
+      height: 35px;
+    }
 
-</style>
+    .btn_nof_convert {
+      max-width: fit-content !important;
+      /* min-width: 35px !important; */
+      height: 35px;
+    }
+
+    a.btn.btn-primary.m-1.btn_nof_convert {
+      width: fit-content !important;
+    }
+
+    .btn_nof_custom_div {
+      height: 45px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: nowrap;
+      width: 200px;
+    }
+  </style>
 </head>
 
 <body>
   <div class="container pt-4 ">
     <div class="compliancedivform" id="compliancedivform">
 
-      <div id="shreport"></div>
+
       <div id="gridwrapper">
 
         <div class="row mb-3">
@@ -324,19 +320,22 @@ a.btn.btn-primary.m-1.btn_nof_convert {
                 <div id="btn_filter_group" class=""></div>
 
                 <div id="btn_filter_group_savedfilters" class=" "></div>
-
               </div>
             </div>
           </div>
+
           <div class="col-10 "></div>
           <div class="col-2 ">
             <!-- <label for="search" class="form-label">Search</label> -->
             <input type="text" class="form-control" id="search" placeholder="Search...">
           </div>
 
+          <!-- TOTALS SUMMARY SECTION - PASTE THIS EXACTLY HERE -->
+
+
         </div>
         <div class="tot-count"
-          style="display: flex; justify-content: space-between; align-items: baseline; margin: 0px 10px 10px; font-size: 14px;">
+          style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: baseline; margin: 0px 10px 10px; font-size: 14px;">
           <div id="paginationi_top_wrapper"><select id="page-size-top" class="form-select "
               style="padding:4px; border-radius: 12%;font-size: 14px;text-align: start;max-width: 55px; background: no-repeat;">
 
@@ -347,6 +346,106 @@ a.btn.btn-primary.m-1.btn_nof_convert {
             <p style="margin: 0px;" id="status_details"></p>
             <p style="margin: 0px; display: flex; align-items: center;"> &nbsp; Go to: &nbsp;</p>
             <input id="go-to-page" class="form-control" type="number" style="width: 75px; margin-right: -9px;">
+          </div>
+        </div>
+        <!-- TOTALS SUMMARY SECTION - PASTE THIS EXACTLY HERE -->
+        <div class="row mb-1" id="totalsSummaryRow">
+          <div class="col-12">
+            <div style="display:flex; gap:4px;">
+
+              <div style="flex:1; background:#1a6fc4; border-radius:6px; padding:6px 8px; min-width:0;">
+                <div
+                  style="color:#fff; font-size:11px; font-weight:700; margin-bottom:4px; padding-bottom:3px; border-bottom:1px solid rgba(255,255,255,0.25);">
+                  Overall <span style="font-size:10px; font-weight:400; opacity:0.8;">· <span id="total-count">0</span>
+                    records</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px 4px;">
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Projected</div>
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Paid</div>
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Pending</div>
+                  <div style="color:#fff; font-size:11px; font-weight:600;" id="total-projected">AED 0.00</div>
+                  <div style="color:#fff; font-size:11px; font-weight:600;" id="total-paid">AED 0.00</div>
+                  <div style="color:#ffe08a; font-size:11px; font-weight:600;" id="total-pending">AED 0.00</div>
+                </div>
+              </div>
+
+              <div style="flex:1; background:#b58a00; border-radius:6px; padding:6px 8px; min-width:0;">
+                <div
+                  style="color:#fff; font-size:11px; font-weight:700; margin-bottom:4px; padding-bottom:3px; border-bottom:1px solid rgba(255,255,255,0.25);">
+                  Last 2 Months <span style="font-size:10px; font-weight:400; opacity:0.8;">· <span
+                      id="last2-count">0</span> records</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px 4px;">
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Projected</div>
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Paid</div>
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Pending</div>
+                  <div style="color:#fff; font-size:11px; font-weight:600;" id="last2-projected">AED 0.00</div>
+                  <div style="color:#fff; font-size:11px; font-weight:600;" id="last2-paid">AED 0.00</div>
+                  <div style="color:#ffe08a; font-size:11px; font-weight:600;" id="last2-pending">AED 0.00</div>
+                </div>
+              </div>
+
+              <div style="flex:1; background:#1e7e34; border-radius:6px; padding:6px 8px; min-width:0;">
+                <div
+                  style="color:#fff; font-size:11px; font-weight:700; margin-bottom:4px; padding-bottom:3px; border-bottom:1px solid rgba(255,255,255,0.25);">
+                  Current Month <span style="font-size:10px; font-weight:400; opacity:0.8;">· <span
+                      id="current-count">0</span> records</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px 4px;">
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Projected</div>
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Paid</div>
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Pending</div>
+                  <div style="color:#fff; font-size:11px; font-weight:600;" id="current-projected">AED 0.00</div>
+                  <div style="color:#fff; font-size:11px; font-weight:600;" id="current-paid">AED 0.00</div>
+                  <div style="color:#ffe08a; font-size:11px; font-weight:600;" id="current-pending">AED 0.00</div>
+                </div>
+              </div>
+
+              <div style="flex:1; background:#117a8b; border-radius:6px; padding:6px 8px; min-width:0;">
+                <div
+                  style="color:#fff; font-size:11px; font-weight:700; margin-bottom:4px; padding-bottom:3px; border-bottom:1px solid rgba(255,255,255,0.25);">
+                  Coming Month <span style="font-size:10px; font-weight:400; opacity:0.8;">· <span
+                      id="next-count">0</span> records</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px 4px;">
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Projected</div>
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Paid</div>
+                  <div style="color:rgba(255,255,255,0.75); font-size:10px;">Pending</div>
+                  <div style="color:#fff; font-size:11px; font-weight:600;" id="next-projected">AED 0.00</div>
+                  <div style="color:#fff; font-size:11px; font-weight:600;" id="next-paid">AED 0.00</div>
+                  <div style="color:#ffe08a; font-size:11px; font-weight:600;" id="next-pending">AED 0.00</div>
+                </div>
+                
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div class="row" id="rmDropdownContainer">
+          <div class="col-12">
+
+            <div class="card-body py-2">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <strong>Filter With RM Name:</strong>
+                </div>
+                <div class="col-2">
+                  <select id="receivableManagerFilter" class="form-control form-control-sm">
+                    <option value="All">All Receivable Managers</option>
+                  </select>
+                </div>
+                <!-- <div class="col-auto" id="selectedManagerSummary" style="display: none;">
+            <span class="badge bg-info text-white p-2" style="font-size: 14px; white-space: nowrap;">
+              <i class="fas fa-user"></i> <span id="selectedManagerName"></span> | 
+              <i class="fas fa-chart-line"></i> Proj: <span id="managerProjected">AED 0.00</span> | 
+              <i class="fas fa-check-circle"></i> Paid: <span id="managerPaid">AED 0.00</span> | 
+              <i class="fas fa-clock"></i> Pending: <span id="managerPending">AED 0.00</span> |
+              <i class="fas fa-database"></i> <span id="managerCount">0</span>
+            </span>
+          </div> -->
+              </div>
+            </div>
+
           </div>
         </div>
         <div id="myGrid" class="ag-theme-alpine"></div>
@@ -501,24 +600,28 @@ a.btn.btn-primary.m-1.btn_nof_convert {
 
   <!-- Remove this line -->
   <!-- <script type="module" src="./js/util/loadingelement.js"></script> -->
-   <script src="../node_modules/parse-json/index.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
+  <script src="../node_modules/parse-json/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
   <script type="module" src="./js/util/types.js"></script>
   <script type="module" src="./js/util/utils.js"></script>
   <script type="module" src="./js/util/customFilterAggridCount.js"></script>
-  <script src ="js/repository/cm/creatorapicm.js" ></script>
-<script src="js/department/cm/report/OtherFollowupGrid.js" >  </script>
-<script src="js/department/rm/rMangerPersonAggrid.js"></script>
+
+  <script src="js/repository/cm/creatorapicm.js"></script>
+  <script src="js/department/cm/report/OtherFollowupGrid.js">  </script>
+  <script src="js/department/rm/rMangerPersonAggrid.js"></script>
   <script src="js/department/rm/columns/columnDefsForTaxCompanies.js"></script>
   <script src="js/department/rm/filters/defaultFilterForTaxCompanies.js"></script>
+  <script src="js/department/rm/filters/defaultGridFilterForNoFutureAlerts.js"></script>
   <script src="./js/department/rm/columns/columnDefsForBizCompanis.js"></script>
   <script src="./js/department/rm/columns/columnDefsForFollowups.js">  </script>
+
+  <script src="./js/department/rm/columns/columnDefsForProjections.js"></script>
 
   <script src="./js/department/rm/columns/columnDefsForFollowupsGrouped.js">  </script>
   <script src="./js/department/rm/filters/defaultFiltersForBizCompanies.js"></script>
   <script src="./js/department/rm/columns/columnDefsForCompanyWithoutExpiry.js"></script>
-    <script src="./js/department/rm/columns/columnDefsForCompanyWithoutAR.js"></script>
+  <script src="./js/department/rm/columns/columnDefsForCompanyWithoutAR.js"></script>
   <script src="./js/department/rm/columns/columnDefsForNoFutureAlertsCompanies.js"></script>
 
   <script src="./js/department/rm/filters/defaultFilterForCompanyWithoutExpiry.js"></script>
@@ -527,7 +630,9 @@ a.btn.btn-primary.m-1.btn_nof_convert {
   <script src="./js/department/rm/buttongeneratorrm.js"></script>
   <script src="./js/repository/rm/creatorapirm.js"></script>
   <script src="./js/dao/rmDao.js"></script>
-  
+
+
+
   <!-- Remove bundled version and use individual scripts -->
   <script src="./js/util/aggrid.js"></script>
   <script src="./js/util/loadingelement.js"></script>
@@ -542,4 +647,5 @@ a.btn.btn-primary.m-1.btn_nof_convert {
   <script src="./js/department/common/maggrid.js"></script>
   <script src="./js/ZohoApp.js"></script>
 </body>
+
 </html>

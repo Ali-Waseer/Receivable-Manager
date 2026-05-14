@@ -7,12 +7,14 @@ var columnDefsForFollowupsGrouped = [
       hide: true,
       headerName:"Due Date",
       width: 150,
+      minWidth: 150,
   },
 
   {
       headerName: "Actions",
       field: "actions",
       width: 200,
+      minWidth: 200,
       filter: false, // The filter is unnecessary for a non-data column
 
       cellRenderer: function (params) {
@@ -45,6 +47,7 @@ var columnDefsForFollowupsGrouped = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 150,
+      minWidth: 150,
   },
   {
     headerName: "Company Name",
@@ -52,6 +55,7 @@ var columnDefsForFollowupsGrouped = [
     sortable: true,
     filter: "agTextColumnFilter",
     width: 150,
+    minWidth: 150,
   },
   {
       headerName: "Followup Date",
@@ -59,6 +63,7 @@ var columnDefsForFollowupsGrouped = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 150,
+      minWidth: 150,
   },
   {
       headerName: "Followup Type",
@@ -66,6 +71,7 @@ var columnDefsForFollowupsGrouped = [
       sortable: true,
       filter: "agSetColumnFilter",
       width: 180,
+      minWidth: 150,
   },
 
   {
@@ -74,6 +80,7 @@ var columnDefsForFollowupsGrouped = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 200,
+      minWidth: 200,
   },
   {
       headerName: "Followup Status",
@@ -81,6 +88,7 @@ var columnDefsForFollowupsGrouped = [
       sortable: true,
       filter: "agSetColumnFilter",
       width: 180,
+      minWidth: 180,
   },
   {
       headerName: "Created By",
@@ -88,6 +96,7 @@ var columnDefsForFollowupsGrouped = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 170,
+      minWidth: 170,
   },
   {
       headerName: "Created By UserType",
@@ -95,6 +104,7 @@ var columnDefsForFollowupsGrouped = [
       sortable: true,
       filter: "agSetColumnFilter",
       width: 200,
+      minWidth: 200,
   },
   {
       headerName: "Comments",
@@ -102,6 +112,7 @@ var columnDefsForFollowupsGrouped = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 250,
+      minWidth: 250,
   },
   {
       headerName: "Employee Name",
@@ -109,5 +120,6 @@ var columnDefsForFollowupsGrouped = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 250,
+      minWidth: 250,
   }
 ];

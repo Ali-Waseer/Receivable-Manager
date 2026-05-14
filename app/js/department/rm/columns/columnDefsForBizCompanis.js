@@ -5,11 +5,13 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: "agNumberColumnFilter",
       width: 100,
+      minWidth: 100,
     },
     {
       headerName: "Actions",
       field: "actions",
-      width: 350,
+      width: 210,
+      minWidth: 160,
       cellRenderer: function (params) {
         const sharedata = {
           inquiryno: params.data.Company_ID,
@@ -30,6 +32,7 @@ var columnDefsForBiZCompanis = [
       hide: true,
       suppressToolPanel: true,
       width: 100,
+      minWidth: 100,
     },
 
     {
@@ -38,6 +41,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: "agTextColumnFilter", 
       width: 150,
+      minWidth: 150,
     },
     
     {
@@ -46,6 +50,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: "agSetColumnFilter",
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Company Name",
@@ -53,6 +58,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 200,
+      minWidth: 150,
     },
     {
       headerName: "Company Category",
@@ -60,6 +66,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 180,
+      minWidth: 150,
     },
     {
       headerName: "Company Type",
@@ -67,6 +74,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Recurring",
@@ -74,6 +82,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 130,
+      minWidth: 150,
     },
     {
       headerName: "State",
@@ -81,6 +90,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Formation Type",
@@ -88,6 +98,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Legal Type",
@@ -95,6 +106,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Consultant",
@@ -102,6 +114,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Client Manager",
@@ -109,6 +122,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Client Manager Tax",
@@ -116,6 +130,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "RM Name",
@@ -123,6 +138,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "CP Referral",
@@ -130,6 +146,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Referral Source",
@@ -137,6 +154,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "CP Referral Owner",
@@ -144,6 +162,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Inquiry ID",
@@ -151,6 +170,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: "agTextColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
         headerName: "Projection",
@@ -158,6 +178,7 @@ var columnDefsForBiZCompanis = [
         sortable: true,
         filter: true,
         width: 150,
+        minWidth: 150,
     },
     {
       headerName: "License Issue Date",
@@ -165,6 +186,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "License Expiry Date", 
@@ -172,6 +194,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Company Status",
@@ -179,6 +202,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Contacted By",
@@ -186,6 +210,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Company Age",
@@ -193,6 +218,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 130,
+      minWidth: 150,
     },
     {
       headerName: "Sponsor Name",
@@ -200,6 +226,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Created Date",
@@ -207,6 +234,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Joining Date",
@@ -214,6 +242,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Last Modified",
@@ -221,6 +250,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: "agDateColumnFilter",
       width: 170,
+      minWidth: 150,
     },
     {
       headerName: "Referral Source",
@@ -228,6 +258,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Lead Source",
@@ -235,6 +266,7 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     },
     {
       headerName: "Service Type",
@@ -242,5 +274,6 @@ var columnDefsForBiZCompanis = [
       sortable: true,
       filter: true,
       width: 150,
+      minWidth: 150,
     }
 ];

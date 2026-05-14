@@ -8,6 +8,21 @@ function initialzeSystemDefaultGridFilterForTaxCompanis(getgridFiltercout) {
             filterType: "text",
             type: "contains",
         },
+        "Never had Followup": {
+    "Last_Follow_Up_Date": {
+        "values": [
+            null
+        ],
+        "filterType": "set"
+    },
+    "RM_Name": {
+        "values": [
+            "Alam",
+            "Anup Chaturvedi"
+        ],
+        "filterType": "set"
+    }
+}
       },
      
 
